@@ -1,10 +1,14 @@
 using UnityEngine;
 
-public class PlayerHold : MonoBehaviour
+public class PlayerHold : MonoBehaviour, IStatusPlayer
 {
-    [SerializeField] private float _InteractionDistance = 25;
+    [SerializeField] private float _interactionDistance = 25;
     private Camera _cam;
     private IInteractable _interactable;
+    [SerializeField] private Transform _holdTransform;
+
+
+    public Transform holdPosition => _holdTransform;
 
     private void Start()
     {
@@ -21,7 +25,7 @@ public class PlayerHold : MonoBehaviour
             Ray ray = new Ray(_cam.transform.position, _cam.transform.forward);
             RaycastHit hit;
 
-            if (Physics.Raycast(ray, out hit, _InteractionDistance)) 
+            if (Physics.Raycast(ray, out hit, _interactionDistance)) 
             {
                 if (!hit.collider.TryGetComponent(out _interactable))
                     return;
@@ -31,6 +35,10 @@ public class PlayerHold : MonoBehaviour
 
         }
         else if (Input.GetButtonUp("Fire1"))
+        {
+            _interactable.StopHolding();
+           _interactable = null;
+        }
 
     }
 }

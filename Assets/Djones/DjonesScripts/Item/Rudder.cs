@@ -2,25 +2,26 @@ using UnityEngine;
 
 public class Rudder : MonoBehaviour, IInteractable
 {
+    private bool _holding;
+    [SerializeField] private Vector3 offset;
+    private IStatusPlayer _statusPlayer;
     public void Holding()
     {
-        throw new System.NotImplementedException();
+        _holding = true;
     }
 
     public void StopHolding()
     {
-        throw new System.NotImplementedException();
+        _holding = false;
     }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        _statusPlayer = GetComponentInChildren<IStatusPlayer>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void LateUpdate()
     {
-        
+        if (_holding) 
+        { transform.position = _statusPlayer.holdPosition ; }
     }
 }
