@@ -21,7 +21,7 @@ public class Rudder : MonoBehaviour, IInteractable
 
     private void LateUpdate()
     {
-        if (_holding) 
-        { transform.position = _statusPlayer.holdPosition ; }
+        if (_holding) { }
+     //   { transform.position = _statusPlayer.holdPosition ; }
     }
 }
