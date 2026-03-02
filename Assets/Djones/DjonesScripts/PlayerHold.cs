@@ -29,12 +29,12 @@ public class PlayerHold : MonoBehaviour, IStatusPlayer
             {
                 if (!hit.collider.TryGetComponent(out _interactable))
                     return;
+
                 _interactable.Holding();
-            
             }
 
         }
-        else if (Input.GetButtonUp("Fire1"))
+        else if (Input.GetButtonUp("Fire1") && _interactable != null)
         {
             _interactable.StopHolding();
            _interactable = null;
