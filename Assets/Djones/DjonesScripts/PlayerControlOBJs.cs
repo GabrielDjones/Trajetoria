@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 
-
 public class PlayerControlOBJs : MonoBehaviour
 {
     [Header("Pickup Settings")]
@@ -25,14 +24,11 @@ public class PlayerControlOBJs : MonoBehaviour
         if (effectObject != null)
             effectObject.transform.localScale = Vector3.zero;
 
-
-            cameraTrans = GetComponentInChildren<Camera>().transform;
+        cameraTrans = GetComponentInChildren<Camera>().transform;
     }
 
     void Update()
     {
-
-
         if (Input.GetMouseButton(0))
         {
             if (held == null)
@@ -44,7 +40,7 @@ public class PlayerControlOBJs : MonoBehaviour
             TryDrop();
         }
 
-        // Verifica se o objeto segurado foi destru�do
+        // verifica se objeto foi destruído
         if (held != null)
         {
             MonoBehaviour mb = held as MonoBehaviour;
@@ -52,12 +48,17 @@ public class PlayerControlOBJs : MonoBehaviour
                 held = null;
         }
 
-        // Define o alvo da escala com base em estar segurando algo
+        // escala do efeito
         targetScale = held != null ? new Vector3(0.08f, 0.08f, 0.016f) : Vector3.zero;
 
         if (effectObject != null)
         {
-            effectObject.transform.localScale = Vector3.Lerp(effectObject.transform.localScale, targetScale, Time.deltaTime * scaleSpeed);
+            effectObject.transform.localScale = Vector3.Lerp(
+                effectObject.transform.localScale,
+                targetScale,
+                Time.deltaTime * scaleSpeed
+            );
+
             effectObject.SetActive(effectObject.transform.localScale.magnitude > 0.01f);
         }
     }
@@ -67,13 +68,16 @@ public class PlayerControlOBJs : MonoBehaviour
         if (held != null) return;
 
         Ray ray = new Ray(cameraTrans.position, cameraTrans.forward);
+
         if (Physics.Raycast(ray, out RaycastHit hit, pickUpRange, pickupMask, QueryTriggerInteraction.Ignore))
         {
-            if (((1 << hit.collider.gameObject.layer) & pickupMask) != 0)
+            if (hit.collider.TryGetComponent<IControllable>(out var controllable))
             {
-                if (hit.collider.TryGetComponent<IControllable>(out var controllable))
+                held = controllable;
+
+                if (controllable is ControlableOBJ obj)
                 {
-                    controllable.RequestPickUp(holdPoint);
+                    obj.PickUp(holdPoint, lineStartPoint);
                 }
             }
         }
@@ -83,19 +87,9 @@ public class PlayerControlOBJs : MonoBehaviour
     {
         if (held == null) return;
 
-        MonoBehaviour mb = held as MonoBehaviour;
-        if (mb == null || mb.gameObject == null)
-        {
-            held = null;
-            return;
-        }
-
         held.Drop();
         held = null;
-           
-  
     }
-
 
     public void ClearHeld()
     {
