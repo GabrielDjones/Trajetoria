@@ -27,8 +27,8 @@ public class WalkCode : MonoBehaviour
     public float maxVelocityChange = 10f;
 
     private bool isWalking = false;
-
-
+    private bool _inPlaneRange;
+    private DirigivelController airplane;
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -68,6 +68,19 @@ public class WalkCode : MonoBehaviour
             transform.localRotation = Quaternion.Euler(0, yaw, 0);
             playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
         }
+        if(!_inPlaneRange)
+            return;
+
+        if (Input.GetButtonDown("Use"))
+        {
+            airplane.AirplaneController(true);
+            playerCanMove = false;
+        }
+        if (Input.GetButtonDown("Leave"))
+        {
+            airplane.AirplaneController(false);
+            playerCanMove = true;
+        }
     }
 
 
@@ -93,5 +106,16 @@ public class WalkCode : MonoBehaviour
 
             rb.AddForce(velocityChange, ForceMode.VelocityChange);
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.gameObject.TryGetComponent(out airplane))
+            return;
+
+        _inPlaneRange = true;
+
+
+         
     }
 }
