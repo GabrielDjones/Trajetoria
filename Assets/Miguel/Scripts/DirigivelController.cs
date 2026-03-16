@@ -4,15 +4,37 @@ public class DirigivelController : MonoBehaviour
 {
     [SerializeField] private float velocidade = 8f;
     [SerializeField] private float rotacao = 40f;
+    private float _upVelocity = 0.4f;
     private bool _active;
+    private bool _started;
     private bool _InRange;
-    private float _horizontal;
+  
     void Update()
     {
+
+        if (_active && transform.position.z <= 4) 
+        {
+            transform.Translate(Vector3.up * _upVelocity * Time.deltaTime);
+            _upVelocity = 0.4f;
+        }
+
+        if (_active)
+        {
+            transform.Translate(Vector3.forward * velocidade * Time.deltaTime);
+        }
+
         if (!_InRange)
             return;
 
-        if(Input.GetAxis("Horizontal") < 0)
+        if (Input.GetButtonDown("Start"))
+        {
+            _active = true;
+        }
+
+        if (Input.GetAxis("Horizontal") == 0 ||  !_active)    
+            return;
+
+        if (Input.GetAxis("Horizontal") < 0)
         {
             transform.Rotate(Vector3.up * -rotacao * Time.deltaTime);
         }
@@ -20,17 +42,7 @@ public class DirigivelController : MonoBehaviour
         {
             transform.Rotate(Vector3.up * rotacao * Time.deltaTime);
         }
-
-        if( Input.GetButtonDown("Start"))
-        {
-            _active = true;
-        }
-
-        if(! _active)
-          return;
-
-            transform.Translate(Vector3.forward * velocidade * Time.deltaTime);
-        
+ 
     }
 
     public void AirplaneController(bool x)
@@ -38,28 +50,3 @@ public class DirigivelController : MonoBehaviour
         _InRange = x;
     }
 }
-/*    if (Input.GetKey(KeyCode.I))
-    {
-        transform.Translate(Vector3.forward * velocidade * Time.deltaTime);
-    }
-
-    if (Input.GetKey(KeyCode.U))
-    {
-        transform.Translate(Vector3.up * velocidadeSubida * Time.deltaTime);
-    }
-
-    if (Input.GetKey(KeyCode.J))
-    {
-        transform.Translate(Vector3.down * velocidadeSubida * Time.deltaTime);
-    }
-
-    if (Input.GetKey(KeyCode.H))
-    {
-        transform.Rotate(Vector3.up * -rotacao * Time.deltaTime);
-    }
-
-    if (Input.GetKey(KeyCode.L))
-    {
-        transform.Rotate(Vector3.up * rotacao * Time.deltaTime);
-    }
-*/

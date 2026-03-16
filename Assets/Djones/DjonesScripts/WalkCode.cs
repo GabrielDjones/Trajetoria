@@ -1,5 +1,4 @@
 using UnityEngine;
-
 using UnityEngine.UI;
 
 public class WalkCode : MonoBehaviour
@@ -113,9 +112,14 @@ public class WalkCode : MonoBehaviour
         if (!other.gameObject.TryGetComponent(out airplane))
             return;
 
-        _inPlaneRange = true;
+        _inPlaneRange = true;   
+    }
 
+    private void OnTriggerExit(Collider other)
+    {
+        if(!other.gameObject.TryGetComponent(out airplane))
+            return;
 
-         
+        _inPlaneRange = false;
     }
 }

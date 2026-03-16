@@ -761,16 +761,16 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 904088277}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.11, z: -6.29}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0.71525043, z: -0, w: 0.69886833}
+  m_LocalPosition: {x: -0.93727595, y: 3.5475287, z: 1.2393103}
+  m_LocalScale: {x: 0.30355862, y: 2.0156415, z: 0.19711633}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1499894641}
   - {fileID: 1373991524}
   - {fileID: 707971118}
   - {fileID: 2114027405}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1670753971}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &904088282
 MonoBehaviour:
@@ -1162,6 +1162,7 @@ GameObject:
   - component: {fileID: 1670753969}
   - component: {fileID: 1670753968}
   - component: {fileID: 1670753972}
+  - component: {fileID: 1670753973}
   m_Layer: 0
   m_Name: AirPlane
   m_TagString: Untagged
@@ -1188,8 +1189,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1.0082883, z: 1}
+  m_Center: {x: 0, y: 0.004143488, z: 0}
 --- !u!23 &1670753969
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1255,10 +1256,11 @@ Transform:
   m_GameObject: {fileID: 1670753967}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.71525043, z: -0, w: 0.69886833}
-  m_LocalPosition: {x: -4.1905, y: 2.19, z: -10.95}
+  m_LocalPosition: {x: -4.1905, y: 0.35, z: -10.95}
   m_LocalScale: {x: 5.0741, y: 0.49612, z: 3.2933}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 904088281}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 91.327, z: 0}
 --- !u!65 &1670753972
@@ -1276,12 +1278,26 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.45377332, y: 3.235996, z: 0.95612484}
-  m_Center: {x: -0.2731134, y: 1.1179961, z: 0.008768885}
+  m_Size: {x: 0.98470306, y: 3.235996, z: 0.95612484}
+  m_Center: {x: -0.00764818, y: 1.1179961, z: 0.008768885}
+--- !u!114 &1670753973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670753967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5a63b5f0ae365b4cb82dc90c01dd41c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DirigivelController
+  velocidade: 8
+  rotacao: 40
 --- !u!1 &1688371226
 GameObject:
   m_ObjectHideFlags: 0
@@ -1656,7 +1672,6 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 904088281}
   - {fileID: 1775589813}
   - {fileID: 1309917119}
   - {fileID: 190796730}
