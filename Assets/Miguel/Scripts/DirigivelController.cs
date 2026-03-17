@@ -12,10 +12,11 @@ public class DirigivelController : MonoBehaviour
     void Update()
     {
 
-        if (_active && transform.position.z < 4) 
+        if (_active && transform.position.y < 8) 
         {
             transform.Translate(Vector3.up * _upVelocity * Time.deltaTime);
             _upVelocity = 0.4f;
+            Debug.Log("subindo");
         }
 
         if (_active)
