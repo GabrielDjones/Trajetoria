@@ -4,19 +4,22 @@ public class FitObjectCode : MonoBehaviour
 {
     private ControlableOBJ _objCode;
     private Rigidbody _objRb;
-    void Start()
-    {
-    }
+    private bool _inRange;
 
-    void Update()
-    { 
-    }
     private void OnTriggerEnter(Collider other)
     {
         if (!other.gameObject.TryGetComponent(out _objCode))
             return;
 
         _objRb = other.GetComponent<Rigidbody>();
+
+        StaticObject();
+    }
+
+    private void StaticObject()
+    {
+        _objCode.gameObject.transform.rotation = transform.rotation;
+        _objRb.isKinematic = true;
         _objRb.freezeRotation = true;
         _objCode.gameObject.transform.position = transform.position;
         _objCode.enabled = false;
