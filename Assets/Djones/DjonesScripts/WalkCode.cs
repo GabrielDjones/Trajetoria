@@ -72,11 +72,13 @@ public class WalkCode : MonoBehaviour
 
         if (Input.GetButtonDown("Use"))
         {
+            rb.isKinematic = true;
             airplane.AirplaneController(true);
             playerCanMove = false;
         }
         if (Input.GetButtonDown("Leave"))
         {
+            rb.isKinematic = false;
             airplane.AirplaneController(false);
             playerCanMove = true;
         }
