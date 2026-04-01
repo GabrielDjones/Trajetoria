@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DirigivelController : MonoBehaviour, IAirplaneble
+public class DirigivelController : MonoBehaviour
 {
     [SerializeField] private float velocidade = 8f;
     [SerializeField] private float rotacao = 40f;
