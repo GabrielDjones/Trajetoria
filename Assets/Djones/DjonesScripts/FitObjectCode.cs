@@ -17,7 +17,12 @@ public class FitObjectCode : MonoBehaviour
 
         StaticObject();
     }
-
+    private void Update()
+    {
+        if (_objRb == null)
+            return;
+        _objRb.transform.position = transform.position;   
+    }
     private void StaticObject()
     {
         _objCode.gameObject.transform.rotation = transform.rotation;

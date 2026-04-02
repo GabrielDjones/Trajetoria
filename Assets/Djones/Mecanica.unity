@@ -135,8 +135,8 @@ GameObject:
   - component: {fileID: 506209496}
   - component: {fileID: 506209495}
   m_Layer: 0
-  m_Name: Object
-  m_TagString: Untagged
+  m_Name: GasObject
+  m_TagString: Gas
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -306,7 +306,7 @@ GameObject:
   - component: {fileID: 572343857}
   - component: {fileID: 572343856}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: gasPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -339,6 +339,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eeb3877635de2114c826d5d448402735, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FitObjectCode
+  _tagName: Gas
 --- !u!65 &572343857
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -952,7 +953,7 @@ GameObject:
   - component: {fileID: 938556725}
   - component: {fileID: 938556726}
   m_Layer: 0
-  m_Name: w
+  m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1283,7 +1284,7 @@ GameObject:
   - component: {fileID: 1162428188}
   - component: {fileID: 1162428190}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: CheckPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

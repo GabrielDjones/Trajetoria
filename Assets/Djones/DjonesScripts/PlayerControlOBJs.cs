@@ -77,7 +77,7 @@ public class PlayerControlOBJs : MonoBehaviour
 
                 if (controllable is ControlableOBJ obj)
                 {
-                    obj.PickUp(holdPoint, lineStartPoint);
+                    obj.PickUp(holdPoint);
                 }
             }
         }

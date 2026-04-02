@@ -195,13 +195,11 @@ MonoBehaviour:
   followForce: 150
   followDrag: 2
   weightMultiplier: 1.3
-  mat: {fileID: 10302, guid: 0000000000000000f000000000000000, type: 0}
   canBreak: 0
   maxResistance: 100
   breakThreshold: 10
   breakParticlePrefab: {fileID: 0}
   impactScale: 1
-  lineAppearSpeed: 3
 --- !u!65 &506209498
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -339,6 +337,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eeb3877635de2114c826d5d448402735, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FitObjectCode
+  _tagName: 
 --- !u!65 &572343857
 BoxCollider:
   m_ObjectHideFlags: 0

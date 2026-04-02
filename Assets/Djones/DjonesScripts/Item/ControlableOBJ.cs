@@ -10,10 +10,6 @@ public class ControlableOBJ : MonoBehaviour, IControllable
     [Header("Peso do Objeto")]
     public float weightMultiplier = 1.3f;
 
-    [Header("Line Renderer")]
-    public Material mat;
-    private Color color;
-
     [Header("Impact Settings")]
     public bool canBreak;
     public float maxResistance = 100f;
@@ -27,35 +23,12 @@ public class ControlableOBJ : MonoBehaviour, IControllable
     private Rigidbody rb;
     private Transform holdPoint;
     private bool isHeldLocal = false;
-
-    private LineRenderer lineRenderer;
-    private Transform lineStartPoint;
-    private bool hasLine = false;
-
-    private float lineProgress = 0f;
-    public float lineAppearSpeed = 3f;
     private bool isBroken = false;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         currentResistance = maxResistance;
-    }
-
-    void Start()
-    {
-        lineRenderer = GetComponent<LineRenderer>();
-
-        if (lineRenderer == null)
-        {
-            lineRenderer = gameObject.AddComponent<LineRenderer>();
-            lineRenderer.material = mat;
-            lineRenderer.startWidth = 0.01f;
-            lineRenderer.endWidth = 0.09f;
-            lineRenderer.startColor = color;
-            lineRenderer.endColor = color;
-            lineRenderer.enabled = false;
-        }
     }
 
     void FixedUpdate()
@@ -86,47 +59,6 @@ public class ControlableOBJ : MonoBehaviour, IControllable
                 Vector3.zero,
                 Mathf.Clamp01(2f * Time.fixedDeltaTime)
             );
-        }
-    }
-
-    void LateUpdate()
-    {
-        if (holdPoint != null && lineStartPoint != null && hasLine)
-            lineProgress = Mathf.MoveTowards(lineProgress, 1f, Time.deltaTime * lineAppearSpeed);
-        else
-            lineProgress = Mathf.MoveTowards(lineProgress, 0f, Time.deltaTime * lineAppearSpeed);
-
-        if (lineProgress > 0f)
-        {
-            lineRenderer.enabled = true;
-            UpdateLineBezier(lineProgress);
-        }
-        else
-        {
-            lineRenderer.enabled = false;
-        }
-    }
-
-    private void UpdateLineBezier(float progress)
-    {
-        const int resolution = 20;
-        lineRenderer.positionCount = resolution;
-
-        Vector3 p0 = lineStartPoint != null ? lineStartPoint.position : transform.position;
-        Vector3 p1 = holdPoint != null ? holdPoint.position : transform.position;
-        Vector3 p2 = transform.position;
-
-        for (int i = 0; i < resolution; i++)
-        {
-            float t = i / (resolution - 1f);
-            t *= progress;
-
-            Vector3 point =
-                Mathf.Pow(1 - t, 2) * p0 +
-                2 * (1 - t) * t * p1 +
-                Mathf.Pow(t, 2) * p2;
-
-            lineRenderer.SetPosition(i, point);
         }
     }
 
@@ -164,13 +96,11 @@ public class ControlableOBJ : MonoBehaviour, IControllable
         Destroy(gameObject);
     }
 
-    public void PickUp(Transform newHoldPoint, Transform newLineStart)
+    public void PickUp(Transform newHoldPoint)
     {
         holdPoint = newHoldPoint;
-        lineStartPoint = newLineStart;
 
         isHeldLocal = true;
-        hasLine = true;
 
         rb.useGravity = true;
         rb.isKinematic = false;
@@ -181,7 +111,6 @@ public class ControlableOBJ : MonoBehaviour, IControllable
     {
         isHeldLocal = false;
         holdPoint = null;
-        hasLine = false;
 
         rb.linearDamping = 0f;
     }
