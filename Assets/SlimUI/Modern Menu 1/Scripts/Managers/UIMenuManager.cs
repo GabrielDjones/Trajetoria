@@ -273,8 +273,20 @@ namespace SlimUI.ModernMenu{
 				loadingBar.value = progress;
 
 				if (operation.progress >= 0.9f && waitForInput){
-					loadPromptText.text = "Press " + userPromptKey.ToString().ToUpper() + " to continue";
-					loadingBar.value = 1;
+                    string keyName = userPromptKey.ToString();
+
+                    switch (userPromptKey)
+                    {
+                        case KeyCode.Return:
+                            keyName = "ENTER";
+                            break;
+                        case KeyCode.Escape:
+                            keyName = "ESC";
+                            break;
+                    }
+
+                    loadPromptText.text = "Press " + keyName + " to continue";
+                    loadingBar.value = 1;
 
 					if (Input.GetKeyDown(userPromptKey)){
 						operation.allowSceneActivation = true;

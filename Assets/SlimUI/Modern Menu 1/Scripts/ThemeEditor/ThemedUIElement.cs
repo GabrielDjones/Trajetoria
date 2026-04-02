@@ -4,7 +4,7 @@ using TMPro;
 
 namespace SlimUI.ModernMenu{
 	[System.Serializable]
-	public class ThemedUIElement : ThemedUI {
+	public class ThemedUIElement : ThemedUI  {
 		[Header("Parameters")]
 		Color outline;
 		Image image;
