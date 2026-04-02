@@ -5,12 +5,14 @@ public class FitObjectCode : MonoBehaviour
     private ControlableOBJ _objCode;
     private Rigidbody _objRb;
     private bool _inRange;
+    [SerializeField] private string _tagName;
 
     private void OnTriggerEnter(Collider other)
     {
         if (!other.gameObject.TryGetComponent(out _objCode))
             return;
-
+        if (!other.gameObject.CompareTag(_tagName))
+            return;
         _objRb = other.GetComponent<Rigidbody>();
 
         StaticObject();

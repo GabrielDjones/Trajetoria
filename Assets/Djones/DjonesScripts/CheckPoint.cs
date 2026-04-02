@@ -7,7 +7,6 @@ public class CheckPoint : MonoBehaviour
   
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("hit");
         Debug.Log(other.gameObject.name);
         if (!other.gameObject.TryGetComponent(out IAirplaneble airplaneFront))
             return;
