@@ -9,7 +9,7 @@ public class CheckPoint : MonoBehaviour
     {
         Debug.Log("hit");
         Debug.Log(other.gameObject.name);
-        if (!other.gameObject.TryGetComponent(out IAirplaneble airplane))
+        if (!other.gameObject.TryGetComponent(out IAirplaneble airplaneFront))
             return;
 
       

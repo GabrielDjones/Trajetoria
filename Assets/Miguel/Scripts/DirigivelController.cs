@@ -16,7 +16,6 @@ public class DirigivelController : MonoBehaviour
         {
             transform.Translate(Vector3.up * _upVelocity * Time.deltaTime);
             _upVelocity = 0.4f;
-            Debug.Log("subindo");
         }
 
         if (_active)

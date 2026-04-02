@@ -27,7 +27,7 @@ public class WalkCode : MonoBehaviour
 
     private bool isWalking = false;
     private bool _inPlaneRange;
-    private DirigivelController airplane;
+    private DirigivelController airplaneCode;
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -73,13 +73,13 @@ public class WalkCode : MonoBehaviour
         if (Input.GetButtonDown("Use"))
         {
             rb.isKinematic = true;
-            airplane.AirplaneController(true);
+            airplaneCode.AirplaneController(true);
             playerCanMove = false;
         }
         if (Input.GetButtonDown("Leave"))
         {
             rb.isKinematic = false;
-            airplane.AirplaneController(false);
+            airplaneCode.AirplaneController(false);
             playerCanMove = true;
         }
     }
@@ -111,7 +111,8 @@ public class WalkCode : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.gameObject.TryGetComponent(out airplane))
+        Debug.Log(other.gameObject);
+        if (!other.gameObject.TryGetComponent(out airplaneCode))
             return;
 
         _inPlaneRange = true;   
@@ -119,7 +120,7 @@ public class WalkCode : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if(!other.gameObject.TryGetComponent(out airplane))
+        if(!other.gameObject.TryGetComponent(out airplaneCode))
             return;
 
         _inPlaneRange = false;
