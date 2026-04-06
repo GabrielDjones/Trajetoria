@@ -6,7 +6,11 @@ public class FitObjectCode : MonoBehaviour
     private Rigidbody _objRb;
     private bool _inRange;
     [SerializeField] private string _tagName;
-
+    private GameController _controller;
+    private void Start()
+    {
+        _controller = FindAnyObjectByType(typeof(GameController)) as GameController;
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (!other.gameObject.TryGetComponent(out _objCode))
@@ -15,6 +19,7 @@ public class FitObjectCode : MonoBehaviour
             return;
         _objRb = other.GetComponent<Rigidbody>();
 
+        _controller.AddObj();
         StaticObject();
     }
     private void Update()
