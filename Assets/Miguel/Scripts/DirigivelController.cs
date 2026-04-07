@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class DirigivelController : MonoBehaviour
 {
-    [SerializeField] private float velocidade = 8f;
+    [SerializeField] public float velocidade = 8f;
     [SerializeField] private float rotacao = 40f;
+    [SerializeField] private UnityEvent _turnOnFireManager;
     private float _upVelocity = 0.4f;
     private bool _active;
     private bool _started;
