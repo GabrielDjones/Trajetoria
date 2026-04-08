@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine.UI;
 using TMPro;
 
-namespace SlimUI.ModernMenu{
+/*namespace SlimUI.ModernMenu{
 	public class UISettingsManager : MonoBehaviour {
 
 		public enum Platform {Desktop, Mobile};
@@ -429,4 +429,4 @@ namespace SlimUI.ModernMenu{
 			texturehightextLINE.gameObject.SetActive(true);
 		}
 	}
-}
+}*/
