@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Miguel/Scenes/MgScene.unity
     guid: 845e0f06e2cf7d44485e30f64230d706
+  - enabled: 1
+    path: Assets/Scenes/Montagem.unity
+    guid: 5b12c365aaf66084abe4ed8cef90a19e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
