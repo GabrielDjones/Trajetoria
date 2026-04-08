@@ -379,6 +379,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7918335002988649766, guid: 4e29bb883761c0747a5badfb475f14e9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d97ee43a6c0636642bc0c8e55c6059df, type: 2}
     - target: {fileID: -6093592463355912122, guid: 4e29bb883761c0747a5badfb475f14e9, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -436,7 +440,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 00b2ce3510bb61e4d82dd28e746d8d77, type: 2}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: -391268320553695201, guid: 4e29bb883761c0747a5badfb475f14e9, type: 3}
+    - {fileID: -3756473180518285571, guid: 4e29bb883761c0747a5badfb475f14e9, type: 3}
+    - {fileID: -7146521406498821007, guid: 4e29bb883761c0747a5badfb475f14e9, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e29bb883761c0747a5badfb475f14e9, type: 3}
