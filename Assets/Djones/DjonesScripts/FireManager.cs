@@ -49,5 +49,6 @@ public class FireManager : MonoBehaviour
         if (!other.gameObject.CompareTag(_coalTag))
             return;
         _fire += 20;
+        Destroy(other.gameObject);
     }
 }
