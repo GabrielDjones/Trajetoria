@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine.UI;
 using TMPro;
 
-/*namespace SlimUI.ModernMenu{
+namespace SlimUI.ModernMenu{
 	public class UISettingsManager : MonoBehaviour {
 
 		public enum Platform {Desktop, Mobile};
@@ -34,8 +34,8 @@ using TMPro;
 		public GameObject cameraeffectstext; 
 
 		[Header("GAME SETTINGS")]
-		public GameObject showhudtext;
-		public GameObject tooltipstext;
+        public TMP_Text MusicToggleText;
+        public GameObject tooltipstext;
 		public GameObject difficultynormaltext;
 		public GameObject difficultynormaltextLINE;
 		public GameObject difficultyhardcoretext;
@@ -84,10 +84,10 @@ using TMPro;
 
 			// check hud value
 			if(PlayerPrefs.GetInt("ShowHUD")==0){
-				showhudtext.GetComponent<TMP_Text>().text = "off";
+                MusicToggleText.GetComponent<TMP_Text>().text = "off";
 			}
 			else{
-				showhudtext.GetComponent<TMP_Text>().text = "on";
+                MusicToggleText.GetComponent<TMP_Text>().text = "on";
 			}
 
 			// check tool tip value
@@ -235,20 +235,23 @@ using TMPro;
 			Debug.Log(PlayerPrefs.GetFloat("MouseSmoothing"));
 		}
 
-		// the playerprefs variable that is checked to enable hud while in game
-		public void ShowHUD (){
-			if(PlayerPrefs.GetInt("ShowHUD")==0){
-				PlayerPrefs.SetInt("ShowHUD",1);
-				showhudtext.GetComponent<TMP_Text>().text = "on";
-			}
-			else if(PlayerPrefs.GetInt("ShowHUD")==1){
-				PlayerPrefs.SetInt("ShowHUD",0);
-				showhudtext.GetComponent<TMP_Text>().text = "off";
-			}
-		}
 
-		// the playerprefs variable that is checked to enable mobile sfx while in game
-		public void MobileSFXMute (){
+        public void ShowHUD()
+        {
+            int value = PlayerPrefs.GetInt("ShowHUD");
+
+            value = value == 0 ? 1 : 0;
+
+            PlayerPrefs.SetInt("ShowHUD", value);
+            PlayerPrefs.Save();
+
+            MusicToggleText.text = value == 1 ? "on" : "off";
+
+            Debug.Log(value);
+        }
+
+        // the playerprefs variable that is checked to enable mobile sfx while in game
+        public void MobileSFXMute (){
 			if(PlayerPrefs.GetInt("Mobile_MuteSfx")==0){
 				PlayerPrefs.SetInt("Mobile_MuteSfx",1);
 				mobileSFXtext.GetComponent<TMP_Text>().text = "on";
@@ -429,4 +432,4 @@ using TMPro;
 			texturehightextLINE.gameObject.SetActive(true);
 		}
 	}
-}*/
+}
