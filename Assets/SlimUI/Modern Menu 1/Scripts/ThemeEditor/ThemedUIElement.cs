@@ -2,7 +2,7 @@
 using UnityEngine.UI;
 using TMPro;
 
-namespace SlimUI.ModernMenu{
+ namespace SlimUI.ModernMenu{
 	[System.Serializable]
 	public class ThemedUIElement : ThemedUI  {
 		[Header("Parameters")]
