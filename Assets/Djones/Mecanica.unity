@@ -119,11 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &334869817 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5045615396493204587, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
-  m_PrefabInstance: {fileID: 1923719140395541232}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &618401159
 GameObject:
   m_ObjectHideFlags: 0
@@ -432,7 +427,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 334869817}
+      - m_Target: {fileID: 1994363014}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -930,6 +925,11 @@ Canvas:
   m_CorrespondingSourceObject: {fileID: 2379832026707293623, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
   m_PrefabInstance: {fileID: 1923719140395541232}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1994363014 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7429235195945510454, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
+  m_PrefabInstance: {fileID: 1923719140395541232}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2008963065
 GameObject:
   m_ObjectHideFlags: 0
@@ -1057,6 +1057,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5045615396479882711, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -24
+      objectReference: {fileID: 0}
     - target: {fileID: 5045615396479890267, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
       propertyPath: m_Pivot.y
       value: 0.2278958
@@ -1132,7 +1136,7 @@ PrefabInstance:
     - target: {fileID: 5587326105741260236, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 334869817}
+      objectReference: {fileID: 1994363014}
     - target: {fileID: 5587326105741260236, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
       value: 2
@@ -1148,6 +1152,10 @@ PrefabInstance:
     - target: {fileID: 5587326105741260236, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7429235195945510454, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8122396092287925178, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
       propertyPath: m_IsActive
@@ -1234,7 +1242,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5045615396493204587, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
