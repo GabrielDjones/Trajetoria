@@ -15,6 +15,7 @@ public class FireManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
+        _fire = _fireMax;
         _enabled = true;
         _controller = FindAnyObjectByType(typeof(DirigivelController)) as DirigivelController;
         _initialVelocity = _controller.velocidade; 
@@ -31,11 +32,11 @@ public class FireManager : MonoBehaviour
             return;
         _fire -= Time.deltaTime;
 
-        if(_fire < 40)
+        if(_fire < 20)
         {
             _controller.velocidade = _initialVelocity / 2;
         }
-        else if(_fire < 20)
+        else if(_fire < 10)
         {
             _controller.velocidade = _initialVelocity /4;
         }
