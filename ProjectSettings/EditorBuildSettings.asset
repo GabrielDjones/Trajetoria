@@ -8,12 +8,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Benjamim/MenuScene.unity
     guid: 829a86ba161cdd840842063447f41aab
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Montagem.unity
     guid: 5b12c365aaf66084abe4ed8cef90a19e
   - enabled: 1
     path: Assets/Scenes/Game.unity
     guid: 845e0f06e2cf7d44485e30f64230d706
+  - enabled: 1
+    path: "Assets/Scenes/Vit\xF3ria.unity"
+    guid: 2e50ca660eef8454cb57adfc2bd5e038
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
