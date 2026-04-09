@@ -4,7 +4,8 @@ using UnityEngine.Events;
 public class GuideOpener : MonoBehaviour
 {
     [SerializeField] private UnityEvent _guide;
-    private bool _opened = true;
+    [SerializeField] private UnityEvent _close;
+    private bool _opened = false;
     private WalkCode _WalkCode;
 
     private void Start()
@@ -15,8 +16,9 @@ public class GuideOpener : MonoBehaviour
     {
         if (!Input.GetButtonDown("Guide"))
             return;
-        if (!_opened)
-            return;
+
+            _opened = !_opened;
+        
 
         OpenGuide();
     }
@@ -26,16 +28,15 @@ public class GuideOpener : MonoBehaviour
         if (_opened) 
         {
             _guide.Invoke();
-            Cursor.lockState = CursorLockMode.None;
-            Time.timeScale = 0;
+            Time.timeScale = 0.02f;
+
         }
         else
         {
-            Cursor.lockState = CursorLockMode.Locked;
-            Time.timeScale = 1;
+            _close.Invoke();
+            Time.timeScale = 1f;
         }
         Cursor.visible = _opened;
         _WalkCode.cameraCanMove = !_opened;
-        _opened = !_opened;
     }
 }
