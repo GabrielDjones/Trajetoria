@@ -125,6 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0fab95195fd11a4d833db83feedfdb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Front
+  scene: 
 --- !u!54 &7602821083230425722
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -304,3 +305,4 @@ MonoBehaviour:
   _turnOnFireManager:
     m_PersistentCalls:
       m_Calls: []
+  _upVelocity: 0.1
