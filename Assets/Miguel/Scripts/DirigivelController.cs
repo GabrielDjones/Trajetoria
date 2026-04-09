@@ -6,7 +6,7 @@ public class DirigivelController : MonoBehaviour
     [SerializeField] public float velocidade = 8f;
     [SerializeField] private float rotacao = 40f;
     [SerializeField] private UnityEvent _turnOnFireManager;
-    private float _upVelocity = 0.4f;
+    [SerializeField] private float _upVelocity = 0.1f;
     private bool _active;
     private bool _started;
     private bool _InRange;
@@ -14,10 +14,9 @@ public class DirigivelController : MonoBehaviour
     void Update()
     {
 
-        if (_active && transform.position.y < 8) 
+        if (_active && transform.position.y < 90) 
         {
             transform.Translate(Vector3.up * _upVelocity * Time.deltaTime);
-            _upVelocity = 0.4f;
         }
 
         if (_active)
@@ -31,6 +30,8 @@ public class DirigivelController : MonoBehaviour
         if (Input.GetButtonDown("Start"))
         {
             _active = true;
+            if(_turnOnFireManager != null)
+            _turnOnFireManager.Invoke();
         }
 
         if (Input.GetAxis("Horizontal") == 0 ||  !_active)    
