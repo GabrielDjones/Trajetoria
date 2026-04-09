@@ -5,6 +5,13 @@ TagManager:
   serializedVersion: 3
   tags:
   - Gas
+  - engine/motor
+  - leme
+  - painel de fogo
+  - alavanca
+  - helice
+  - predio
+  - coal
   layers:
   - Default
   - TransparentFX
