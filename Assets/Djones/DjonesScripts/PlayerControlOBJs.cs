@@ -11,6 +11,11 @@ public class PlayerControlOBJs : MonoBehaviour
     [Header("Line Settings")]
     public Transform lineStartPoint;
 
+    [Header("Sounds")]
+    [SerializeField] private AudioClip somPegar;
+    [SerializeField] private AudioClip somSoltar;
+    [SerializeField] private AudioClip[] sonsPegar;
+
     [Header("Effect Settings")]
     public GameObject effectObject;
     public float scaleSpeed = 5f;
@@ -75,6 +80,12 @@ public class PlayerControlOBJs : MonoBehaviour
             {
                 held = controllable;
 
+                if (somPegar != null && AudioManager.instance != null)
+                {
+                    AudioManager.instance.TocarSom(sonsPegar[Random.Range(0, sonsPegar.Length)]
+);
+                }
+
                 if (controllable is ControlableOBJ obj)
                 {
                     obj.PickUp(holdPoint);
@@ -86,6 +97,11 @@ public class PlayerControlOBJs : MonoBehaviour
     private void TryDrop()
     {
         if (held == null) return;
+
+        if (somSoltar != null && AudioManager.instance != null)
+        {
+            AudioManager.instance.TocarSom(somSoltar);
+        }
 
         held.Drop();
         held = null;

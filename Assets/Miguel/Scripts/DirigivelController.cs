@@ -7,6 +7,7 @@ public class DirigivelController : MonoBehaviour
     [SerializeField] private float rotacao = 40f;
     [SerializeField] private UnityEvent _turnOnFireManager;
     [SerializeField] private float _upVelocity = 0.1f;
+    [SerializeField] private AudioClip somLeme;
     private bool _active;
     private bool _started;
     private bool _InRange;
@@ -30,8 +31,12 @@ public class DirigivelController : MonoBehaviour
         if (Input.GetButtonDown("Start"))
         {
             _active = true;
-            if(_turnOnFireManager != null)
-            _turnOnFireManager.Invoke();
+
+            if (somLeme != null)
+                AudioManager.instance.TocarSom(somLeme);
+
+            if (_turnOnFireManager != null)
+                _turnOnFireManager.Invoke();
         }
 
         if (Input.GetAxis("Horizontal") == 0 ||  !_active)    
