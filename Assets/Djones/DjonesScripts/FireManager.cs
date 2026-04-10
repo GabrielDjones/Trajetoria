@@ -18,7 +18,7 @@ public class FireManager : MonoBehaviour
         _fire = _fireMax;
         _enabled = true;
         _controller = FindAnyObjectByType(typeof(DirigivelController)) as DirigivelController;
-        _initialVelocity = _controller.velocidade; 
+        _initialVelocity = _controller.velocidade;  
     }
 
     // Update is called once per frame
