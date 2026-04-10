@@ -15,6 +15,12 @@ public class WalkCode : MonoBehaviour
     private float yaw = 0f;
     private float pitch = 0f;
 
+
+    [Header("SOM")]
+    [SerializeField] private AudioClip[] sonsPasso;
+    [SerializeField] private float tempoEntrePassos = 0.5f;
+    private float timerPasso;
+
     [Header("Crosshair")]
     public bool crosshair = true;
     public Image crosshairObject;
@@ -93,6 +99,26 @@ public class WalkCode : MonoBehaviour
             Vector3 input = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
 
             isWalking = input.sqrMagnitude > 0.01f;
+            if (isWalking && rb.linearVelocity.magnitude > 0.1f)
+            {
+                timerPasso -= Time.fixedDeltaTime;
+
+                if (timerPasso <= 0f)
+                {
+                    if (sonsPasso.Length > 0 && AudioManager.instance != null)
+                    {
+                        AudioManager.instance.TocarSom(
+                            sonsPasso[Random.Range(0, sonsPasso.Length)]
+                        );
+                    }
+
+                    timerPasso = tempoEntrePassos;
+                }
+            }
+            else
+            {
+                timerPasso = 0f;
+            }
 
             Vector3 targetVelocity = transform.TransformDirection(input.normalized) * walkSpeed;
 
@@ -106,6 +132,7 @@ public class WalkCode : MonoBehaviour
             velocityChange.y = 0;
 
             rb.AddForce(velocityChange, ForceMode.VelocityChange);
+
         }
     }
 
