@@ -20,6 +20,7 @@ public class WalkCode : MonoBehaviour
     [SerializeField] private AudioClip[] sonsPasso;
     [SerializeField] private float tempoEntrePassos = 0.5f;
     private float timerPasso;
+    [SerializeField] private AudioClip somSair;
 
     [Header("Crosshair")]
     public bool crosshair = true;
@@ -87,6 +88,9 @@ public class WalkCode : MonoBehaviour
             rb.isKinematic = false;
             airplaneCode.AirplaneController(false);
             playerCanMove = true;
+            if (somSair != null)
+    AudioManager.instance.TocarSom(somSair);
+            
         }
     }
 

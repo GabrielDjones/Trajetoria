@@ -8,6 +8,10 @@ public class DirigivelController : MonoBehaviour
     [SerializeField] private UnityEvent _turnOnFireManager;
     [SerializeField] private float _upVelocity = 0.1f;
     [SerializeField] private AudioClip somLeme;
+    [SerializeField] private AudioClip somVirar;
+    [SerializeField] private float tempoEntreSomVirar = 0.9f;
+    
+    private float timerVirar;
     private bool _active;
     private bool _started;
     private bool _InRange;
@@ -39,8 +43,20 @@ public class DirigivelController : MonoBehaviour
                 _turnOnFireManager.Invoke();
         }
 
-        if (Input.GetAxis("Horizontal") == 0 ||  !_active)    
-            return;
+        float horizontal = Input.GetAxis("Horizontal");
+
+        if (horizontal == 0 || !_active)
+    return;
+
+           timerVirar -= Time.deltaTime;
+
+       if (timerVirar <= 0f)
+{
+       if (somVirar != null)
+        AudioManager.instance.TocarSom(somVirar);
+
+             timerVirar = tempoEntreSomVirar;
+}
 
         if (Input.GetAxis("Horizontal") < 0)
         {
