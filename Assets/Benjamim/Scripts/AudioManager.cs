@@ -9,7 +9,7 @@ public class AudioManager : MonoBehaviour
     void Awake()
     {
         instance = this;
-        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void TocarSom(AudioClip clip)
