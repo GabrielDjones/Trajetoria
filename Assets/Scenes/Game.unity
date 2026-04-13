@@ -10113,8 +10113,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  _upVelocity: 3
-  somLeme: {fileID: 0}
+  _upVelocity: 5.5
+  somLeme: {fileID: 8300000, guid: 1a9c6ff48f0df53448795c71eb0fb84d, type: 3}
+  somVirar: {fileID: 8300000, guid: d56086d724212f848855742cb939b4bf, type: 3}
+  tempoEntreSomVirar: 1.6
 --- !u!1001 &662681831
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18144,6 +18146,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 2.15
       objectReference: {fileID: 0}
+    - target: {fileID: 3989640106449672070, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: somSair
+      value: 
+      objectReference: {fileID: 8300000, guid: c932023a65398934db95f3521d8f00ba, type: 3}
     - target: {fileID: 3989640106449672070, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: walkSpeed
       value: 8

@@ -10,12 +10,29 @@ public class DirigivelController : MonoBehaviour
     [SerializeField] private AudioClip somLeme;
     [SerializeField] private AudioClip somVirar;
     [SerializeField] private float tempoEntreSomVirar = 0.9f;
+    private bool _motorLigadoSomTocado;
     
     private float timerVirar;
     private bool _active;
     private bool _started;
     private bool _InRange;
   
+  void Start()
+    {
+        if (Input.GetButtonDown("Start") && !_active)
+{
+    _active = true;
+
+    if (!_motorLigadoSomTocado && somLeme != null)
+    {
+        AudioManager.instance.TocarSom(somLeme);
+        _motorLigadoSomTocado = true;
+    }
+
+    if (_turnOnFireManager != null)
+        _turnOnFireManager.Invoke();
+}
+    }
     void Update()
     {
 
