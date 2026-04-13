@@ -18392,6 +18392,10 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3989640106449672070, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: somEntrarLeme
+      value: 
+      objectReference: {fileID: 8300000, guid: 18d61a7336c7b924b8b3daf2e3951a33, type: 3}
+    - target: {fileID: 3989640106449672070, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: sonsPasso.Array.size
       value: 5
       objectReference: {fileID: 0}
@@ -21022,7 +21026,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.336
+  m_Volume: 0.457
   m_Pitch: 1
   Loop: 0
   Mute: 0
