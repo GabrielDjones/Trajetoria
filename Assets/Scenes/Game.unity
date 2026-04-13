@@ -1830,6 +1830,8 @@ MonoBehaviour:
         m_CallState: 2
   _finalPoint: 0
   _winScene: 
+  somCheckpoint: {fileID: 8300000, guid: d4b4564ad8ca7254c9d41efb905858eb, type: 3}
+  somAparecer: {fileID: 8300000, guid: 41c5c2b983676c14abbebce504e00d9a, type: 3}
 --- !u!65 &105863058
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6636,6 +6638,8 @@ MonoBehaviour:
         m_CallState: 2
   _finalPoint: 0
   _winScene: 
+  somCheckpoint: {fileID: 8300000, guid: ae9ac757ba0b39e4f91369d167331c3e, type: 3}
+  somAparecer: {fileID: 8300000, guid: 2b8670b132d29984c93743808adbfcb3, type: 3}
 --- !u!65 &453251964
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8379,6 +8383,8 @@ MonoBehaviour:
         m_CallState: 2
   _finalPoint: 0
   _winScene: 
+  somCheckpoint: {fileID: 8300000, guid: e26b12344a8fdd2439361d014323be33, type: 3}
+  somAparecer: {fileID: 8300000, guid: 41c5c2b983676c14abbebce504e00d9a, type: 3}
 --- !u!65 &538638416
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11656,6 +11662,8 @@ MonoBehaviour:
         m_CallState: 2
   _finalPoint: 0
   _winScene: 
+  somCheckpoint: {fileID: 8300000, guid: ebb03b2b009894845b81a64051a5c698, type: 3}
+  somAparecer: {fileID: 8300000, guid: 2c27e0f020620d1439d65d3b752725de, type: 3}
 --- !u!65 &742849701
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15745,6 +15753,8 @@ MonoBehaviour:
         m_CallState: 2
   _finalPoint: 0
   _winScene: 
+  somCheckpoint: {fileID: 8300000, guid: d4b4564ad8ca7254c9d41efb905858eb, type: 3}
+  somAparecer: {fileID: 8300000, guid: 41c5c2b983676c14abbebce504e00d9a, type: 3}
 --- !u!65 &1038812307
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18906,11 +18916,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 123.4
+      value: 109.200005
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 87.6
+      value: 88.899994
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -19065,6 +19075,8 @@ MonoBehaviour:
         m_CallState: 2
   _finalPoint: 0
   _winScene: 
+  somCheckpoint: {fileID: 8300000, guid: e26b12344a8fdd2439361d014323be33, type: 3}
+  somAparecer: {fileID: 8300000, guid: 99001d6f0f253fd40b0c768f86436b29, type: 3}
 --- !u!65 &1205432617
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19835,15 +19847,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 693.7
+      value: 701.29
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 125
+      value: 110.85
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 40
+      value: 41.85
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -19998,6 +20010,8 @@ MonoBehaviour:
         m_CallState: 2
   _finalPoint: 0
   _winScene: 
+  somCheckpoint: {fileID: 8300000, guid: 2c27e0f020620d1439d65d3b752725de, type: 3}
+  somAparecer: {fileID: 8300000, guid: 4e002e449fed29440b6a89814af2e231, type: 3}
 --- !u!65 &1263195357
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31223,11 +31237,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 126.5
+      value: 112.3
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -25.5
+      value: -24.2
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -31382,6 +31396,8 @@ MonoBehaviour:
         m_CallState: 2
   _finalPoint: 1
   _winScene: "Vit\xF3ria"
+  somCheckpoint: {fileID: 8300000, guid: e26b12344a8fdd2439361d014323be33, type: 3}
+  somAparecer: {fileID: 8300000, guid: 41c5c2b983676c14abbebce504e00d9a, type: 3}
 --- !u!65 &2008549797
 BoxCollider:
   m_ObjectHideFlags: 0

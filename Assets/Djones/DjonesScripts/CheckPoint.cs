@@ -8,6 +8,9 @@ public class CheckPoint : MonoBehaviour
     [Header("Victory Point")]
     [SerializeField] private bool _finalPoint;
     [SerializeField] private string _winScene;    
+    [SerializeField] private AudioClip somCheckpoint;
+    [SerializeField] private AudioClip somAparecer;
+    private bool jaIniciou;
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log(other.gameObject.name);
@@ -19,6 +22,10 @@ public class CheckPoint : MonoBehaviour
         {
             _nextPoint.Invoke();
         }
+        if (somCheckpoint != null)
+{
+    AudioManager.instance.TocarSom(somCheckpoint);
+}
 
         if (!_finalPoint)
             return;
@@ -26,4 +33,19 @@ public class CheckPoint : MonoBehaviour
 
         SceneManager.LoadScene(_winScene);
     }
+    void OnEnable()
+{
+    if (!jaIniciou)
+    {
+        jaIniciou = true;
+        return;
+    }
+
+    if (somAparecer != null)
+    {
+        AudioManager.instance.TocarSom(somAparecer);
+    }
 }
+}
+
+
