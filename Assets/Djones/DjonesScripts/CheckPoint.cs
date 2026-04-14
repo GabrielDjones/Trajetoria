@@ -10,9 +10,16 @@ public class CheckPoint : MonoBehaviour
     [SerializeField] private string _winScene;    
     [SerializeField] private AudioClip somCheckpoint;
     [SerializeField] private AudioClip somAparecer;
+    [SerializeField] private AudioClip somDirecional;
+    [SerializeField] private bool ativo;
+    private AudioSource audio3D;
     private bool jaIniciou;
     private void OnTriggerEnter(Collider other)
     {
+        if (audio3D != null)
+        {
+            audio3D.Stop();
+        }
         Debug.Log(other.gameObject.name);
         if (!other.gameObject.TryGetComponent(out IAirplaneble airplaneFront))
             return;
@@ -33,8 +40,32 @@ public class CheckPoint : MonoBehaviour
 
         SceneManager.LoadScene(_winScene);
     }
+    void Start()
+    {
+        if (somDirecional != null)
+        {
+            audio3D = gameObject.AddComponent<AudioSource>();
+            audio3D.clip = somDirecional;
+            audio3D.loop = true;
+            audio3D.spatialBlend = 1f;
+            audio3D.minDistance = 5f;
+            audio3D.maxDistance = 30f;
+            audio3D.playOnAwake = false;
+
+            if (ativo)
+                audio3D.Play();
+        }
+    }
+    public void AtivarCheckpoint()
+    {
+        ativo = true;
+
+        if (audio3D != null)
+            audio3D.Play();
+    }
     void OnEnable()
 {
+
     if (!jaIniciou)
     {
         jaIniciou = true;
