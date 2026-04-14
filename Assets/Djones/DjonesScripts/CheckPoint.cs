@@ -13,6 +13,7 @@ public class CheckPoint : MonoBehaviour
     [SerializeField] private AudioClip somDirecional;
     [SerializeField] private bool ativo;
     private AudioSource audio3D;
+    [SerializeField] private float volumeSom = 0.3f;
     private bool jaIniciou;
     private void OnTriggerEnter(Collider other)
     {
@@ -42,14 +43,21 @@ public class CheckPoint : MonoBehaviour
     }
     void Start()
     {
+        Debug.Log(somDirecional);
+        if (audio3D != null)
+        {
+            audio3D.Play();
+        }
         if (somDirecional != null)
         {
             audio3D = gameObject.AddComponent<AudioSource>();
+
             audio3D.clip = somDirecional;
             audio3D.loop = true;
             audio3D.spatialBlend = 1f;
             audio3D.minDistance = 5f;
             audio3D.maxDistance = 30f;
+            audio3D.volume = 0.8f;
             audio3D.playOnAwake = false;
 
             if (ativo)
