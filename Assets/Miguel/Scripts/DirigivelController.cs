@@ -36,7 +36,7 @@ public class DirigivelController : MonoBehaviour
     void Update()
     {
 
-        if (_active && transform.position.y < 300 && _canGoUP) 
+        if (_active && transform.position.y < 130 && _canGoUP) 
         {
             transform.Translate(Vector3.up * _upVelocity * Time.deltaTime);
         }
