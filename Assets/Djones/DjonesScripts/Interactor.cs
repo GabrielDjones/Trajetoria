@@ -20,8 +20,10 @@ public class Interactor : MonoBehaviour
         {
             if(!hit.collider.TryGetComponent(out IInteractable _obj))
                 return;
-
-            _obj.Active();
+            if (Input.GetMouseButtonDown(0))
+            {
+                _obj.Active();
+            }
 
         }
     }
