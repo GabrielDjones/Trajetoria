@@ -1783,9 +1783,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 119818, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 105863057}
-    - targetCorrespondingSourceObject: {fileID: 119818, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 105863059}
   m_SourcePrefab: {fileID: 100100000, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
 --- !u!1 &105863056 stripped
 GameObject:
@@ -1837,6 +1834,7 @@ MonoBehaviour:
   somAparecer: {fileID: 8300000, guid: 41c5c2b983676c14abbebce504e00d9a, type: 3}
   somDirecional: {fileID: 8300000, guid: 4634c14ff2d1a6c4492a583f6e6b0fd2, type: 3}
   ativo: 0
+  volumeSom: 0.8
 --- !u!65 &105863058
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1858,103 +1856,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 25.739506, y: 21.171444, z: 6.6439347}
   m_Center: {x: 8.467754, y: 0.3457731, z: -1.0800405}
---- !u!82 &105863059
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 105863056}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: e6db4b3aa4fa2634eaa040f0642f12c8, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1001 &107039698
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6747,6 +6648,7 @@ MonoBehaviour:
   somAparecer: {fileID: 8300000, guid: 2b8670b132d29984c93743808adbfcb3, type: 3}
   somDirecional: {fileID: 8300000, guid: 93584b05e11091e44b4940f6419d5289, type: 3}
   ativo: 0
+  volumeSom: 0.3
 --- !u!65 &453251964
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7808,7 +7710,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 5907ad8f4e5c787449a178cd972eb392, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.385
+  m_Volume: 0.307
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -8494,6 +8396,7 @@ MonoBehaviour:
   somAparecer: {fileID: 8300000, guid: 41c5c2b983676c14abbebce504e00d9a, type: 3}
   somDirecional: {fileID: 8300000, guid: 0fa42f3e1bca4394bbb2adadda2cfcb7, type: 3}
   ativo: 0
+  volumeSom: 0.3
 --- !u!65 &538638416
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11783,6 +11686,7 @@ MonoBehaviour:
   somAparecer: {fileID: 8300000, guid: 2c27e0f020620d1439d65d3b752725de, type: 3}
   somDirecional: {fileID: 8300000, guid: 0fa42f3e1bca4394bbb2adadda2cfcb7, type: 3}
   ativo: 0
+  volumeSom: 0.3
 --- !u!65 &742849701
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15876,6 +15780,7 @@ MonoBehaviour:
   somAparecer: {fileID: 8300000, guid: 41c5c2b983676c14abbebce504e00d9a, type: 3}
   somDirecional: {fileID: 8300000, guid: 7c242d3c565cc1f4f833b616b4cac929, type: 3}
   ativo: 0
+  volumeSom: 0.3
 --- !u!65 &1038812307
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19204,6 +19109,7 @@ MonoBehaviour:
   somAparecer: {fileID: 8300000, guid: 99001d6f0f253fd40b0c768f86436b29, type: 3}
   somDirecional: {fileID: 8300000, guid: f16800f51ffa6214183404602429acfb, type: 3}
   ativo: 0
+  volumeSom: 0.3
 --- !u!65 &1205432617
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20140,6 +20046,7 @@ MonoBehaviour:
   somAparecer: {fileID: 8300000, guid: 4e002e449fed29440b6a89814af2e231, type: 3}
   somDirecional: {fileID: 8300000, guid: e6db4b3aa4fa2634eaa040f0642f12c8, type: 3}
   ativo: 0
+  volumeSom: 0.3
 --- !u!65 &1263195357
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31528,6 +31435,7 @@ MonoBehaviour:
   somAparecer: {fileID: 8300000, guid: 41c5c2b983676c14abbebce504e00d9a, type: 3}
   somDirecional: {fileID: 8300000, guid: c1a42d7492be90a4a8d8f8aa0eb03c90, type: 3}
   ativo: 0
+  volumeSom: 0.2
 --- !u!65 &2008549797
 BoxCollider:
   m_ObjectHideFlags: 0
