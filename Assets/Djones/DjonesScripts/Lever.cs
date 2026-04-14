@@ -1,16 +1,24 @@
 using UnityEngine;
 
-public class Lever : MonoBehaviour
+public class Lever : MonoBehaviour, IInteractable
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private int _leverPosition;
+    private DirigivelController _dirigivelScript;
+    public void Active()
     {
-        
+        if(_leverPosition > 0)
+        {
+            _leverPosition--;
+        }
+        else
+        {
+            _leverPosition++;
+        }
+        _dirigivelScript.AirplaneYDirection(_leverPosition);
     }
 
-    // Update is called once per frame
-    void Update()
+    void Start()
     {
-        
+        _dirigivelScript = FindAnyObjectByType(typeof(DirigivelController)) as DirigivelController;
     }
 }

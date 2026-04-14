@@ -16,7 +16,7 @@ public class DirigivelController : MonoBehaviour
     private bool _active;
     private bool _started;
     private bool _InRange;
-  
+    private bool _canGoUP;
   void Start()
     {
         if (Input.GetButtonDown("Start") && !_active)
@@ -36,7 +36,7 @@ public class DirigivelController : MonoBehaviour
     void Update()
     {
 
-        if (_active && transform.position.y < 90) 
+        if (_active && transform.position.y < 300 && _canGoUP) 
         {
             transform.Translate(Vector3.up * _upVelocity * Time.deltaTime);
         }
@@ -85,7 +85,17 @@ public class DirigivelController : MonoBehaviour
         }
  
     }
-
+    public void AirplaneYDirection(int lever)
+    {
+        if(lever == 0)
+        {
+            _canGoUP = false;
+        }
+        else
+        {
+            _canGoUP = true;
+        }
+    }
     public void AirplaneController(bool x)
     {
         _InRange = x;
