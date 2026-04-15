@@ -1,26 +1,45 @@
 using UnityEngine;
 
-public class Lever : MonoBehaviour, IInteractable
+public class Lever : MonoBehaviour
 {
     private int _leverPosition;
     private DirigivelController _dirigivelScript;
     private Animator _animator;
 
-    public void Active()
+    private void ActiveUp()
     {
-        if (_leverPosition > 0)
-            _leverPosition--;
-        else
-            _leverPosition++;
+         _leverPosition = 1;
 
         _dirigivelScript.AirplaneYDirection(_leverPosition);
 
         _animator.SetInteger("State", _leverPosition);
     }
-
+    private void ActiveDown()
+    {
+        _leverPosition = 2;
+        _dirigivelScript.AirplaneYDirection(_leverPosition);
+    }
     void Start()
     {
         _dirigivelScript = FindAnyObjectByType(typeof(DirigivelController)) as DirigivelController;
         _animator = GetComponent<Animator>();
+    }
+    private void Update()
+    {
+        if (!_dirigivelScript._InRange)
+            return;
+        if (Input.GetMouseButton(0))
+        {
+            ActiveUp();
+        }
+        else if (Input.GetMouseButton(1)) 
+        { 
+           ActiveDown();
+        }
+        else
+        {
+            _leverPosition = 0;
+            _dirigivelScript.AirplaneYDirection(_leverPosition);
+        }
     }
 }

@@ -10271,6 +10271,7 @@ MonoBehaviour:
   somLeme: {fileID: 8300000, guid: 1a9c6ff48f0df53448795c71eb0fb84d, type: 3}
   somVirar: {fileID: 8300000, guid: 61bace84eaeefcf4db300094c520bc3b, type: 3}
   tempoEntreSomVirar: 0.8
+  _InRange: 0
 --- !u!1001 &662681831
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18519,9 +18520,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1443794262382819081, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1687993404}
-    - targetCorrespondingSourceObject: {fileID: 1443794262382819081, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1687993411}
   m_SourcePrefab: {fileID: 100100000, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
 --- !u!4 &1162220630 stripped
@@ -26542,19 +26540,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1443794262382819081, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
   m_PrefabInstance: {fileID: 1162220629}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1687993404
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1687993397}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53a3115b0d9e7cb4eb5ce51b7afbe95f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactor
-  distanciaInteracao: 2
 --- !u!114 &1687993411
 MonoBehaviour:
   m_ObjectHideFlags: 0
