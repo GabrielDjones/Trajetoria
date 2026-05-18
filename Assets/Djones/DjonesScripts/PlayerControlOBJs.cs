@@ -1,143 +1,175 @@
 ﻿using UnityEngine;
 
-public class PlayerControlOBJs : MonoBehaviour
+[RequireComponent(typeof(Camera))]
+public class PlayerPickup : MonoBehaviour
 {
     [Header("Pickup")]
-    [SerializeField] private Transform holdPoint;
-    [SerializeField] private Transform pontaDaVarinha;
-    [SerializeField] private LayerMask pickupMask;
-    [SerializeField] private float pickUpRange = 3f;
+    [SerializeField] private float pickupDistance = 4f;
+    [SerializeField] private LayerMask pickupLayer;
 
-    [Header("Line")]
-    [SerializeField] private Transform lineStartPoint;
+    [Header("Hold")]
+    [SerializeField] private float holdDistance = 2f;
+    [SerializeField] private float moveForce = 25f;
+    [SerializeField] private float maxVelocity = 15f;
 
-    [Header("Audio")]
-    [SerializeField] private AudioClip somSoltar;
-    [SerializeField] private AudioClip[] sonsPegar;
+    [Header("Rotation")]
+    [SerializeField] private float rotationForce = 12f;
 
-    [Header("Effect")]
-    [SerializeField] private GameObject effectObject;
-    [SerializeField] private float scaleSpeed = 5f;
-    [SerializeField] private Vector3 activeScale = new Vector3(0.08f, 0.08f, 0.016f);
+    [Header("Offsets")]
+    [SerializeField] private Vector3 holdOffset = new Vector3(-0.45f, -0.2f, 2f);
 
-    private IControllable held;
+    private Rigidbody heldObject;
     private Camera cam;
+    private Transform holdPoint;
+
+    private Vector3 targetRotation;
 
     private void Awake()
     {
-        cam = GetComponentInChildren<Camera>();
+        cam = GetComponent<Camera>();
 
-        if (effectObject != null)
-        {
-            effectObject.transform.localScale = Vector3.zero;
-            effectObject.SetActive(false);
-        }
+        holdPoint = new GameObject("Hold Point").transform;
+        holdPoint.SetParent(transform);
+
+        holdPoint.localPosition = holdOffset;
     }
 
     private void Update()
     {
         HandleInput();
-        ValidateHeldObject();
-        UpdateEffect();
+        HandleScroll();
+        ObjectSway();
+    }
+
+    private void FixedUpdate()
+    {
+        if (heldObject == null)
+            return;
+
+        MoveObject();
+        RotateObject();
     }
 
     private void HandleInput()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(1))
         {
-            if (held == null)
-                TryPickUp();
+            if (heldObject == null)
+            {
+                TryPickup();
+            }
+            else
+            {
+                Drop();
+            }
         }
 
-        if (Input.GetMouseButtonUp(0))
+        if (heldObject != null && Input.GetKey(KeyCode.R))
         {
-            TryDrop();
-        }
-    }
+            float mouseX = Input.GetAxis("Mouse X");
+            float mouseY = Input.GetAxis("Mouse Y");
 
-    private void TryPickUp()
-    {
-        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-
-        if (!Physics.Raycast(ray, out RaycastHit hit, pickUpRange, pickupMask, QueryTriggerInteraction.Ignore))
-            return;
-
-        if (!hit.collider.TryGetComponent(out IControllable controllable))
-            return;
-
-        held = controllable;
-
-        PlayPickupSound();
-
-        if (held is ControlableOBJ obj)
-        {
-            obj.PickUp(holdPoint);
+            targetRotation += new Vector3(mouseY, -mouseX, 0f) * rotationForce;
         }
     }
 
-    private void TryDrop()
+    private void TryPickup()
     {
-        if (held == null)
+        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+
+        if (!Physics.Raycast(ray, out RaycastHit hit, pickupDistance, pickupLayer))
             return;
 
-        PlayDropSound();
+        Rigidbody rb = hit.collider.attachedRigidbody;
 
-        held.Drop();
-        held = null;
+        if (rb == null)
+            return;
+
+        heldObject = rb;
+
+        heldObject.useGravity = false;
+        heldObject.linearDamping = 8f;
+        heldObject.angularDamping = 8f;
+        heldObject.interpolation = RigidbodyInterpolation.Interpolate;
+
+        targetRotation = heldObject.rotation.eulerAngles;
     }
 
-    private void ValidateHeldObject()
+    private void MoveObject()
     {
-        if (held is not MonoBehaviour mb || mb == null)
+        holdPoint.localPosition = holdOffset;
+
+        Vector3 direction = holdPoint.position - heldObject.position;
+
+        heldObject.AddForce(direction * moveForce, ForceMode.Acceleration);
+
+        if (heldObject.linearVelocity.magnitude > maxVelocity)
         {
-            held = null;
+            heldObject.linearVelocity =
+                heldObject.linearVelocity.normalized * maxVelocity;
         }
     }
 
-    private void UpdateEffect()
+    private void RotateObject()
     {
-        if (effectObject == null)
+        Quaternion targetRot = Quaternion.Euler(targetRotation);
+
+        Quaternion delta = targetRot * Quaternion.Inverse(heldObject.rotation);
+
+        delta.ToAngleAxis(out float angle, out Vector3 axis);
+
+        if (angle > 180f)
+            angle -= 360f;
+
+        heldObject.angularVelocity =
+            axis * angle * Mathf.Deg2Rad * rotationForce;
+    }
+
+    private void HandleScroll()
+    {
+        if (heldObject == null)
             return;
 
-        Vector3 targetScale = held != null ? activeScale : Vector3.zero;
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
 
-        effectObject.transform.localScale = Vector3.Lerp(
-            effectObject.transform.localScale,
-            targetScale,
-            Time.deltaTime * scaleSpeed
+        if (Mathf.Abs(scroll) < 0.01f)
+            return;
+
+        holdDistance += scroll * 2f;
+
+        holdDistance = Mathf.Clamp(holdDistance, 1f, 5f);
+
+        holdOffset.z = holdDistance;
+    }
+
+    private void ObjectSway()
+    {
+        if (heldObject == null)
+            return;
+
+        Vector3 sway = new Vector3(
+            Mathf.Sin(Time.time * 4f) * 0.03f,
+            Mathf.Cos(Time.time * 3f) * 0.02f,
+            0f
         );
 
-        bool shouldBeActive = effectObject.transform.localScale.magnitude > 0.01f;
-
-        if (effectObject.activeSelf != shouldBeActive)
-        {
-            effectObject.SetActive(shouldBeActive);
-        }
+        holdPoint.position += cam.transform.TransformDirection(sway);
     }
 
-    private void PlayPickupSound()
+    public void Drop()
     {
-        if (AudioManager.instance == null)
+        if (heldObject == null)
             return;
 
-        if (sonsPegar == null || sonsPegar.Length == 0)
-            return;
+        heldObject.useGravity = true;
+        heldObject.linearDamping = 0f;
+        heldObject.angularDamping = 0.05f;
 
-        AudioClip clip = sonsPegar[Random.Range(0, sonsPegar.Length)];
-
-        AudioManager.instance.TocarSom(clip);
-    }
-
-    private void PlayDropSound()
-    {
-        if (AudioManager.instance == null || somSoltar == null)
-            return;
-
-        AudioManager.instance.TocarSom(somSoltar);
+        heldObject = null;
     }
 
     public void ClearHeld()
     {
-        held = null;
+        heldObject = null;
     }
 }
