@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 [RequireComponent(typeof(Camera))]
-public class PlayerPickup : MonoBehaviour
+public class PlayerControlIOBJs : MonoBehaviour
 {
     [Header("Pickup")]
     [SerializeField] private float pickupDistance = 4f;
