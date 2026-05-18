@@ -2,39 +2,48 @@
 
 public class PlayerControlOBJs : MonoBehaviour
 {
-    [Header("Pickup Settings")]
-    public Transform holdPoint;
-    public Transform pontaDaVarinha;
-    public LayerMask pickupMask;
-    public float pickUpRange = 3f;
+    [Header("Pickup")]
+    [SerializeField] private Transform holdPoint;
+    [SerializeField] private Transform pontaDaVarinha;
+    [SerializeField] private LayerMask pickupMask;
+    [SerializeField] private float pickUpRange = 3f;
 
-    [Header("Line Settings")]
-    public Transform lineStartPoint;
+    [Header("Line")]
+    [SerializeField] private Transform lineStartPoint;
 
-    [Header("Sounds")]
-    [SerializeField] private AudioClip somPegar;
+    [Header("Audio")]
     [SerializeField] private AudioClip somSoltar;
     [SerializeField] private AudioClip[] sonsPegar;
 
-    [Header("Effect Settings")]
-    public GameObject effectObject;
-    public float scaleSpeed = 5f;
+    [Header("Effect")]
+    [SerializeField] private GameObject effectObject;
+    [SerializeField] private float scaleSpeed = 5f;
+    [SerializeField] private Vector3 activeScale = new Vector3(0.08f, 0.08f, 0.016f);
 
     private IControllable held;
-    private Transform cameraTrans;
-    private Vector3 targetScale = Vector3.zero;
+    private Camera cam;
 
-    void Start()
+    private void Awake()
     {
-        if (effectObject != null)
-            effectObject.transform.localScale = Vector3.zero;
+        cam = GetComponentInChildren<Camera>();
 
-        cameraTrans = GetComponentInChildren<Camera>().transform;
+        if (effectObject != null)
+        {
+            effectObject.transform.localScale = Vector3.zero;
+            effectObject.SetActive(false);
+        }
     }
 
-    void Update()
+    private void Update()
     {
-        if (Input.GetMouseButton(0))
+        HandleInput();
+        ValidateHeldObject();
+        UpdateEffect();
+    }
+
+    private void HandleInput()
+    {
+        if (Input.GetMouseButtonDown(0))
         {
             if (held == null)
                 TryPickUp();
@@ -44,67 +53,87 @@ public class PlayerControlOBJs : MonoBehaviour
         {
             TryDrop();
         }
-
-        // verifica se objeto foi destruído
-        if (held != null)
-        {
-            MonoBehaviour mb = held as MonoBehaviour;
-            if (mb == null || mb.gameObject == null)
-                held = null;
-        }
-
-        // escala do efeito
-        targetScale = held != null ? new Vector3(0.08f, 0.08f, 0.016f) : Vector3.zero;
-
-        if (effectObject != null)
-        {
-            effectObject.transform.localScale = Vector3.Lerp(
-                effectObject.transform.localScale,
-                targetScale,
-                Time.deltaTime * scaleSpeed
-            );
-
-            effectObject.SetActive(effectObject.transform.localScale.magnitude > 0.01f);
-        }
     }
 
     private void TryPickUp()
     {
-        if (held != null) return;
+        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
-        Ray ray = new Ray(cameraTrans.position, cameraTrans.forward);
+        if (!Physics.Raycast(ray, out RaycastHit hit, pickUpRange, pickupMask, QueryTriggerInteraction.Ignore))
+            return;
 
-        if (Physics.Raycast(ray, out RaycastHit hit, pickUpRange, pickupMask, QueryTriggerInteraction.Ignore))
+        if (!hit.collider.TryGetComponent(out IControllable controllable))
+            return;
+
+        held = controllable;
+
+        PlayPickupSound();
+
+        if (held is ControlableOBJ obj)
         {
-            if (hit.collider.TryGetComponent<IControllable>(out var controllable))
-            {
-                held = controllable;
-
-                if (somPegar != null && AudioManager.instance != null)
-                {
-                    AudioManager.instance.TocarSom(sonsPegar[Random.Range(0, sonsPegar.Length)]
-);
-                }
-
-                if (controllable is ControlableOBJ obj)
-                {
-                    obj.PickUp(holdPoint);
-                }
-            }
+            obj.PickUp(holdPoint);
         }
     }
 
     private void TryDrop()
     {
-        if (held == null) return;
+        if (held == null)
+            return;
 
-        if (somSoltar != null && AudioManager.instance != null)
-        {
-            AudioManager.instance.TocarSom(somSoltar);
-        }
+        PlayDropSound();
 
         held.Drop();
         held = null;
+    }
+
+    private void ValidateHeldObject()
+    {
+        if (held is not MonoBehaviour mb || mb == null)
+        {
+            held = null;
+        }
+    }
+
+    private void UpdateEffect()
+    {
+        if (effectObject == null)
+            return;
+
+        Vector3 targetScale = held != null ? activeScale : Vector3.zero;
+
+        effectObject.transform.localScale = Vector3.Lerp(
+            effectObject.transform.localScale,
+            targetScale,
+            Time.deltaTime * scaleSpeed
+        );
+
+        bool shouldBeActive = effectObject.transform.localScale.magnitude > 0.01f;
+
+        if (effectObject.activeSelf != shouldBeActive)
+        {
+            effectObject.SetActive(shouldBeActive);
+        }
+    }
+
+    private void PlayPickupSound()
+    {
+        if (AudioManager.instance == null)
+            return;
+
+        if (sonsPegar == null || sonsPegar.Length == 0)
+            return;
+
+        AudioClip clip = sonsPegar[Random.Range(0, sonsPegar.Length)];
+
+        AudioManager.instance.TocarSom(clip);
+    }
+
+    private void PlayDropSound()
+    {
+        if (AudioManager.instance == null || somSoltar == null)
+            return;
+
+        AudioManager.instance.TocarSom(somSoltar);
     }
 
     public void ClearHeld()
