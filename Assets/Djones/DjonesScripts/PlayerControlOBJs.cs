@@ -1,7 +1,8 @@
 ﻿using UnityEngine;
 
-[RequireComponent(typeof(Camera))]
-public class PlayerControlIOBJs : MonoBehaviour
+
+
+public class PlayerControlOBJs : MonoBehaviour
 {
     [Header("Pickup")]
     [SerializeField] private float pickupDistance = 4f;
@@ -26,7 +27,7 @@ public class PlayerControlIOBJs : MonoBehaviour
 
     private void Awake()
     {
-        cam = GetComponent<Camera>();
+        cam = GetComponentInChildren<Camera>();
 
         holdPoint = new GameObject("Hold Point").transform;
         holdPoint.SetParent(transform);
@@ -97,7 +98,6 @@ public class PlayerControlIOBJs : MonoBehaviour
 
     private void MoveObject()
     {
-        holdPoint.localPosition = holdOffset;
 
         Vector3 direction = holdPoint.position - heldObject.position;
 
@@ -153,11 +153,12 @@ public class PlayerControlIOBJs : MonoBehaviour
             0f
         );
 
-        holdPoint.position += cam.transform.TransformDirection(sway);
+        holdPoint.localPosition = holdOffset + sway;
     }
 
     public void Drop()
     {
+        heldObject.interpolation = RigidbodyInterpolation.None;
         if (heldObject == null)
             return;
 

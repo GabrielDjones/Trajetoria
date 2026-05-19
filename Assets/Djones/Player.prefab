@@ -169,6 +169,10 @@ MonoBehaviour:
   cameraCanMove: 1
   mouseSensitivity: 2
   maxLookAngle: 50
+  sonsPasso: []
+  tempoEntrePassos: 0.5
+  somSair: {fileID: 0}
+  somEntrarLeme: {fileID: 0}
   crosshair: 1
   crosshairObject: {fileID: 0}
   crosshairImage: {fileID: 0}
@@ -214,15 +218,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 445788bb09f4c0142b655c0e69c51108, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControlOBJs
-  holdPoint: {fileID: 8103948576715246026}
-  pontaDaVarinha: {fileID: 4158985894721063431}
-  pickupMask:
+  pickupDistance: 4
+  pickupLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
-  pickUpRange: 3
-  lineStartPoint: {fileID: 1921380834493024592}
-  effectObject: {fileID: 0}
-  scaleSpeed: 5
+    m_Bits: 0
+  holdDistance: 2
+  moveForce: 25
+  maxVelocity: 15
+  rotationForce: 12
+  holdOffset: {x: -0.45, y: -0.2, z: 2}
 --- !u!114 &261476331553954268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,6 +254,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  _close:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &3393319475282556906
 GameObject:
   m_ObjectHideFlags: 0

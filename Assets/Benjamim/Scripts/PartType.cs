@@ -5,8 +5,8 @@ public enum PartType
 {
     Battery,
     Engine,
-    FuelTank,
-    Core
+    Rudder,
+    Propeller,
 }
 
 public class EnginePart : MonoBehaviour
