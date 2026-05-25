@@ -8,7 +8,7 @@ public class AirplaneBreak : MonoBehaviour
     [Range(0f, 100f)]
     [SerializeField] private float _breakChance = 30f;
     [SerializeField] private int _holesToBreak;
-    private List<string> strings = new List<string> {"point1","point2","point3" };
+    [SerializeField] private List<Transform> _breakPoints;
     private int _numberOfHoles;
 
     void Start()
