@@ -31,4 +31,5 @@ public class ShopTrigger : MonoBehaviour
         if (other.CompareTag("Player"))
             canOpen = false;
     }
+
 }
