@@ -26,17 +26,18 @@ public class AirplaneBreak : MonoBehaviour
 
     void Update()
     {
-        if (_numberOfHoles > 0) 
+        bool breaked;
+        if (_numberOfHoles > 0)
         {
-            _smokeVfx.SetActive(true);
-            _smokeVolume.SetActive(true);
-        
+            breaked = true;
         }
         else
         {
-            _smokeVfx.SetActive(false);
-            _smokeVolume.SetActive(false);
+            breaked= false;
         }
+        _smokeVfx.SetActive(breaked);
+        _smokeVolume.SetActive(breaked);
+        
         if(_actualTIme > 0)
         {
             _actualTIme -= Time.deltaTime;
@@ -48,14 +49,18 @@ public class AirplaneBreak : MonoBehaviour
         }
 
     }
-
     private void Break()
     {
         _numberOfHoles++;
+        SpawnBreakObject();
         if (_numberOfHoles < _holesToBreak)
             return;
 
         SceneManager.LoadScene("Game");
+    }
+    private void SpawnBreakObject()
+    {
+
     }
     IEnumerator TryBreak()
     {
@@ -64,7 +69,6 @@ public class AirplaneBreak : MonoBehaviour
         {
             Break();
             _isBreaking = true;
-            Debug.Log("broke");
         }
         yield return new WaitForSeconds(_rollTime);
 
