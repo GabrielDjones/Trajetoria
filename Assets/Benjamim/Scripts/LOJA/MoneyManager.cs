@@ -6,9 +6,22 @@ public class MoneyManager : MonoBehaviour
 
     public int money = 30;
 
+    private float timer;
+
     private void Awake()
     {
         Instance = this;
+    }
+
+    private void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (timer >= 1f)
+        {
+            money += 1;
+            timer = 0f;
+        }
     }
 
     public bool SpendMoney(int amount)
