@@ -8,9 +8,9 @@ public class AirplaneBreak : MonoBehaviour
     [Range(0f, 100f)]
     [SerializeField] private float _breakChance = 30f;
     [SerializeField] private int _holesToBreak;
-    [SerializeField] private GameObject _smokeVfx;
     [SerializeField] private List<GameObject> _breakPoints;
     [SerializeField] private GameObject _smokeVolume;
+    [SerializeField] private GameObject _smokeVfx;
 
     private bool _isBreaking;
     private float _rollTime = 5;
@@ -35,7 +35,7 @@ public class AirplaneBreak : MonoBehaviour
         {
             breaked= false;
         }
-        _smokeVfx.SetActive(breaked);
+      //  _smokeVfx.SetActive(breaked);
         _smokeVolume.SetActive(breaked);
         
         if(_actualTIme > 0)
@@ -60,7 +60,9 @@ public class AirplaneBreak : MonoBehaviour
     }
     private void SpawnBreakObject()
     {
-
+       int range = Random.Range(0,_breakPoints.Count);
+        _breakPoints[range].SetActive(true);
+        _brokenPoints.RemoveAt(range);
     }
     IEnumerator TryBreak()
     {

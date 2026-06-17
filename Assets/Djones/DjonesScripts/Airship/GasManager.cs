@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-public class FireManager : MonoBehaviour
+public class GasManager : MonoBehaviour
 {
     private float _initialVelocity;
     [SerializeField] private Slider _slider;
