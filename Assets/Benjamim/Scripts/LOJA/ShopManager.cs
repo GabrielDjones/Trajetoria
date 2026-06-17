@@ -1,28 +1,35 @@
 using UnityEngine;
 
-public class ShopManager : MonoBehaviour
+public class MoneyManager : MonoBehaviour
 {
-    [SerializeField] private GameObject toolPrefab;
-    [SerializeField] private GameObject coalPrefab;
-    [SerializeField] private Transform deliveryPoint;
+    public static MoneyManager Instance;
 
-    private int toolPrice = 10;
-    private int coalPrice = 30;
+    public int money = 30;
 
-    public void BuyTool()
+    private float timer;
+
+    private void Awake()
     {
-        if (MoneyManager.Instance.SpendMoney(toolPrice))
+        Instance = this;
+    }
+
+    private void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (timer >= 1f)
         {
-            Instantiate(toolPrefab, deliveryPoint.position, Quaternion.identity);
-            toolPrice += 10;
+            money += 1;
+            timer = 0f;
         }
     }
 
-    public void BuyCoal()
+    public bool SpendMoney(int amount)
     {
-        if (MoneyManager.Instance.SpendMoney(coalPrice))
-        {
-            Instantiate(coalPrefab, deliveryPoint.position, Quaternion.identity);
-        }
+        if (money < amount)
+            return false;
+
+        money -= amount;
+        return true;
     }
 }
