@@ -2482,6 +2482,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1864007343339285779, guid: 63125bc8c16b23e4abbb743a0a29bc01, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.51
+      objectReference: {fileID: 0}
+    - target: {fileID: 4531513624351833603, guid: 63125bc8c16b23e4abbb743a0a29bc01, type: 3}
+      propertyPath: m_Mass
+      value: 0.0000001
+      objectReference: {fileID: 0}
+    - target: {fileID: 4531513624351833603, guid: 63125bc8c16b23e4abbb743a0a29bc01, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4531513624351833603, guid: 63125bc8c16b23e4abbb743a0a29bc01, type: 3}
+      propertyPath: m_Constraints
+      value: 126
+      objectReference: {fileID: 0}
     - target: {fileID: 4549054066130341248, guid: 63125bc8c16b23e4abbb743a0a29bc01, type: 3}
       propertyPath: m_Name
       value: DirigivelNovo
