@@ -5,75 +5,89 @@ using UnityEngine.SceneManagement;
 
 public class AirplaneBreak : MonoBehaviour
 {
+    [Header("Chance de criar um novo furo")]
     [Range(0f, 100f)]
     [SerializeField] private float _breakChance = 30f;
-    [SerializeField] private int _holesToBreak;
+
+    [SerializeField] private int _holesToBreak = 3;
+
+    [Header("Pontos onde podem aparecer os furos")]
     [SerializeField] private List<GameObject> _breakPoints;
+
     [SerializeField] private GameObject _smokeVolume;
     [SerializeField] private GameObject _smokeVfx;
 
-    private bool _isBreaking;
-    private float _rollTime = 5;
-    private float _actualTIme;
-    private List<GameObject> _brokenPoints;    
+    private float _rollTime = 5f;
+    private float _actualTime;
+
     private int _numberOfHoles;
+
+    // Lista dos pontos que ainda não foram usados
+    private List<GameObject> _availableBreakPoints;
 
     private void Start()
     {
-        _brokenPoints = _breakPoints;
-        _actualTIme = _rollTime;
+        // Faz uma cópia da lista
+        _availableBreakPoints = new List<GameObject>(_breakPoints);
+
+        _actualTime = _rollTime;
+
+        // Garante que não tente criar mais furos do que existem
+        _holesToBreak = Mathf.Min(_holesToBreak, _breakPoints.Count);
     }
 
-    void Update()
+    private void Update()
     {
-        bool breaked;
-        if (_numberOfHoles > 0)
-        {
-            breaked = true;
-        }
-        else
-        {
-            breaked= false;
-        }
-      //  _smokeVfx.SetActive(breaked);
-        _smokeVolume.SetActive(breaked);
-        
-        if(_actualTIme > 0)
-        {
-            _actualTIme -= Time.deltaTime;
-        }
-        else
-        {
-            StartCoroutine(TryBreak());
-            _actualTIme = _rollTime;
-        }
+        bool broken = _numberOfHoles > 0;
 
+        _smokeVolume.SetActive(broken);
+
+        if (_smokeVfx != null)
+            _smokeVfx.SetActive(broken);
+
+        _actualTime -= Time.deltaTime;
+
+        if (_actualTime <= 0f)
+        {
+            TryBreak();
+            _actualTime = _rollTime;
+        }
     }
-    private void Break()
+
+    private void TryBreak()
     {
-        _numberOfHoles++;
-        SpawnBreakObject();
-        if (_numberOfHoles < _holesToBreak)
+        if (_availableBreakPoints.Count == 0)
             return;
 
-        SceneManager.LoadScene("Game");
+        if (Random.Range(0f, 100f) < _breakChance)
+        {
+            CreateHole();
+        }
     }
+
+    private void CreateHole()
+    {
+        _numberOfHoles++;
+
+        SpawnBreakObject();
+
+        if (_numberOfHoles >= _holesToBreak)
+        {
+            SceneManager.LoadScene("Game");
+        }
+    }
+
     private void SpawnBreakObject()
     {
-       int range = Random.Range(0,_breakPoints.Count);
-        _breakPoints[range].SetActive(true);
-        _brokenPoints.RemoveAt(range);
-    }
-    IEnumerator TryBreak()
-    {
-        float actualRange = Random.Range(0f, 100f);
-        if (_breakChance > actualRange && !_isBreaking)
-        {
-            Break();
-            _isBreaking = true;
-        }
-        yield return new WaitForSeconds(_rollTime);
+        if (_availableBreakPoints.Count == 0)
+            return;
 
-       _isBreaking = false;
+        int index = Random.Range(0, _availableBreakPoints.Count);
+
+        GameObject hole = _availableBreakPoints[index];
+
+        hole.SetActive(true);
+
+        _availableBreakPoints.RemoveAt(index);
     }
 }
