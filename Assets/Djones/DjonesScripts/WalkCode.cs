@@ -3,44 +3,44 @@ using UnityEngine.UI;
 
 public class WalkCode : MonoBehaviour
 {
-    private Rigidbody rb;
+    private Rigidbody _rb;
 
     [Header("Camera")]
-    public Camera playerCamera;
-    public float fov = 60f;
-    public bool cameraCanMove = true;
-    public float mouseSensitivity = 2f;
-    public float maxLookAngle = 50f;
+    public Camera _playerCamera;
+    public float _fov = 60f;
+    public bool _cameraCanMove = true;
+    public float _mouseSensitivity = 2f;
+    public float _maxLookAngle = 50f;
 
-    private float yaw = 0f;
-    private float pitch = 0f;
+    private float _yaw = 0f;
+    private float _pitch = 0f;
 
 
-    [Header("SOM")]
-    [SerializeField] private AudioClip[] sonsPasso;
-    [SerializeField] private float tempoEntrePassos = 0.5f;
-    private float timerPasso;
-    [SerializeField] private AudioClip somSair;
-    [SerializeField] private AudioClip somEntrarLeme;
+    [Header("Sound")]
+    [SerializeField] private AudioClip[] _sonsPasso;
+    [SerializeField] private float _tempoEntrePassos = 0.5f;
+    private float _timerPasso;
+    [SerializeField] private AudioClip _somSair;
+    [SerializeField] private AudioClip _somEntrarLeme;
 
 
     [Header("Crosshair")]
-    public bool crosshair = true;
-    public Image crosshairObject;
-    public Sprite crosshairImage;
+    public bool _crosshair = true;
+    public Image _crosshairObject;
+    public Sprite _crosshairImage;
 
     [Header("Movement")]
-    public bool playerCanMove = true;
-    public float walkSpeed = 5f;
-    public float maxVelocityChange = 10f;
+    public bool _playerCanMove = true;
+    public float _walkSpeed = 5f;
+    public float _maxVelocityChange = 10f;
 
-    private bool isWalking = false;
+    private bool _isWalking = false;
     private bool _inPlaneRange;
-    private DirigivelController airplaneCode;
+    private IAirplaneble _airplaneCode;
     void Awake()
     {
-        rb = GetComponent<Rigidbody>();
-        playerCamera.fieldOfView = fov;
+        _rb = GetComponent<Rigidbody>();
+        _playerCamera.fieldOfView = _fov;
     }
 
     void Start()
@@ -51,14 +51,14 @@ public class WalkCode : MonoBehaviour
 
 
 
-        if (crosshair && crosshairObject != null)
+        if (_crosshair && _crosshairObject != null)
         {
-            crosshairObject.enabled = true;
-            crosshairObject.sprite = crosshairImage;
+            _crosshairObject.enabled = true;
+            _crosshairObject.sprite = _crosshairImage;
         }
-        else if (crosshairObject != null)
+        else if (_crosshairObject != null)
         {
-            crosshairObject.enabled = false;
+            _crosshairObject.enabled = false;
         }
     }
 
@@ -66,41 +66,42 @@ public class WalkCode : MonoBehaviour
     void Update()
     {
 
-        if (cameraCanMove)
+        if (_cameraCanMove)
         {
-            yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
-            pitch -= Input.GetAxis("Mouse Y") * mouseSensitivity;
+            _yaw += Input.GetAxis("Mouse X") * _mouseSensitivity;
+            _pitch -= Input.GetAxis("Mouse Y") * _mouseSensitivity;
 
-            pitch = Mathf.Clamp(pitch, -maxLookAngle, maxLookAngle);
+            _pitch = Mathf.Clamp(_pitch, -_maxLookAngle, _maxLookAngle);
 
-            transform.localRotation = Quaternion.Euler(0, yaw, 0);
-            playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
+            transform.localRotation = Quaternion.Euler(0, _yaw, 0);
+            _playerCamera.transform.localRotation = Quaternion.Euler(_pitch, 0, 0);
         }
         if(!_inPlaneRange)
             return;
 
         if (Input.GetButtonDown("Use"))
         {
-            rb.isKinematic = true;
-            airplaneCode.AirplaneController(true);
-            playerCanMove = false;
+            _airplaneCode.InAirPlaneVerifier(true);
+            _rb.isKinematic = true;
+            _playerCanMove = false;
             if (Input.GetButtonDown("Use"))
-{
-    rb.isKinematic = true;
-    airplaneCode.AirplaneController(true);
-    playerCanMove = false;
+            {
+                _rb.isKinematic = true;
+                _airplaneCode.InAirPlaneVerifier(true);
+                _playerCanMove = false;
 
-    if (somEntrarLeme != null)
-        AudioManager.instance.TocarSom(somEntrarLeme);
-}
+                if (_somEntrarLeme != null)
+                    AudioManager.instance.TocarSom(_somEntrarLeme);
+
+            }
         }
         if (Input.GetButtonDown("Leave"))
         {
-            rb.isKinematic = false;
-            airplaneCode.AirplaneController(false);
-            playerCanMove = true;
-            if (somSair != null)
-    AudioManager.instance.TocarSom(somSair);
+            _airplaneCode.InAirPlaneVerifier(false);
+            _rb.isKinematic = false;
+            _playerCanMove = true;
+            if (_somSair != null)
+                AudioManager.instance.TocarSom(_somSair);
             
         }
     }
@@ -108,45 +109,45 @@ public class WalkCode : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (playerCanMove)
+        if (_playerCanMove)
         {
 
             Vector3 input = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
 
-            isWalking = input.sqrMagnitude > 0.01f;
-            if (isWalking && rb.linearVelocity.magnitude > 0.1f)
+            _isWalking = input.sqrMagnitude > 0.01f;
+            if (_isWalking && _rb.linearVelocity.magnitude > 0.1f)
             {
-                timerPasso -= Time.fixedDeltaTime;
+                _timerPasso -= Time.fixedDeltaTime;
 
-                if (timerPasso <= 0f)
+                if (_timerPasso <= 0f)
                 {
-                    if (sonsPasso.Length > 0 && AudioManager.instance != null)
+                    if (_sonsPasso.Length > 0 && AudioManager.instance != null)
                     {
                         AudioManager.instance.TocarSom(
-                            sonsPasso[Random.Range(0, sonsPasso.Length)]
+                            _sonsPasso[Random.Range(0, _sonsPasso.Length)]
                         );
                     }
 
-                    timerPasso = tempoEntrePassos;
+                    _timerPasso = _tempoEntrePassos;
                 }
             }
             else
             {
-                timerPasso = 0f;
+                _timerPasso = 0f;
             }
 
-            Vector3 targetVelocity = transform.TransformDirection(input.normalized) * walkSpeed;
+            Vector3 targetVelocity = transform.TransformDirection(input.normalized) * _walkSpeed;
 
 
-            Vector3 currentVelocity = rb.linearVelocity;
+            Vector3 currentVelocity = _rb.linearVelocity;
 
             Vector3 velocityChange = targetVelocity - currentVelocity;
 
-            velocityChange.x = Mathf.Clamp(velocityChange.x, -maxVelocityChange, maxVelocityChange);
-            velocityChange.z = Mathf.Clamp(velocityChange.z, -maxVelocityChange, maxVelocityChange);
+            velocityChange.x = Mathf.Clamp(velocityChange.x, -_maxVelocityChange, _maxVelocityChange);
+            velocityChange.z = Mathf.Clamp(velocityChange.z, -_maxVelocityChange, _maxVelocityChange);
             velocityChange.y = 0;
 
-            rb.AddForce(velocityChange, ForceMode.VelocityChange);
+            _rb.AddForce(velocityChange, ForceMode.VelocityChange);
 
         }
     }
@@ -154,7 +155,7 @@ public class WalkCode : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log(other.gameObject);
-        if (!other.gameObject.TryGetComponent(out airplaneCode))
+        if (!other.gameObject.TryGetComponent(out _airplaneCode))
             return;
 
         _inPlaneRange = true;   
@@ -162,7 +163,8 @@ public class WalkCode : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if(!other.gameObject.TryGetComponent(out airplaneCode))
+        Debug.Log(other.gameObject);
+        if (!other.gameObject.TryGetComponent(out _airplaneCode))
             return;
 
         _inPlaneRange = false;

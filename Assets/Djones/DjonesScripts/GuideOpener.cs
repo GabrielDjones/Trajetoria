@@ -37,6 +37,6 @@ public class GuideOpener : MonoBehaviour
             Time.timeScale = 1f;
         }
         Cursor.visible = _opened;
-        _WalkCode.cameraCanMove = !_opened;
+        _WalkCode._cameraCanMove = !_opened;
     }
 }

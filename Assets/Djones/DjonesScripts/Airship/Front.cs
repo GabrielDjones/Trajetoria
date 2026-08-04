@@ -1,14 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class Front : MonoBehaviour, IAirplaneble
+public class Front : MonoBehaviour
 {
-    [SerializeField] private string scene;
     private void OnTriggerEnter(Collider other)
     {
         if (!other.gameObject.CompareTag("predio"))
             return;
-
-        SceneManager.LoadScene(scene);
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(currentScene);
     }
 }

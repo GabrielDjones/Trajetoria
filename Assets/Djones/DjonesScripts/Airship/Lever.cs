@@ -3,43 +3,32 @@ using UnityEngine;
 public class Lever : MonoBehaviour
 {
     private int _leverPosition;
-    private DirigivelController _dirigivelScript;
+    [SerializeField] private AirplaneController _airplaneController;
     private Animator _animator;
-
-    private void ActiveUp()
-    {
-         _leverPosition = 1;
-
-        _dirigivelScript.AirplaneYDirection(_leverPosition);
-
-        _animator.SetInteger("State", _leverPosition);
-    }
-    private void ActiveDown()
-    {
-        _leverPosition = 2;
-        _dirigivelScript.AirplaneYDirection(_leverPosition);
-    }
+    
     void Start()
     {
-        _dirigivelScript = FindAnyObjectByType(typeof(DirigivelController)) as DirigivelController;
         _animator = GetComponent<Animator>();
     }
     private void Update()
     {
-        if (!_dirigivelScript._InRange)
+        if (!_airplaneController._InRange)
             return;
         if (Input.GetMouseButton(0))
         {
-            ActiveUp();
+            _leverPosition = 1;
+            _airplaneController.AirplaneYDirection(_leverPosition);
+          //  _animator.SetInteger("State", _leverPosition);
         }
         else if (Input.GetMouseButton(1)) 
-        { 
-           ActiveDown();
+        {
+            _leverPosition = 2;
+            _airplaneController.AirplaneYDirection(_leverPosition);
         }
         else
         {
             _leverPosition = 0;
-            _dirigivelScript.AirplaneYDirection(_leverPosition);
+            _airplaneController.AirplaneYDirection(_leverPosition);
         }
     }
 }

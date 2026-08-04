@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class DirigivelController : MonoBehaviour
+public class AirplaneController : MonoBehaviour, IAirplaneble
 {
     [SerializeField] public float velocidade = 8f;
     [SerializeField] private float rotacao = 40f;
@@ -16,21 +16,21 @@ public class DirigivelController : MonoBehaviour
     private bool _active;
     [HideInInspector] public bool _InRange;
     private int _lever;
-  void Start()
+    void Start()
     {
         if (Input.GetButtonDown("Start") && !_active)
-{
-    _active = true;
+        {
+            _active = true;
 
-    if (!_motorLigadoSomTocado && somLeme != null)
-    {
-        AudioManager.instance.TocarSom(somLeme);
-        _motorLigadoSomTocado = true;
-    }
+           if (!_motorLigadoSomTocado && somLeme != null)
+           {
+               AudioManager.instance.TocarSom(somLeme);
+               _motorLigadoSomTocado = true;
+           }
 
-    if (_turnOnFireManager != null)
-        _turnOnFireManager.Invoke();
-}
+           if (_turnOnFireManager != null)
+                _turnOnFireManager.Invoke();
+        }
     }
     void Update()
     {
@@ -65,17 +65,17 @@ public class DirigivelController : MonoBehaviour
         float horizontal = Input.GetAxis("Horizontal");
 
         if (horizontal == 0 || !_active)
-    return;
+            return;
 
            timerVirar -= Time.deltaTime;
 
-       if (timerVirar <= 0f)
-{
-       if (somVirar != null)
-        AudioManager.instance.TocarSom(somVirar);
+        if (timerVirar <= 0f)
+        {
+            if (somVirar != null)
+                AudioManager.instance.TocarSom(somVirar);
 
              timerVirar = tempoEntreSomVirar;
-}
+        }
 
         if (Input.GetAxis("Horizontal") < 0)
         {
@@ -91,7 +91,7 @@ public class DirigivelController : MonoBehaviour
     {
         _lever = lever;
     }
-    public void AirplaneController(bool x)
+    public void InAirPlaneVerifier(bool x)
     {
         _InRange = x;
     }
