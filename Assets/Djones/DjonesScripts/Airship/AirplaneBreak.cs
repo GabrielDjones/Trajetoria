@@ -1,17 +1,12 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class AirplaneBreak : MonoBehaviour
 {
-    [Header("Chance de criar um novo furo")]
     [Range(0f, 100f)]
     [SerializeField] private float _breakChance = 30f;
 
-    [SerializeField] private int _holesToBreak = 3;
-
-    [Header("Pontos onde podem aparecer os furos")]
     [SerializeField] private List<GameObject> _breakPoints;
 
     [SerializeField] private GameObject _smokeVolume;
@@ -21,6 +16,7 @@ public class AirplaneBreak : MonoBehaviour
     private float _actualTime;
 
     private int _numberOfHoles;
+    private int _holesToBreak;
 
     // Lista dos pontos que ainda não foram usados
     private List<GameObject> _availableBreakPoints;
@@ -32,6 +28,7 @@ public class AirplaneBreak : MonoBehaviour
 
         _actualTime = _rollTime;
 
+        _holesToBreak = _breakPoints.Count;    
         // Garante que não tente criar mais furos do que existem
         _holesToBreak = Mathf.Min(_holesToBreak, _breakPoints.Count);
     }
@@ -73,7 +70,8 @@ public class AirplaneBreak : MonoBehaviour
 
         if (_numberOfHoles >= _holesToBreak)
         {
-            SceneManager.LoadScene("Game");
+            int currentScene = SceneManager.GetActiveScene().buildIndex;
+            SceneManager.LoadScene(currentScene);
         }
     }
 

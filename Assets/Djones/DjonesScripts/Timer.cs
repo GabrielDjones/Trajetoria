@@ -15,6 +15,7 @@ public class Timer : MonoBehaviour
         _timerTxt.text = _time;
         if (_timeLeft > 0)
             return;
-        SceneManager.LoadScene("Game");
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(currentScene);
     }
 }
