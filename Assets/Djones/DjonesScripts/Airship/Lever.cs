@@ -3,11 +3,12 @@ using UnityEngine;
 public class Lever : MonoBehaviour
 {
     private int _leverPosition;
-    [SerializeField] private AirplaneController _airplaneController;
+    private AirplaneController _airplaneController;
     private Animator _animator;
     
     void Start()
     {
+        _airplaneController = GetComponentInParent<AirplaneController>();   
         _animator = GetComponent<Animator>();
     }
     private void Update()
