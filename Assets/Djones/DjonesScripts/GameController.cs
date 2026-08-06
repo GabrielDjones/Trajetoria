@@ -1,27 +1,26 @@
-using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class GameController : MonoBehaviour
 {
-    private int _obj;
-    [SerializeField] private string _gameScene;
-    [SerializeField] private int _maxObj;
-    [Space]
-    [Header("Events")]
-    public UnityEvent OnSaveGame;
-    public UnityEvent OnLoadGame;
+    [SerializeField] private string gameScene;
 
-    void Update()
-    {
-        if (_obj < _maxObj)
-            return;
-        SceneManager.LoadScene(_gameScene);
-    }
+    [SerializeField] private int maxParts = 4;
 
-    public void AddObj()
+    [SerializeField] private TMP_Text counterText;
+
+    private int currentParts;
+
+    public void AddPart()
     {
-        _obj++;
+        currentParts++;
+
+        counterText.text = currentParts + "/" + maxParts;
+
+        if (currentParts >= maxParts)
+        {
+            SceneManager.LoadScene(gameScene);
+        }
     }
 }
