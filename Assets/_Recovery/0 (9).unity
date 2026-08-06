@@ -1044,8 +1044,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2af1c400cbd1d0489c666061f3345f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AirplaneBreak
-  _breakChance: 30
-  _holesToBreak: 7
+  _breakChance: 20
+  _rollTime: 8
   _breakPoints:
   - {fileID: 452200827}
   - {fileID: 1664256393}
@@ -1057,17 +1057,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7274705170246300311, guid: 4747450cadd23754bbfa073ed93d13d6, type: 3}
   m_PrefabInstance: {fileID: 3532114736677807053}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1560050015 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 482741684576158905, guid: 4747450cadd23754bbfa073ed93d13d6, type: 3}
-  m_PrefabInstance: {fileID: 3532114736677807053}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1560050001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5a63b5f0ae365b4cb82dc90c01dd41c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DirigivelController
 --- !u!114 &1560050020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1080,7 +1069,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afa771ea8e6362142b4c6d92a461f29b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lever
-  _airplaneController: {fileID: 1560050015}
 --- !u!1 &1662590765
 GameObject:
   m_ObjectHideFlags: 0

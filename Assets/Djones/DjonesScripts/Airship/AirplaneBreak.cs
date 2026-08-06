@@ -3,16 +3,17 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class AirplaneBreak : MonoBehaviour
-{
+{ 
     [Range(0f, 100f)]
     [SerializeField] private float _breakChance = 30f;
 
+    [SerializeField]  private float _rollTime = 5f;
     [SerializeField] private List<GameObject> _breakPoints;
 
+    [Header("VFX")]
     [SerializeField] private GameObject _smokeVolume;
     [SerializeField] private GameObject _smokeVfx;
 
-    private float _rollTime = 5f;
     private float _actualTime;
 
     private int _numberOfHoles;
