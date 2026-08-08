@@ -75,26 +75,44 @@ public class PlayerControlOBJs : MonoBehaviour
     }
 
     private void TryPickup()
+{
+    if (cam == null)
     {
-        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-
-        if (!Physics.Raycast(ray, out RaycastHit hit, pickupDistance, pickupLayer))
-            return;
-
-        Rigidbody rb = hit.collider.attachedRigidbody;
-
-        if (rb == null)
-            return;
-
-        heldObject = rb;
-
-        heldObject.useGravity = false;
-        heldObject.linearDamping = 8f;
-        heldObject.angularDamping = 8f;
-        heldObject.interpolation = RigidbodyInterpolation.Interpolate;
-
-        targetRotation = heldObject.rotation.eulerAngles;
+        Debug.LogError("PlayerControlOBJs: Camera não encontrada!");
+        return;
     }
+
+    Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+
+    Debug.DrawRay(ray.origin, ray.direction * pickupDistance, Color.red, 2f);
+
+    if (!Physics.Raycast(ray, out RaycastHit hit, pickupDistance))
+    {
+        Debug.Log("Pickup: não acertou nenhum objeto.");
+        return;
+    }
+
+    Debug.Log("Pickup: acertou " + hit.collider.name);
+
+    Rigidbody rb = hit.collider.attachedRigidbody;
+
+    if (rb == null)
+    {
+        Debug.LogWarning("Pickup: o objeto acertado não possui Rigidbody.");
+        return;
+    }
+
+    heldObject = rb;
+
+    heldObject.useGravity = false;
+    heldObject.linearDamping = 8f;
+    heldObject.angularDamping = 8f;
+    heldObject.interpolation = RigidbodyInterpolation.Interpolate;
+
+    targetRotation = heldObject.rotation.eulerAngles;
+
+    Debug.Log("OBJETO PEGADO: " + heldObject.gameObject.name);
+}
 
     private void MoveObject()
     {
