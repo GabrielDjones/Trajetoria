@@ -76,29 +76,21 @@ public class PlayerControlOBJs : MonoBehaviour
 
     private void TryPickup()
 {
-    if (cam == null)
-    {
-        Debug.LogError("PlayerControlOBJs: Camera não encontrada!");
-        return;
-    }
-
     Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-
-    Debug.DrawRay(ray.origin, ray.direction * pickupDistance, Color.red, 2f);
 
     if (!Physics.Raycast(ray, out RaycastHit hit, pickupDistance))
     {
-        Debug.Log("Pickup: não acertou nenhum objeto.");
+        Debug.Log("Não acertou nada.");
         return;
     }
 
-    Debug.Log("Pickup: acertou " + hit.collider.name);
+    Debug.Log("Acertou: " + hit.collider.name);
 
     Rigidbody rb = hit.collider.attachedRigidbody;
 
     if (rb == null)
     {
-        Debug.LogWarning("Pickup: o objeto acertado não possui Rigidbody.");
+        Debug.LogWarning("Acertou a hélice, mas não encontrou Rigidbody!");
         return;
     }
 
@@ -111,7 +103,7 @@ public class PlayerControlOBJs : MonoBehaviour
 
     targetRotation = heldObject.rotation.eulerAngles;
 
-    Debug.Log("OBJETO PEGADO: " + heldObject.gameObject.name);
+    Debug.Log("Hélice pega: " + heldObject.name);
 }
 
     private void MoveObject()
