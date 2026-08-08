@@ -152,6 +152,7 @@ Transform:
   - {fileID: 450984541}
   - {fileID: 741293905}
   - {fileID: 616820476}
+  - {fileID: 1538008299}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &78263898
@@ -951,8 +952,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnginePart
   type: 3
---- !u!65 &616820484
-BoxCollider:
+--- !u!64 &616820484
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -969,9 +970,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.0006465442, y: 0.0001519223, z: 0.00015219548}
-  m_Center: {x: -2.9630224e-13, y: -0.000006199471, z: 0.000054654538}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8751430870614515090, guid: aa197b7aeb854ff4988ef87ca72fe31a, type: 3}
 --- !u!1001 &720021220
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2695,6 +2697,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 2.0000002, z: 0}
   m_Center: {x: -0.000000014901161, y: 0.000000059604645, z: 0}
+--- !u!1 &1538008298
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1538008299}
+  m_Layer: 0
+  m_Name: Helice
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1538008299
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538008298}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5408433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1628354655
 GameObject:
   m_ObjectHideFlags: 0
@@ -2900,15 +2933,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6366293149877152165, guid: 5ba6a484ea3df7b438ae696db5960728, type: 3}
       propertyPath: m_LocalScale.x
-      value: 13292.758
+      value: 21633.965
       objectReference: {fileID: 0}
     - target: {fileID: 6366293149877152165, guid: 5ba6a484ea3df7b438ae696db5960728, type: 3}
       propertyPath: m_LocalScale.y
-      value: 13292.757
+      value: 21643.14
       objectReference: {fileID: 0}
     - target: {fileID: 6366293149877152165, guid: 5ba6a484ea3df7b438ae696db5960728, type: 3}
       propertyPath: m_LocalScale.z
-      value: 13292.758
+      value: 21633.965
       objectReference: {fileID: 0}
     - target: {fileID: 6366293149877152165, guid: 5ba6a484ea3df7b438ae696db5960728, type: 3}
       propertyPath: m_LocalPosition.x
