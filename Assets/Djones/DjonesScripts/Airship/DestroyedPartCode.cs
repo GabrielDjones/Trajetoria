@@ -19,7 +19,7 @@ public class DestroyedPartCode : MonoBehaviour
             return;
 
         Destroy(other.gameObject);
-
+        _airplaneBreakManager.ReturnBreakPoint(gameObject);
         gameObject.SetActive(false);
     }
 }

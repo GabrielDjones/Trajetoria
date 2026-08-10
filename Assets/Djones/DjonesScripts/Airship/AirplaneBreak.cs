@@ -89,4 +89,14 @@ public class AirplaneBreak : MonoBehaviour
 
         _availableBreakPoints.RemoveAt(index);
     }
+
+    public void ReturnBreakPoint(GameObject breakPoint)
+    {
+        if (!_availableBreakPoints.Contains(breakPoint))
+        {
+            breakPoint.SetActive(false);
+            _availableBreakPoints.Add(breakPoint);
+            _numberOfHoles = Mathf.Max(0, _numberOfHoles - 1);
+        }
+    }
 }

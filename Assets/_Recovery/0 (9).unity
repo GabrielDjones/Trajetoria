@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 452200830}
   - component: {fileID: 452200829}
   - component: {fileID: 452200828}
+  - component: {fileID: 452200832}
   m_Layer: 0
   m_Name: wire
   m_TagString: Untagged
@@ -230,6 +231,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1560050014}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &452200832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452200827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40a44b8224e7d7e42a6534f104148ae4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyedPartCode
+  _particles: {fileID: 0}
+  _repairKitTag: RepairKit
 --- !u!1 &502034409
 GameObject:
   m_ObjectHideFlags: 0
