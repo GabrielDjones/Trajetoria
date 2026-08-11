@@ -1,6 +1,7 @@
 using UnityEngine;
 
-public interface IInteractable
+public interface Iinteractable
 {
-    void Active();
+    public void ShowOutline();
+    public void HideOutline();
 }

@@ -127,54 +127,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1981465015}
     m_Modifications:
-    - target: {fileID: 968044359050210772, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.22218
-      objectReference: {fileID: 0}
-    - target: {fileID: 968044359050210772, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.22218
-      objectReference: {fileID: 0}
-    - target: {fileID: 968044359050210772, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.22218
-      objectReference: {fileID: 0}
-    - target: {fileID: 2237736289674315491, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_Time
-      value: 1.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2237736289674315491, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].time
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2237736289674315491, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
-      value: 0.5551471
-      objectReference: {fileID: 0}
-    - target: {fileID: 2525983245855225288, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_Time
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2525983245855225288, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].time
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2525983245855225288, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
-      value: 0.5551471
-      objectReference: {fileID: 0}
-    - target: {fileID: 5380413717591134089, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_Time
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5380413717591134089, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].time
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5380413717591134089, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
-      value: 0.5551471
-      objectReference: {fileID: 0}
     - target: {fileID: 6489998806187043911, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -219,34 +171,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: VFX_Trail_Dark
       objectReference: {fileID: 0}
-    - target: {fileID: 7387145490116531538, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7492415001583430834, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.22218
-      objectReference: {fileID: 0}
-    - target: {fileID: 7492415001583430834, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.22218
-      objectReference: {fileID: 0}
-    - target: {fileID: 7492415001583430834, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.22218
-      objectReference: {fileID: 0}
-    - target: {fileID: 9222346578200200923, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.22218
-      objectReference: {fileID: 0}
-    - target: {fileID: 9222346578200200923, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.22218
-      objectReference: {fileID: 0}
-    - target: {fileID: 9222346578200200923, guid: 1351e3a631e894340ad8d4b164659dc0, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.22218
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -272,6 +196,7 @@ GameObject:
   - component: {fileID: 412440280}
   - component: {fileID: 412440279}
   - component: {fileID: 412440278}
+  - component: {fileID: 412440285}
   m_Layer: 0
   m_Name: Cube
   m_TagString: RepairKit
@@ -430,6 +355,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &412440285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 412440277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &452200827
 GameObject:
   m_ObjectHideFlags: 0
@@ -808,6 +751,7 @@ GameObject:
   - component: {fileID: 904088283}
   - component: {fileID: 904088286}
   - component: {fileID: 904088285}
+  - component: {fileID: 904088287}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1030,6 +974,19 @@ MonoBehaviour:
   maxVelocity: 15
   rotationForce: 12
   holdOffset: {x: -0.45, y: -0.2, z: 2}
+--- !u!114 &904088287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904088277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44ee36439b83f44409d6bcf5e1b92613, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction
+  _interactionRange: 3
 --- !u!1 &1090800858
 GameObject:
   m_ObjectHideFlags: 0
@@ -1753,7 +1710,9 @@ GameObject:
   - component: {fileID: 1981465012}
   - component: {fileID: 1981465011}
   - component: {fileID: 1981465010}
+  - component: {fileID: 1981465017}
   - component: {fileID: 1981465009}
+  - component: {fileID: 1981465016}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: RepairKit
@@ -1913,6 +1872,36 @@ Transform:
   - {fileID: 312403288}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1981465016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1981465008}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &1981465017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1981465008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef9d9030105340440a9cbed1117aa233, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutlineActive
 --- !u!1 &1994363014 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7429235195945510454, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
