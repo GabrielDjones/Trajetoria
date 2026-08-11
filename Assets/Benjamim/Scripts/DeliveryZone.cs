@@ -12,33 +12,24 @@ public class DeliveryZone : MonoBehaviour
 
         if (part == null)
         {
-            Debug.Log("O objeto não possui DeliveryPart.");
             return;
         }
-
         if (part.delivered)
-        {
-            Debug.Log("Essa peça já foi entregue.");
+        {        
             return;
         }
-
         part.delivered = true;
 
         Rigidbody rb = part.GetComponent<Rigidbody>();
 
         if (rb != null)
         {
-            rb.isKinematic = true;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
 
         Collider col = other.GetComponent<Collider>();
 
-        if (col != null)
-            col.enabled = false;
-
-        Debug.Log("PEÇA ENTREGUE: " + part.gameObject.name);
 
         controller.AddPart();
     }

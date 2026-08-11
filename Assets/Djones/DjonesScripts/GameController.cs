@@ -1,5 +1,7 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class GameController : MonoBehaviour
@@ -12,37 +14,59 @@ public class GameController : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private TMP_Text counterText;
+    [SerializeField] private GameObject continueButton;
+    [SerializeField] private GameObject NextStagePanel;
 
     private int currentParts = 0;
+    private bool continuePressed = false;
 
     private void Start()
     {
-        Debug.Log("GAME CONTROLLER INICIOU");
-
         UpdateCounter();
+
+        if (continueButton != null)
+            continueButton.SetActive(false);
     }
 
     public void AddPart()
     {
-        currentParts++;
+        if (currentParts >= maxParts)
+            return;
 
-        Debug.Log("PEÇA ADICIONADA: " + currentParts);
+        currentParts++;
 
         UpdateCounter();
 
         if (currentParts >= maxParts)
         {
-            SceneManager.LoadScene(gameScene);
+            StartCoroutine(WaitForContinue());
         }
+    }
+
+    private IEnumerator WaitForContinue()
+    {
+        //colocar som de vitória
+        yield return new WaitForSeconds(1);
+        if (continueButton != null)
+            continueButton.SetActive(true);
+        NextStagePanel.SetActive(true);
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.Confined;
+
+        yield return new WaitUntil(() => continuePressed);
+
+        SceneManager.LoadScene(gameScene);
+    }
+
+    public void ContinueGame()
+    {
+        continuePressed = true;
     }
 
     private void UpdateCounter()
     {
         if (counterText == null)
-        {
-            Debug.LogError("COUNTER TEXT ESTÁ NULL!");
             return;
-        }
 
         counterText.text = currentParts + "/" + maxParts;
 
