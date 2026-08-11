@@ -19,7 +19,7 @@ public class PlayerControlOBJs : MonoBehaviour
     [Header("Offsets")]
     [SerializeField] private Vector3 holdOffset = new Vector3(-0.45f, -0.2f, 2f);
 
-    private Rigidbody heldObject;
+    [HideInInspector] public Rigidbody heldObject;
     private Camera cam;
     private Transform holdPoint;
 
@@ -75,36 +75,30 @@ public class PlayerControlOBJs : MonoBehaviour
     }
 
     private void TryPickup()
-{
-    Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-
-    if (!Physics.Raycast(ray, out RaycastHit hit, pickupDistance))
     {
-        Debug.Log("Não acertou nada.");
-        return;
+        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+
+        if (!Physics.Raycast(ray, out RaycastHit hit, pickupDistance))
+            return;
+
+        Rigidbody rb = hit.collider.attachedRigidbody;
+
+        if (rb == null)
+            return;
+
+        heldObject = rb;
+
+        heldObject.useGravity = false;
+        heldObject.linearDamping = 8f;
+        heldObject.angularDamping = 8f;
+        heldObject.interpolation = RigidbodyInterpolation.Interpolate;
+
+        targetRotation = heldObject.rotation.eulerAngles;
+
+        if (!heldObject.TryGetComponent(out OutlineActive _outline))
+            return;
+        _outline.enabled = false;
     }
-
-    Debug.Log("Acertou: " + hit.collider.name);
-
-    Rigidbody rb = hit.collider.attachedRigidbody;
-
-    if (rb == null)
-    {
-        Debug.LogWarning("Acertou a hélice, mas não encontrou Rigidbody!");
-        return;
-    }
-
-    heldObject = rb;
-
-    heldObject.useGravity = false;
-    heldObject.linearDamping = 8f;
-    heldObject.angularDamping = 8f;
-    heldObject.interpolation = RigidbodyInterpolation.Interpolate;
-
-    targetRotation = heldObject.rotation.eulerAngles;
-
-    Debug.Log("Hélice pega: " + heldObject.name);
-}
 
     private void MoveObject()
     {
@@ -176,6 +170,10 @@ public class PlayerControlOBJs : MonoBehaviour
         heldObject.linearDamping = 0f;
         heldObject.angularDamping = 0.05f;
 
+        if (heldObject.TryGetComponent(out OutlineActive _outline))
+        {
+            _outline.enabled = false;
+        }
         heldObject = null;
     }
 

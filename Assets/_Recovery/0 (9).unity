@@ -974,6 +974,7 @@ MonoBehaviour:
   maxVelocity: 15
   rotationForce: 12
   holdOffset: {x: -0.45, y: -0.2, z: 2}
+  heldObject: {fileID: 0}
 --- !u!114 &904088287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1710,9 +1711,7 @@ GameObject:
   - component: {fileID: 1981465012}
   - component: {fileID: 1981465011}
   - component: {fileID: 1981465010}
-  - component: {fileID: 1981465017}
   - component: {fileID: 1981465009}
-  - component: {fileID: 1981465016}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: RepairKit
@@ -1872,36 +1871,6 @@ Transform:
   - {fileID: 312403288}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1981465016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1981465008}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 0
-  outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 2
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!114 &1981465017
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1981465008}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef9d9030105340440a9cbed1117aa233, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OutlineActive
 --- !u!1 &1994363014 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7429235195945510454, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}

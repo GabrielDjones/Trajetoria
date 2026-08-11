@@ -36,11 +36,11 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
     void Update()
     {
 
-        if (_active && transform.position.y < 130 && _lever == 1) 
+        if (_active && transform.position.y < 200 && _lever == 1) 
         {
             transform.Translate(Vector3.up * _upVelocity * Time.deltaTime);
         }
-        else if (_active && transform.position.y > 90 && _lever == 2)
+        else if (_active && _lever == 2)
         {
             transform.Translate(Vector3.up * -_upVelocity * Time.deltaTime);
         }

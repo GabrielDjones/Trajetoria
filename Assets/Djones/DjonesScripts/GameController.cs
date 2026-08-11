@@ -46,7 +46,7 @@ public class GameController : MonoBehaviour
     private IEnumerator WaitForContinue()
     {
         //colocar som de vitória
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(4);
         if (continueButton != null)
             continueButton.SetActive(true);
         NextStagePanel.SetActive(true);

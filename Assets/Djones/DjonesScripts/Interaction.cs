@@ -15,8 +15,10 @@ public class Interaction : MonoBehaviour
 
     void Update()
     {
+       
         if (Physics.Raycast(MainCamera.transform.position, MainCamera.transform.forward, out RaycastHit hit, _interactionRange))
         {
+
             if (hit.collider.TryGetComponent(out Iinteractable interactable))
             {
                 if (Target == interactable)
@@ -24,10 +26,19 @@ public class Interaction : MonoBehaviour
                 Target = interactable; //sendo outro objeto, ele se torna o novo alvo
                 Target.ShowOutline();
             }
+
             else
             { // caso o raycast acerte algo que não seja interagivel, ele desativa  o ultimo objeto
                 Target?.HideOutline();
                 Target = null;
+            }
+
+            if( hit.collider.TryGetComponent(out SpawnItem spawner))
+            {
+                if (Input.GetKeyDown(KeyCode.E))
+                {
+                    spawner.Spawn();
+                }
             }
         }
         else
@@ -35,5 +46,6 @@ public class Interaction : MonoBehaviour
             Target?.HideOutline();
             Target = null;
         }
+
     }
 }
