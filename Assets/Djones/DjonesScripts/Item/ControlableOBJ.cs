@@ -105,12 +105,14 @@ public class ControlableOBJ : MonoBehaviour, IControllable
         rb.useGravity = true;
         rb.isKinematic = false;
         rb.linearDamping = followDrag;
+
     }
 
     public void Drop()
     {
         isHeldLocal = false;
         holdPoint = null;
+
 
         rb.linearDamping = 0f;
     }
