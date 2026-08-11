@@ -23,7 +23,11 @@ public class CheckPoint : MonoBehaviour
         }
         Debug.Log(other.gameObject.name);
         if (!other.gameObject.TryGetComponent(out IAirplaneble airplaneFront))
+        {
+           // print("o objeto é" other.gameObject.name);
             return;
+        }
+           
 
       
         if(_nextPoint != null)
@@ -31,9 +35,9 @@ public class CheckPoint : MonoBehaviour
             _nextPoint.Invoke();
         }
         if (somCheckpoint != null)
-{
-    AudioManager.instance.TocarSom(somCheckpoint);
-}
+        {
+             AudioManager.instance.TocarSom(somCheckpoint);
+        }
 
         if (!_finalPoint)
             return;
@@ -82,7 +86,7 @@ public class CheckPoint : MonoBehaviour
 
     if (somAparecer != null)
     {
-        AudioManager.instance.TocarSom(somAparecer);
+       // AudioManager.instance.TocarSom(somAparecer);
     }
 }
 }
