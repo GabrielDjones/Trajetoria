@@ -1,21 +1,25 @@
 using UnityEngine;
 
 public class SpawnItem : MonoBehaviour
-{  
+{
     [SerializeField] private GameObject objectToSpawn;
+    [SerializeField] private GameObject parentObject;
     [SerializeField] private int spawnIndex = 3;
+
     public void Spawn()
     {
-        if (objectToSpawn == null) 
-            return;
-        if (spawnIndex == 0)
+        print("spawned");
+        if (objectToSpawn == null)
             return;
 
+        if (spawnIndex == 0)
+            return;
+        spawnIndex--;
         Instantiate(
             objectToSpawn,
             transform.position,
-            transform.rotation
+            transform.rotation,
+            parentObject.transform
         );
     }
-
 }
