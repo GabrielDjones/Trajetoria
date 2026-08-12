@@ -6500,8 +6500,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -266, y: 55.983387}
-  m_SizeDelta: {x: 200, y: 176.0334}
+  m_AnchoredPosition: {x: -270.19562, y: 42.192535}
+  m_SizeDelta: {x: 212.3912, y: 203.6151}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &352157021
 MonoBehaviour:
@@ -6523,8 +6523,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ":PAINEL DE CONTROLE DE FOGO: \n(coloque carv\xE3o para reabastecer na
-    parte do fundo)"
+  m_text: " - PAINEL DE CONTROLE DE FOGO -\ncoloque carv\xE3o para reabastecer na
+    parte do fundo"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2032339f567bde146b32a51cb1425adf, type: 2}
   m_sharedMaterial: {fileID: 21694689038030200, guid: 2032339f567bde146b32a51cb1425adf, type: 2}
@@ -28441,7 +28441,7 @@ MonoBehaviour:
   _guide:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 214073168}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -28456,7 +28456,7 @@ MonoBehaviour:
   _close:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 214073168}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -29092,7 +29092,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ":OBJETOS:\nSEGURAR- \nBot\xE3o Direito do Mouse"
+  m_text: "-OBJETOS-\nSEGURAR\nBot\xE3o Direito do Mouse"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2032339f567bde146b32a51cb1425adf, type: 2}
   m_sharedMaterial: {fileID: 21694689038030200, guid: 2032339f567bde146b32a51cb1425adf, type: 2}
@@ -33550,7 +33550,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -49.999985, y: 55.983387}
+  m_AnchoredPosition: {x: -34, y: 55.983387}
   m_SizeDelta: {x: 200, y: 176.0334}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1715348371
@@ -33573,8 +33573,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ":LEME:\nJ - SEGURAR  o leme\nH - LIGAR\nESC - SAIR do leme\nBot\xF5es
-    do Mouse \nEsquerdo - SUBIR\nDireito - DESCER"
+  m_text: "- LEME -\nJ - SEGURAR  o leme\nH - LIGAR\nESC - SAIR do leme\n - Bot\xF5es
+    do Mouse -\nEsquerdo - SUBIR\nDireito - DESCER"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2032339f567bde146b32a51cb1425adf, type: 2}
   m_sharedMaterial: {fileID: 21694689038030200, guid: 2032339f567bde146b32a51cb1425adf, type: 2}
