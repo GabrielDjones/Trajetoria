@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 namespace SlimUI.ModernMenu{
 	public class UIMenuManager : MonoBehaviour {
 		private Animator CameraObject;
+		[Header("SAVE")]
+[SerializeField] private Button continueButton;
 
 		// campaign button sub menu
         [Header("MENUS")]
@@ -81,16 +83,21 @@ namespace SlimUI.ModernMenu{
         public AudioSource swooshSound;
 
 		void Start(){
-			CameraObject = transform.GetComponent<Animator>();
+    CameraObject = transform.GetComponent<Animator>();
 
-			playMenu.SetActive(false);
-			exitMenu.SetActive(false);
-			if(extrasMenu) extrasMenu.SetActive(false);
-			firstMenu.SetActive(true);
-			mainMenu.SetActive(true);
+    playMenu.SetActive(false);
+    exitMenu.SetActive(false);
 
-			SetThemeColors();
-		}
+    if(extrasMenu)
+        extrasMenu.SetActive(false);
+
+    firstMenu.SetActive(true);
+    mainMenu.SetActive(true);
+
+    SetThemeColors();
+
+    UpdateContinueButton();
+}
 
 		void SetThemeColors()
 		{
@@ -129,6 +136,28 @@ namespace SlimUI.ModernMenu{
 			playMenu.SetActive(true);
 			mainMenu.SetActive(false);
 		}
+		public void NewGame()
+{
+    SaveManager.Instance.DeleteSave();
+
+    UpdateContinueButton();
+}
+		public void ContinueGame()
+{
+    string sceneName = SaveManager.Instance.GetSavedScene();
+
+    if (string.IsNullOrEmpty(sceneName))
+        return;
+
+    LoadScene(sceneName);
+}
+		private void UpdateContinueButton()
+{
+    if (continueButton == null)
+        return;
+
+    continueButton.interactable = SaveManager.Instance.HasSave();
+}
 
 		public void ReturnMenu(){
 			playMenu.SetActive(false);
@@ -137,11 +166,23 @@ namespace SlimUI.ModernMenu{
 			mainMenu.SetActive(true);
 		}
 
-		public void LoadScene(string scene){
-			if(scene != ""){
-				StartCoroutine(LoadAsynchronously(scene));
-			}
-		}
+		public void LoadScene(string scene)
+{
+    if(scene != "")
+    {
+        StartCoroutine(LoadAsynchronously(scene));
+    }
+}
+
+public void SaveAndLoadScene(string scene)
+{
+    if(scene != "")
+    {
+        SaveManager.Instance.SaveScene(scene);
+        StartCoroutine(LoadAsynchronously(scene));
+    }
+}
+		
 
 		public void  DisablePlayCampaign(){
 			playMenu.SetActive(false);
