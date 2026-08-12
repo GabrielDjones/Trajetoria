@@ -693,6 +693,10 @@ PrefabInstance:
       value: 55.9
       objectReference: {fileID: 0}
     - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: holdDistance
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: pickupDistance
       value: 2
       objectReference: {fileID: 0}
@@ -829,6 +833,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5408433}
     m_Modifications:
+    - target: {fileID: 631029502177552071, guid: e4e995474ff832b41bb5d727e55ef64a, type: 3}
+      propertyPath: m_Size.x
+      value: 2.685748
+      objectReference: {fileID: 0}
+    - target: {fileID: 631029502177552071, guid: e4e995474ff832b41bb5d727e55ef64a, type: 3}
+      propertyPath: m_Size.y
+      value: 2.9576194
+      objectReference: {fileID: 0}
+    - target: {fileID: 631029502177552071, guid: e4e995474ff832b41bb5d727e55ef64a, type: 3}
+      propertyPath: m_Size.z
+      value: 0.957258
+      objectReference: {fileID: 0}
+    - target: {fileID: 631029502177552071, guid: e4e995474ff832b41bb5d727e55ef64a, type: 3}
+      propertyPath: m_Center.x
+      value: 0.023144593
+      objectReference: {fileID: 0}
+    - target: {fileID: 631029502177552071, guid: e4e995474ff832b41bb5d727e55ef64a, type: 3}
+      propertyPath: m_Center.y
+      value: 0.02206786
+      objectReference: {fileID: 0}
+    - target: {fileID: 631029502177552071, guid: e4e995474ff832b41bb5d727e55ef64a, type: 3}
+      propertyPath: m_Center.z
+      value: -0.016806178
+      objectReference: {fileID: 0}
     - target: {fileID: 3040166528539234624, guid: e4e995474ff832b41bb5d727e55ef64a, type: 3}
       propertyPath: m_Layer
       value: 6
