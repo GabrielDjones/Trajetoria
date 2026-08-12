@@ -13,9 +13,20 @@ public class Interaction : MonoBehaviour
 
     void Update()
     {
+
        
         if (Physics.Raycast(MainCamera.transform.position, MainCamera.transform.forward, out RaycastHit hit, _interactionRange))
         {
+            if (hit.collider.TryGetComponent(out SpawnItem spawner))
+            {
+                print("encostou no objeto");
+                if (Input.GetMouseButtonDown(0))
+                {
+                    print("interagiu");
+                    spawner.Spawn();
+                    spawner = null;
+                }
+            }
 
             if (hit.collider.TryGetComponent(out Iinteractable interactable))
             {
@@ -31,15 +42,7 @@ public class Interaction : MonoBehaviour
                 Target = null;
             }
 
-            if( hit.collider.TryGetComponent(out SpawnItem spawner))
-            {
-                print("encostou no objeto");
-                if (Input.GetMouseButtonDown(0))
-                {
-                    print("interagiu");
-                    spawner.Spawn();
-                }
-            }
+          
         }
         else
         { //caso o player não esteja encostando em nada, ele desativa do ultimo objeto
