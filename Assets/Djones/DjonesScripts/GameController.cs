@@ -1,7 +1,6 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class GameController : MonoBehaviour
@@ -18,7 +17,6 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameObject NextStagePanel;
 
     private int currentParts = 0;
-    private bool continuePressed = false;
 
     private void Start()
     {
@@ -26,6 +24,9 @@ public class GameController : MonoBehaviour
 
         if (continueButton != null)
             continueButton.SetActive(false);
+
+        if (NextStagePanel != null)
+            NextStagePanel.SetActive(false);
     }
 
     public void AddPart()
@@ -38,29 +39,26 @@ public class GameController : MonoBehaviour
         UpdateCounter();
 
         if (currentParts >= maxParts)
-        {
-            StartCoroutine(WaitForContinue());
-        }
+            StartCoroutine(ShowNextStage());
     }
 
-    private IEnumerator WaitForContinue()
+    private IEnumerator ShowNextStage()
     {
-        //colocar som de vitória
-        yield return new WaitForSeconds(4);
+        yield return new WaitForSeconds(0.5f);
+
+        if (NextStagePanel != null)
+            NextStagePanel.SetActive(true);
+
         if (continueButton != null)
             continueButton.SetActive(true);
-        NextStagePanel.SetActive(true);
+
         Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.Confined;
-
-        yield return new WaitUntil(() => continuePressed);
-
-        SceneManager.LoadScene(gameScene);
+        Cursor.lockState = CursorLockMode.None;
     }
 
     public void ContinueGame()
     {
-        continuePressed = true;
+        SceneManager.LoadScene(gameScene);
     }
 
     private void UpdateCounter()
