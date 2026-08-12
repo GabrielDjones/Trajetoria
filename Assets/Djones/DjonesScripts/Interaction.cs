@@ -33,8 +33,10 @@ public class Interaction : MonoBehaviour
 
             if( hit.collider.TryGetComponent(out SpawnItem spawner))
             {
-                if (Input.GetKeyDown(KeyCode.E))
+                print("encostou no objeto");
+                if (Input.GetMouseButtonDown(0))
                 {
+                    print("interagiu");
                     spawner.Spawn();
                 }
             }

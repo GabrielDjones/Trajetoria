@@ -26,9 +26,4 @@ public class OutlineActive : MonoBehaviour, Iinteractable
             _Outline.enabled = false;
         }
     }
-
-    public void Interact()
-    {
-       
-    }
 }
