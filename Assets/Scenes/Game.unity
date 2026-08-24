@@ -29183,6 +29183,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 1492025723}
     m_Modifications:
     - target: {fileID: 1251341496898927274, guid: 8fa5143051527e949b0ae174c8430414, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 1251341496898927274, guid: 8fa5143051527e949b0ae174c8430414, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1251341496898927274, guid: 8fa5143051527e949b0ae174c8430414, type: 3}
       propertyPath: ColorModule.gradient.maxGradient.atime0
       value: 33346
       objectReference: {fileID: 0}
@@ -46889,7 +46897,7 @@ MonoBehaviour:
   WarmingPanel: {fileID: 1006037711}
   _slider: {fileID: 639318981}
   _maxFireAmount: 75
-  _coalGain: 35
+  _coalGain: 50
 --- !u!65 &7703015584881974200
 BoxCollider:
   m_ObjectHideFlags: 0
