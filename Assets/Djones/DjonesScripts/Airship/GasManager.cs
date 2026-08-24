@@ -10,6 +10,7 @@ public class GasManager : MonoBehaviour
     private float _currentFire;
     [SerializeField] private float _maxFireAmount = 75f;
 
+    [SerializeField] private float _coalGain = 35;
     private string _coalTag = "coal";
     private AirplaneController _controller;
     private bool _enabled = false;
@@ -62,7 +63,7 @@ public class GasManager : MonoBehaviour
         if (!other.gameObject.CompareTag(_coalTag))
             return;
 
-        _currentFire += 20;
+        _currentFire += _coalGain;
 
         Destroy(other.gameObject);
     }

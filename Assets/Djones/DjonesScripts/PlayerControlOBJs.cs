@@ -58,6 +58,7 @@ public class PlayerControlOBJs : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(1))
         {
+            print("apertou o botão");
             if (heldObject == null)
             {
                 TryPickup();
@@ -83,7 +84,7 @@ public class PlayerControlOBJs : MonoBehaviour
 
         if (!Physics.Raycast(ray, out RaycastHit hit, pickupDistance, pickupLayer))
             return;
-
+        print("raycast");
         Rigidbody rb = hit.collider.attachedRigidbody;
 
         if (rb == null)
