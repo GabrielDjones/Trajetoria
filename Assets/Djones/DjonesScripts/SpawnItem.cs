@@ -20,10 +20,10 @@ public class SpawnItem : MonoBehaviour
         print("spawned");
         if (objectToSpawn == null)
             return;
-        _indexText.text = $"{_actualIndex}/{spawnIndex}";
         if (_actualIndex == 0)
             return;
         _actualIndex--;
+        _indexText.text = $"{_actualIndex}/{spawnIndex}";
         Instantiate(
             objectToSpawn,
             spawnTransform.position,

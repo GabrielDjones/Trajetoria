@@ -19,7 +19,6 @@ public class Interaction : MonoBehaviour
         {
             if (hit.collider.TryGetComponent(out SpawnItem spawner))
             {
-                print("encostou no objeto");
                 if (Input.GetMouseButtonDown(0))
                 {
                     print("interagiu");
