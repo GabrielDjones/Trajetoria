@@ -16,6 +16,12 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameObject continueButton;
     [SerializeField] private GameObject NextStagePanel;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip completeSound;
+    [SerializeField] private AudioClip panelOpenSound;
+    [SerializeField] private AudioClip buttonSound;
+
     private int currentParts = 0;
 
     private void Start()
@@ -39,7 +45,10 @@ public class GameController : MonoBehaviour
         UpdateCounter();
 
         if (currentParts >= maxParts)
+        {
+            PlaySound(completeSound);
             StartCoroutine(ShowNextStage());
+        }
     }
 
     private IEnumerator ShowNextStage()
@@ -48,6 +57,8 @@ public class GameController : MonoBehaviour
 
         if (NextStagePanel != null)
             NextStagePanel.SetActive(true);
+
+        PlaySound(panelOpenSound);
 
         if (continueButton != null)
             continueButton.SetActive(true);
@@ -58,7 +69,16 @@ public class GameController : MonoBehaviour
 
     public void ContinueGame()
     {
+        PlaySound(buttonSound);
         SceneManager.LoadScene(gameScene);
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (audioSource == null || clip == null)
+            return;
+
+        audioSource.PlayOneShot(clip);
     }
 
     private void UpdateCounter()

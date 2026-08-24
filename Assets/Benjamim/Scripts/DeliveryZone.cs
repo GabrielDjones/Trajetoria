@@ -4,6 +4,10 @@ public class DeliveryZone : MonoBehaviour
 {
     [SerializeField] private GameController controller;
 
+    [Header("Delivery Sounds")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip[] deliverySounds;
+
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log("ENTROU NO DELIVERY ZONE: " + other.name);
@@ -11,13 +15,11 @@ public class DeliveryZone : MonoBehaviour
         DeliveryPart part = other.GetComponentInParent<DeliveryPart>();
 
         if (part == null)
-        {
             return;
-        }
+
         if (part.delivered)
-        {        
             return;
-        }
+
         part.delivered = true;
 
         Rigidbody rb = part.GetComponent<Rigidbody>();
@@ -28,9 +30,18 @@ public class DeliveryZone : MonoBehaviour
             rb.angularVelocity = Vector3.zero;
         }
 
-        Collider col = other.GetComponent<Collider>();
-
+        PlayRandomSound();
 
         controller.AddPart();
+    }
+
+    private void PlayRandomSound()
+    {
+        if (audioSource == null || deliverySounds.Length == 0)
+            return;
+
+        int randomIndex = Random.Range(0, deliverySounds.Length);
+
+        audioSource.PlayOneShot(deliverySounds[randomIndex]);
     }
 }

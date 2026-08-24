@@ -1,7 +1,5 @@
 ﻿using UnityEngine;
 
-
-
 public class PlayerControlOBJs : MonoBehaviour
 {
     [Header("Pickup")]
@@ -18,6 +16,11 @@ public class PlayerControlOBJs : MonoBehaviour
 
     [Header("Offsets")]
     [SerializeField] private Vector3 holdOffset = new Vector3(-0.45f, -0.2f, 2f);
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip pickupSound;
+    [SerializeField] private AudioClip dropSound;
 
     [HideInInspector] public Rigidbody heldObject;
     private Camera cam;
@@ -78,7 +81,7 @@ public class PlayerControlOBJs : MonoBehaviour
     {
         Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
-        if (!Physics.Raycast(ray, out RaycastHit hit, pickupDistance))
+        if (!Physics.Raycast(ray, out RaycastHit hit, pickupDistance, pickupLayer))
             return;
 
         Rigidbody rb = hit.collider.attachedRigidbody;
@@ -95,14 +98,16 @@ public class PlayerControlOBJs : MonoBehaviour
 
         targetRotation = heldObject.rotation.eulerAngles;
 
-        if (!heldObject.TryGetComponent(out OutlineActive _outline))
-            return;
-        _outline.enabled = false;
+        if (heldObject.TryGetComponent(out OutlineActive outline))
+        {
+            outline.enabled = false;
+        }
+
+        PlaySound(pickupSound);
     }
 
     private void MoveObject()
     {
-
         Vector3 direction = holdPoint.position - heldObject.position;
 
         heldObject.AddForce(direction * moveForce, ForceMode.Acceleration);
@@ -162,19 +167,30 @@ public class PlayerControlOBJs : MonoBehaviour
 
     public void Drop()
     {
-        heldObject.interpolation = RigidbodyInterpolation.None;
         if (heldObject == null)
             return;
 
+        heldObject.interpolation = RigidbodyInterpolation.None;
         heldObject.useGravity = true;
         heldObject.linearDamping = 0f;
         heldObject.angularDamping = 0.05f;
 
-        if (heldObject.TryGetComponent(out OutlineActive _outline))
+        if (heldObject.TryGetComponent(out OutlineActive outline))
         {
-            _outline.enabled = false;
+            outline.enabled = false;
         }
+
+        PlaySound(dropSound);
+
         heldObject = null;
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (audioSource == null || clip == null)
+            return;
+
+        audioSource.PlayOneShot(clip);
     }
 
     public void ClearHeld()
