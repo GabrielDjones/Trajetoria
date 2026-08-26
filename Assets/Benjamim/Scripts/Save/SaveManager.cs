@@ -19,10 +19,31 @@ public class SaveManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        savePath = Path.Combine(Application.persistentDataPath, "save.json");
+        savePath = Path.Combine(
+            Application.persistentDataPath,
+            "save.json"
+        );
+
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
-    public void SaveScene(string sceneName)
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "MenuScene")
+        {
+            Debug.Log("MENU: não salvando.");
+            return;
+        }
+
+        SaveScene(scene.name);
+    }
+
+    private void SaveScene(string sceneName)
     {
         SaveData data = new SaveData();
         data.sceneName = sceneName;
@@ -31,7 +52,8 @@ public class SaveManager : MonoBehaviour
 
         File.WriteAllText(savePath, json);
 
-        Debug.Log("Save criado: " + sceneName);
+        Debug.Log("SAVE CRIADO: " + sceneName);
+        Debug.Log("CAMINHO: " + savePath);
     }
 
     public bool HasSave()
@@ -58,17 +80,12 @@ public class SaveManager : MonoBehaviour
 
         File.Delete(savePath);
 
-        Debug.Log("Save apagado.");
+        Debug.Log("SAVE APAGADO");
     }
-    public void SaveGame(string sceneName)
-{
-    SaveData data = new SaveData();
-    data.sceneName = sceneName;
-
-    string json = JsonUtility.ToJson(data, true);
-
-    File.WriteAllText(savePath, json);
-
-    Debug.Log("Save criado: " + sceneName);
 }
+
+[System.Serializable]
+public class SaveData
+{
+    public string sceneName;
 }

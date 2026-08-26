@@ -136,21 +136,35 @@ namespace SlimUI.ModernMenu{
 			playMenu.SetActive(true);
 			mainMenu.SetActive(false);
 		}
-		public void NewGame()
-{
-    SaveManager.Instance.DeleteSave();
+        public void NewGame()
+        {
+            if (SaveManager.Instance != null)
+                SaveManager.Instance.DeleteSave();
 
-    UpdateContinueButton();
-}
-		public void ContinueGame()
-{
-    string sceneName = SaveManager.Instance.GetSavedScene();
+            LoadScene("Montagem");
+        }
+        public void ContinueGame()
+        {
+            if (SaveManager.Instance == null)
+            {
+                Debug.LogError("SaveManager não encontrado!");
+                return;
+            }
 
-    if (string.IsNullOrEmpty(sceneName))
-        return;
+            string sceneName = SaveManager.Instance.GetSavedScene();
 
-    LoadScene(sceneName);
-}
+            if (string.IsNullOrEmpty(sceneName))
+            {
+                Debug.Log("Nenhum save encontrado.");
+                return;
+            }
+
+            Debug.Log("CONTINUANDO NA CENA: " + sceneName);
+
+            LoadScene(sceneName);
+        }
+		
+
 		private void UpdateContinueButton()
 {
     if (continueButton == null)
@@ -174,14 +188,6 @@ namespace SlimUI.ModernMenu{
     }
 }
 
-public void SaveAndLoadScene(string scene)
-{
-    if(scene != "")
-    {
-        SaveManager.Instance.SaveScene(scene);
-        StartCoroutine(LoadAsynchronously(scene));
-    }
-}
 		
 
 		public void  DisablePlayCampaign(){
