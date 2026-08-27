@@ -18,7 +18,6 @@ public class GasManager : MonoBehaviour
     private void Awake()
     {
         _currentFire = _maxFireAmount;
-        _enabled = true;
 
         _controller = FindAnyObjectByType<AirplaneController>();
         _initialVelocity = _controller.velocidade;
@@ -56,6 +55,11 @@ public class GasManager : MonoBehaviour
         {
             WarmingPanel.gameObject.SetActive(_currentFire < 40);
         }
+    }
+
+    public void Active()
+    {
+        _enabled = true;
     }
 
     private void OnTriggerEnter(Collider other)

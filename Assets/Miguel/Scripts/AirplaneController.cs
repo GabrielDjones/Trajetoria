@@ -1,38 +1,21 @@
 using UnityEngine;
-using UnityEngine;
 using UnityEngine.Events;
 
 public class AirplaneController : MonoBehaviour, IAirplaneble
 {
     [SerializeField] public float velocidade = 8f;
     [SerializeField] private float rotacao = 40f;
-    [SerializeField] private UnityEvent _turnOnFireManager;
+    [SerializeField] private UnityEvent _turnOnAirPlane;
     [SerializeField] private float _upVelocity = 0.1f;
     [SerializeField] private AudioClip somLeme;
     [SerializeField] private AudioClip somVirar;
     [SerializeField] private float tempoEntreSomVirar = 0.9f;
-    private bool _motorLigadoSomTocado;
     
     private float timerVirar;
     private bool _active;
     [HideInInspector] public bool _InRange;
     private int _lever;
-    void Start()
-    {
-        if (Input.GetButtonDown("Start") && !_active)
-        {
-            _active = true;
-
-           if (!_motorLigadoSomTocado && somLeme != null)
-           {
-               AudioManager.instance.TocarSom(somLeme);
-               _motorLigadoSomTocado = true;
-           }
-
-           if (_turnOnFireManager != null)
-                _turnOnFireManager.Invoke();
-        }
-    }
+ 
     void Update()
     {
 
@@ -59,8 +42,8 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
             if (somLeme != null)
                 AudioManager.instance.TocarSom(somLeme);
 
-            if (_turnOnFireManager != null)
-                _turnOnFireManager.Invoke();
+            if (_turnOnAirPlane != null)
+                _turnOnAirPlane.Invoke();
         }
 
         float horizontal = Input.GetAxis("Horizontal");
