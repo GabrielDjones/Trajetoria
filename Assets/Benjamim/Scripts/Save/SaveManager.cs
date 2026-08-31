@@ -1,3 +1,4 @@
+
 using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -10,6 +11,7 @@ public class SaveManager : MonoBehaviour
 
     private void Awake()
     {
+        DontDestroyOnLoad(gameObject);
         if (Instance != null)
         {
             Destroy(gameObject);
@@ -17,8 +19,6 @@ public class SaveManager : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
-
         savePath = Path.Combine(
             Application.persistentDataPath,
             "save.json"
