@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+
 public class GasManager : MonoBehaviour
 {
     [SerializeField] private Image WarmingPanel;

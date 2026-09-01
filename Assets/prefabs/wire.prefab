@@ -19,7 +19,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3598671074717029548
 Transform:
   m_ObjectHideFlags: 0
@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.11759302, y: 1.58, z: -0.103}
-  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_LocalScale: {x: 7.5, y: 7.5, z: 7.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -110,8 +110,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.29752, y: 0.20128441, z: 0.03562274}
-  m_Center: {x: 0.001149348, y: 0.001524456, z: 0.0058969497}
+  m_Size: {x: 0.29752, y: 0.20128454, z: 0.10584361}
+  m_Center: {x: 0.0011493526, y: 0.001524456, z: -0.029213473}
 --- !u!114 &8796802191685542556
 MonoBehaviour:
   m_ObjectHideFlags: 0
