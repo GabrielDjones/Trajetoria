@@ -1,7 +1,5 @@
-
 using System.IO;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class SaveManager : MonoBehaviour
 {
@@ -11,7 +9,6 @@ public class SaveManager : MonoBehaviour
 
     private void Awake()
     {
-        DontDestroyOnLoad(gameObject);
         if (Instance != null)
         {
             Destroy(gameObject);
@@ -19,31 +16,15 @@ public class SaveManager : MonoBehaviour
         }
 
         Instance = this;
+        DontDestroyOnLoad(gameObject);
+
         savePath = Path.Combine(
             Application.persistentDataPath,
             "save.json"
         );
-
-        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
-    private void OnDestroy()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
-
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (scene.name == "MenuScene")
-        {
-            Debug.Log("MENU: não salvando.");
-            return;
-        }
-
-        SaveScene(scene.name);
-    }
-
-    private void SaveScene(string sceneName)
+    public void SaveScene(string sceneName)
     {
         SaveData data = new SaveData();
         data.sceneName = sceneName;
@@ -75,12 +56,11 @@ public class SaveManager : MonoBehaviour
 
     public void DeleteSave()
     {
-        if (!HasSave())
-            return;
-
-        File.Delete(savePath);
-
-        Debug.Log("SAVE APAGADO");
+        if (HasSave())
+        {
+            File.Delete(savePath);
+            Debug.Log("SAVE APAGADO");
+        }
     }
 }
 

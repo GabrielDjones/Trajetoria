@@ -17,6 +17,7 @@ public class QuitButton : MonoBehaviour
 
     public void Leave() 
     {
-     Application.Quit();    
+     Application.Quit();
+     SaveManager.Instance.DeleteSave();
     }
 }
