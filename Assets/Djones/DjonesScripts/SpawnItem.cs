@@ -7,6 +7,7 @@ public class SpawnItem : MonoBehaviour
     [SerializeField] private GameObject parentObject;
     [SerializeField] private TMP_Text _indexText;
     [SerializeField] private Transform spawnTransform;
+    [SerializeField] private ParticleSystem _spawnParticleSystem;
     [SerializeField] private int spawnIndex = 3;
     private int _actualIndex;
 
@@ -24,6 +25,7 @@ public class SpawnItem : MonoBehaviour
             return;
         _actualIndex--;
         _indexText.text = $"{_actualIndex}/{spawnIndex}";
+        _spawnParticleSystem.Play();
         Instantiate(
             objectToSpawn,
             spawnTransform.position,

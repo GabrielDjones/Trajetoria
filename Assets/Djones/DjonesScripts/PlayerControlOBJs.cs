@@ -153,7 +153,7 @@ public class PlayerControlOBJs : MonoBehaviour
 
         holdDistance += scroll * 2f;
 
-        holdDistance = Mathf.Clamp(holdDistance, 1f, 5f);
+        holdDistance = Mathf.Clamp(holdDistance, 6f, 10f);
 
         holdOffset.z = holdDistance;
     }
