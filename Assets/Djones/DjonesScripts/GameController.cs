@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using DG.Tweening;
 
 public class GameController : MonoBehaviour
 {
@@ -23,9 +24,13 @@ public class GameController : MonoBehaviour
     [SerializeField] private AudioClip buttonSound;
 
     private int currentParts = 0;
+    private Vector3 buttonOriginalScale;
 
     private void Start()
     {
+        if (continueButton != null)
+            buttonOriginalScale = continueButton.transform.localScale;
+
         UpdateCounter();
 
         if (continueButton != null)
@@ -56,12 +61,43 @@ public class GameController : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
 
         if (NextStagePanel != null)
+        {
             NextStagePanel.SetActive(true);
 
-        PlaySound(panelOpenSound);
+            RectTransform panelRect = NextStagePanel.GetComponent<RectTransform>();
+
+            if (panelRect != null)
+            {
+                Vector2 originalPosition = panelRect.anchoredPosition;
+
+                panelRect.anchoredPosition =
+                    originalPosition + new Vector2(0, -500);
+
+                panelRect.DOKill();
+
+                panelRect
+                    .DOAnchorPos(originalPosition, 0.6f)
+                    .SetEase(Ease.OutBack);
+            }
+
+            PlaySound(panelOpenSound);
+        }
+
+        yield return new WaitForSeconds(0.4f);
 
         if (continueButton != null)
+        {
             continueButton.SetActive(true);
+
+            Transform buttonTransform = continueButton.transform;
+
+            buttonTransform.DOKill();
+            buttonTransform.localScale = Vector3.zero;
+
+            buttonTransform
+                .DOScale(buttonOriginalScale, 0.4f)
+                .SetEase(Ease.OutBack);
+        }
 
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
@@ -90,4 +126,5 @@ public class GameController : MonoBehaviour
 
         Debug.Log("CONTADOR ATUALIZADO: " + counterText.text);
     }
+
 }

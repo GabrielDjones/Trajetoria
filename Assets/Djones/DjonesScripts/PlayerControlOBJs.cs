@@ -6,6 +6,9 @@ public class PlayerControlOBJs : MonoBehaviour
     [SerializeField] private float pickupDistance = 4f;
     [SerializeField] private LayerMask pickupLayer;
 
+    [Header("Crosshair")]
+    [SerializeField] private CrosshairAnimation crosshairAnimation;
+
     [Header("Hold")]
     [SerializeField] private float holdDistance = 2f;
     [SerializeField] private float moveForce = 25f;
@@ -92,6 +95,9 @@ public class PlayerControlOBJs : MonoBehaviour
 
         heldObject = rb;
 
+        if (crosshairAnimation != null)
+            crosshairAnimation.HoldingItem();
+
         heldObject.useGravity = false;
         heldObject.linearDamping = 8f;
         heldObject.angularDamping = 8f;
@@ -171,6 +177,9 @@ public class PlayerControlOBJs : MonoBehaviour
         if (heldObject == null)
             return;
 
+        if (crosshairAnimation != null)
+            crosshairAnimation.ReleaseItem();
+
         heldObject.interpolation = RigidbodyInterpolation.None;
         heldObject.useGravity = true;
         heldObject.linearDamping = 0f;
@@ -197,5 +206,8 @@ public class PlayerControlOBJs : MonoBehaviour
     public void ClearHeld()
     {
         heldObject = null;
+
+        if (crosshairAnimation != null)
+            crosshairAnimation.ReleaseItem();
     }
 }

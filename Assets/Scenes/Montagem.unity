@@ -725,6 +725,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: crosshairAnimation
+      value: 
+      objectReference: {fileID: 2042550320}
+    - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: pickupLayer.m_Bits
       value: 64
       objectReference: {fileID: 0}
@@ -794,6 +798,7 @@ MonoBehaviour:
   nextScene: Game
   maxClicks: 5
   counterText: {fileID: 188381219}
+  clickObject: {fileID: 1277458545}
 --- !u!114 &188381219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2713,6 +2718,7 @@ GameObject:
   - component: {fileID: 1277458548}
   - component: {fileID: 1277458547}
   - component: {fileID: 1277458546}
+  - component: {fileID: 1277458549}
   m_Layer: 5
   m_Name: ProxScene-Button
   m_TagString: Untagged
@@ -2834,6 +2840,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1277458544}
   m_CullTransparentMesh: 1
+--- !u!114 &1277458549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1277458544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d4c8b3a92241574296a1920f2c50f81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverAnimation
+  hoverScale: 1.1
+  duration: 0.2
 --- !u!1 &1281449486
 GameObject:
   m_ObjectHideFlags: 0
@@ -3420,6 +3440,7 @@ GameObject:
   - component: {fileID: 1425893680}
   - component: {fileID: 1425893679}
   - component: {fileID: 1425893678}
+  - component: {fileID: 1425893681}
   m_Layer: 5
   m_Name: Panel-ProxScene
   m_TagString: Untagged
@@ -3488,6 +3509,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1425893681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1425893677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af433646702743a46b7e5632c9853575, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIAnimation
+  panel: {fileID: 1425893677}
+  button: {fileID: 1277458544}
 --- !u!1 &1446960655
 GameObject:
   m_ObjectHideFlags: 0
@@ -4604,6 +4639,7 @@ GameObject:
   - component: {fileID: 2042550317}
   - component: {fileID: 2042550319}
   - component: {fileID: 2042550318}
+  - component: {fileID: 2042550320}
   m_Layer: 5
   m_Name: cross hair
   m_TagString: Untagged
@@ -4668,6 +4704,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2042550316}
   m_CullTransparentMesh: 1
+--- !u!114 &2042550320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042550316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6015eee3ade41ed42a51222f57b71926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrosshairAnimation
+  holdScale: 1.5
+  duration: 0.3
 --- !u!1001 &4794814562446322558
 PrefabInstance:
   m_ObjectHideFlags: 0
