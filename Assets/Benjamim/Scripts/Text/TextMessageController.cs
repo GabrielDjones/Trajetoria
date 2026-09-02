@@ -8,16 +8,43 @@ public class TextMessageController : MonoBehaviour
     [SerializeField] private float visibleTime = 10f;
     [SerializeField] private float fadeTime = 1f;
 
+private Coroutine hideCoroutine;
+    private Color originalColor;
+
     private void Start()
     {
-        StartCoroutine(HideText());
+        originalColor = text.color;
+
+        hideCoroutine = StartCoroutine(HideText());
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            ResetTextTimer();
+        }
+    }
+
+    public void ResetTextTimer()
+    {
+        if (hideCoroutine != null)
+            StopCoroutine(hideCoroutine);
+
+        text.color = new Color(
+            originalColor.r,
+            originalColor.g,
+            originalColor.b,
+            1f
+        );
+
+        hideCoroutine = StartCoroutine(HideText());
     }
 
     private IEnumerator HideText()
     {
         yield return new WaitForSeconds(visibleTime);
 
-        Color startColor = text.color;
         float time = 0f;
 
         while (time < fadeTime)
@@ -27,9 +54,9 @@ public class TextMessageController : MonoBehaviour
             float alpha = Mathf.Lerp(1f, 0f, time / fadeTime);
 
             text.color = new Color(
-                startColor.r,
-                startColor.g,
-                startColor.b,
+                originalColor.r,
+                originalColor.g,
+                originalColor.b,
                 alpha
             );
 
@@ -37,10 +64,11 @@ public class TextMessageController : MonoBehaviour
         }
 
         text.color = new Color(
-            startColor.r,
-            startColor.g,
-            startColor.b,
+            originalColor.r,
+            originalColor.g,
+            originalColor.b,
             0f
         );
     }
+
 }
