@@ -8491,9 +8491,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: dropSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 1340ba1fa579f674ab71453241682a8a, type: 3}
+    - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: moveForce
       value: 80
       objectReference: {fileID: 0}
+    - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 1337598947}
+    - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: pickupSound
+      value: 
+      objectReference: {fileID: 8300000, guid: f5c5f438581b89c4b96789e177c6254a, type: 3}
     - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: holdDistance
       value: 8.58
@@ -10872,7 +10884,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 5907ad8f4e5c787449a178cd972eb392, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.307
+  m_Volume: 0.576
   m_Pitch: 1
   Loop: 1
   Mute: 0
