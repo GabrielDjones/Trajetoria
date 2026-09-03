@@ -19,7 +19,7 @@ public class Interaction : MonoBehaviour
         {
             if (hit.collider.TryGetComponent(out SpawnItem spawner))
             {
-                if (Input.GetMouseButtonDown(0))
+                if (Input.GetButtonDown("Interact"))
                 {
                     print("interagiu");
                     spawner.Spawn();

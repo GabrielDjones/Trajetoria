@@ -33,21 +33,20 @@ private bool _active;
 public bool _InRange;
 
 private int _lever;
-private int lastLever;
 
 private void Update()
 {
-    if (!_InRange)
+     HandleEngine();
+        if (!_InRange)
         return;
 
-    HandleEngine();
     HandleVerticalMovement();
     HandleHorizontalMovement();
 }
 
 private void HandleEngine()
 {
-    if (!Input.GetKeyDown(KeyCode.H))
+     if (!Input.GetButtonDown("Interact"))
         return;
 
     if (!_active)
@@ -67,7 +66,7 @@ private void HandleEngine()
 
 private void HandleVerticalMovement()
 {
-    if (!_active)
+    if (!_InRange)
         return;
 
     if (_lever == 1 && transform.position.y < 200)
@@ -76,7 +75,7 @@ private void HandleVerticalMovement()
             Vector3.up * _upVelocity * Time.deltaTime
         );
     }
-    else if (_lever == 2)
+    else if (_lever == 2 && transform.position.y > 7)
     {
         transform.Translate(
             Vector3.down * _upVelocity * Time.deltaTime

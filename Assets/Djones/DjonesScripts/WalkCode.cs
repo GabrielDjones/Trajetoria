@@ -100,7 +100,7 @@ private void Update()
         return;
     }
 
-    if (Input.GetKeyDown(KeyCode.J) && !_playerCanMove)
+    if (Input.GetButtonDown("Use") && !_playerCanMove)
     {
         if (_airplaneCode != null)
         {
@@ -118,39 +118,6 @@ private void Update()
     }
 }
 
-private void EnterAirplane()
-{
-    if (_airplaneCode == null)
-        return;
-
-    _airplaneCode.InAirPlaneVerifier(true);
-
-    _rb.isKinematic = true;
-    _playerCanMove = false;
-
-    if (_somEntrarLeme != null &&
-        AudioManager.instance != null)
-    {
-        AudioManager.instance.TocarSom(_somEntrarLeme);
-    }
-}
-
-private void LeaveAirplane()
-{
-    if (_airplaneCode == null)
-        return;
-
-    _airplaneCode.InAirPlaneVerifier(false);
-
-    _rb.isKinematic = false;
-    _playerCanMove = true;
-
-    if (_somSair != null &&
-        AudioManager.instance != null)
-    {
-        AudioManager.instance.TocarSom(_somSair);
-    }
-}
 
 private void FixedUpdate()
 {
@@ -224,7 +191,6 @@ private void OnTriggerStay(Collider other)
     if (other.gameObject.TryGetComponent(out _airplaneCode))
     {
         _inPlaneRange = true;
-        Debug.Log("LEME ENCONTRADO");
     }
 }
 
