@@ -3,80 +3,155 @@ using UnityEngine.Events;
 
 public class AirplaneController : MonoBehaviour, IAirplaneble
 {
-    [SerializeField] public float velocidade = 8f;
-    [SerializeField] private float rotacao = 40f;
-    [SerializeField] private UnityEvent _turnOnAirPlane;
-    [SerializeField] private float _upVelocity = 0.1f;
-    [SerializeField] private AudioClip somLeme;
-    [SerializeField] private AudioClip somVirar;
-    [SerializeField] private float tempoEntreSomVirar = 0.9f;
-    
-    private float timerVirar;
-    private bool _active;
-    [HideInInspector] public bool _InRange;
-    private int _lever;
- 
-    void Update()
+[Header("Movement")]
+[SerializeField] public float velocidade = 8f;
+[SerializeField] private float rotacao = 40f;
+[SerializeField] private float _upVelocity = 0.1f;
+
+[Header("Events")]
+[SerializeField] private UnityEvent _turnOnAirPlane;
+
+[Header("Audio - Motor")]
+[SerializeField] private AudioClip engineStartSound;
+[SerializeField] private AudioClip engineAlreadyOnSound;
+
+[Header("Audio - Movement")]
+[SerializeField] private AudioClip moveUpSound;
+[SerializeField] private AudioClip moveDownSound;
+
+[Header("Audio - Turning")]
+[SerializeField] private AudioClip somVirar;
+[SerializeField] private float tempoEntreSomVirar = 0.9f;
+
+[Header("Rudder")]
+[SerializeField] private RudderAnimation rudderAnimation;
+
+private float timerVirar;
+private bool _active;
+
+[HideInInspector]
+public bool _InRange;
+
+private int _lever;
+private int lastLever;
+
+private void Update()
+{
+    if (!_InRange)
+        return;
+
+    HandleEngine();
+    HandleVerticalMovement();
+    HandleHorizontalMovement();
+}
+
+private void HandleEngine()
+{
+    if (!Input.GetKeyDown(KeyCode.H))
+        return;
+
+    if (!_active)
     {
+        _active = true;
 
-        if (_active && transform.position.y < 200 && _lever == 1) 
-        {
-            transform.Translate(Vector3.up * _upVelocity * Time.deltaTime);
-        }
-        else if (_active && _lever == 2)
-        {
-            transform.Translate(Vector3.up * -_upVelocity * Time.deltaTime);
-        }
-        if (_active)
-        {
-            transform.Translate(Vector3.forward * velocidade * Time.deltaTime);
-        }
+        PlaySound(engineStartSound);
 
-        if (!_InRange)
-            return;
-
-        if (Input.GetButtonDown("Start"))
-        {
-            _active = true;
-
-            if (somLeme != null)
-                AudioManager.instance.TocarSom(somLeme);
-
-            if (_turnOnAirPlane != null)
-                _turnOnAirPlane.Invoke();
-        }
-
-        float horizontal = Input.GetAxis("Horizontal");
-
-        if (horizontal == 0 || !_active)
-            return;
-
-           timerVirar -= Time.deltaTime;
-
-        if (timerVirar <= 0f)
-        {
-            if (somVirar != null)
-                AudioManager.instance.TocarSom(somVirar);
-
-             timerVirar = tempoEntreSomVirar;
-        }
-
-        if (Input.GetAxis("Horizontal") < 0)
-        {
-            transform.Rotate(Vector3.up * -rotacao * Time.deltaTime);
-        }
-        else
-        {
-            transform.Rotate(Vector3.up * rotacao * Time.deltaTime);
-        }
- 
+        if (_turnOnAirPlane != null)
+            _turnOnAirPlane.Invoke();
     }
-    public void AirplaneYDirection(int lever)
+    else
     {
-        _lever = lever;
+        PlaySound(engineAlreadyOnSound);
     }
-    public void InAirPlaneVerifier(bool x)
+}
+
+private void HandleVerticalMovement()
+{
+    if (!_active)
+        return;
+
+    if (_lever == 1 && transform.position.y < 200)
     {
-        _InRange = x;
+        transform.Translate(
+            Vector3.up * _upVelocity * Time.deltaTime
+        );
     }
+    else if (_lever == 2)
+    {
+        transform.Translate(
+            Vector3.down * _upVelocity * Time.deltaTime
+        );
+    }
+}
+
+private void HandleHorizontalMovement()
+{
+    if (!_active)
+        return;
+
+    transform.Translate(
+        Vector3.forward * velocidade * Time.deltaTime
+    );
+
+    float horizontal = Input.GetAxisRaw("Horizontal");
+
+    if (rudderAnimation != null)
+        rudderAnimation.MoveRudder(horizontal);
+
+    if (horizontal == 0)
+        return;
+
+    timerVirar -= Time.deltaTime;
+
+    if (timerVirar <= 0f)
+    {
+        PlaySound(somVirar);
+
+        timerVirar = tempoEntreSomVirar;
+    }
+
+    transform.Rotate(
+        Vector3.up *
+        horizontal *
+        rotacao *
+        Time.deltaTime
+    );
+}
+
+public void AirplaneYDirection(int lever)
+{
+    if (_lever == lever)
+        return;
+
+    _lever = lever;
+
+    if (!_active)
+        return;
+
+    if (_lever == 1)
+    {
+        PlaySound(moveUpSound);
+    }
+    else if (_lever == 2)
+    {
+        PlaySound(moveDownSound);
+    }
+}
+
+public void InAirPlaneVerifier(bool x)
+{
+    _InRange = x;
+
+    if (!x && rudderAnimation != null)
+        rudderAnimation.MoveRudder(0f);
+}
+
+private void PlaySound(AudioClip clip)
+{
+    if (clip == null)
+        return;
+
+    if (AudioManager.instance != null)
+        AudioManager.instance.TocarSom(clip);
+}
 }

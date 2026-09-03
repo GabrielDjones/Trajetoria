@@ -1,45 +1,40 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 public class GuideOpener : MonoBehaviour
 {
-    [SerializeField] private UnityEvent _guide;
-    [SerializeField] private UnityEvent _close;
+[SerializeField] private PanelAnimation panelAnimation;
+[SerializeField] private WalkCode walkCode;
 
-    private bool _opened = false;
-    private WalkCode _WalkCode;
+private bool opened;
 
-    private void Start()
+private void Update()
+{
+    if (!Input.GetButtonDown("Guide"))
+        return;
+
+    opened = !opened;
+    OpenGuide();
+}
+
+public void OpenGuide()
+{
+    if (opened)
     {
-        _WalkCode = GetComponent<WalkCode>();
+        panelAnimation.ShowPanel();
+
+        Time.timeScale = 0f;
+    }
+    else
+    {
+        panelAnimation.HidePanel();
+
+        Time.timeScale = 1f;
     }
 
-    private void Update()
-    {
-        if (!Input.GetButtonDown("Guide"))
-            return;
+    Cursor.visible = opened;
 
-        _opened = !_opened;
+    if (walkCode != null)
+        walkCode._cameraCanMove = !opened;
+}
 
-        OpenGuide();
-    }
-
-    public void OpenGuide()
-    {
-        if (_opened)
-        {
-            _guide.Invoke();
-
-            Time.timeScale = 0f;
-        }
-        else
-        {
-            _close.Invoke();
-
-            Time.timeScale = 1f;
-        }
-
-        Cursor.visible = _opened;
-        _WalkCode._cameraCanMove = !_opened;
-    }
 }
