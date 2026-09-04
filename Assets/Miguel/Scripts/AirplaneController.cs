@@ -27,6 +27,7 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
     [SerializeField] private RudderAnimation rudderAnimation;
 
     private float timerVirar;
+    private OutlineActive _outlineRudder;
 
     // Motor ligado/desligado
     private bool _active;
@@ -50,6 +51,13 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
     {
         if (!_InRange)
             return;
+
+        _outlineRudder = rudderAnimation.gameObject.GetComponent<OutlineActive>();
+        if (_outlineRudder != null)
+        {
+            _outlineRudder.enabled = false;
+        }
+
 
         if (!Input.GetButtonDown("Interact"))
             return;
