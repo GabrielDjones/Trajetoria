@@ -47921,9 +47921,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 37.725346
-  m_Height: 189.02544
+  m_Height: 164.67842
   m_Direction: 1
-  m_Center: {x: -0.0000000117774075, y: -7.4325237, z: 0.00002369602}
+  m_Center: {x: 0.0000000057217795, y: 4.740886, z: 0.000023696166}
 --- !u!65 &8900048498444858623
 BoxCollider:
   m_ObjectHideFlags: 0
