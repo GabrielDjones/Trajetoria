@@ -1,6 +1,14 @@
 using UnityEngine;
 using UnityEngine.Events;
 
+public enum PressionedButton
+{
+    none,
+    up,
+    down,
+}
+
+
 public class AirplaneController : MonoBehaviour, IAirplaneble
 {
     [Header("Movement")]
@@ -32,10 +40,10 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
     // Motor ligado/desligado
     private bool _active;
 
+    private PressionedButton _buttons;
     [HideInInspector]
     public bool _InRange;
 
-    private int _lever;
 
     private void Update()
     {
@@ -46,22 +54,8 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
         HandleVerticalMovement();
         HandleHorizontalMovement();
     }
-
-    private void HandleEngine()
+    public void ActiveAirplane()
     {
-        if (!_InRange)
-            return;
-
-        _outlineRudder = rudderAnimation.gameObject.GetComponent<OutlineActive>();
-        if (_outlineRudder != null)
-        {
-            _outlineRudder.enabled = false;
-        }
-
-
-        if (!Input.GetButtonDown("Interact"))
-            return;
-
         if (!_active)
         {
             _active = true;
@@ -76,26 +70,49 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
             PlaySound(engineAlreadyOnSound);
         }
     }
+    private void HandleEngine()
+    {
+        if (!_InRange)
+            return;
+
+        _outlineRudder = rudderAnimation.gameObject.GetComponent<OutlineActive>();
+        if (_outlineRudder != null)
+        {
+            _outlineRudder.enabled = false;
+        }
+    }
 
     private void HandleVerticalMovement()
     {
-        if (_lever == 1 && transform.position.y < 200f)
+        switch (_buttons)
         {
-            transform.Translate(
-                Vector3.up *
-                _upVelocity *
-                Time.deltaTime,
-                Space.World
-            );
-        }
-        else if (_lever == 2 && transform.position.y > 7f)
-        {
-            transform.Translate(
-                Vector3.down *
-                _upVelocity *
-                Time.deltaTime,
-                Space.World
-            );
+            case PressionedButton.none:
+                break;
+
+            case PressionedButton.up:
+                if (transform.position.y < 200f)
+                {
+                    transform.Translate(
+                        Vector3.up *
+                        _upVelocity *
+                        Time.deltaTime,
+                        Space.World
+                    );
+                }
+            break;
+
+            case PressionedButton.down:
+
+                if (transform.position.y > 7f)
+                {
+                    transform.Translate(
+                        Vector3.down *
+                        _upVelocity *
+                        Time.deltaTime,
+                        Space.World
+                    );
+                }
+            break;
         }
     }
 
@@ -133,21 +150,21 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
         );
     }
 
-    public void AirplaneYDirection(int lever)
+    public void AirplaneYDirection(PressionedButton ActualButton)
     {
-        if (_lever == lever)
+        if (_buttons == ActualButton)
             return;
 
-        _lever = lever;
+        _buttons = ActualButton;
 
         if (!_active)
             return;
 
-        if (_lever == 1)
+        if (_buttons ==  PressionedButton.up)
         {
             PlaySound(moveUpSound);
         }
-        else if (_lever == 2)
+        else if (_buttons == PressionedButton.down)
         {
             PlaySound(moveDownSound);
         }

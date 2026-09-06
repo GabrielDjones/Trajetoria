@@ -3,51 +3,43 @@ using UnityEngine;
 public class Interaction : MonoBehaviour
 {
     [SerializeField] private float _interactionRange = 3f;
+
     private Camera MainCamera;
-    private Iinteractable Target; // Objeto alvo do raycast
+    private Iinteractable Target;
 
     void Start()
     {
-        MainCamera = Camera.main;  
+        MainCamera = Camera.main;
     }
 
     void Update()
     {
-
-       
-        if (Physics.Raycast(MainCamera.transform.position, MainCamera.transform.forward, out RaycastHit hit, _interactionRange))
+        if (Physics.Raycast(
+            MainCamera.transform.position,
+            MainCamera.transform.forward,
+            out RaycastHit hit,
+            _interactionRange))
         {
-            if (hit.collider.TryGetComponent(out SpawnItem spawner))
-            {
-                if (Input.GetButtonDown("Interact"))
-                {
-                    print("interagiu");
-                    spawner.Spawn();
-                    spawner = null;
-                }
-            }
-
             if (hit.collider.TryGetComponent(out Iinteractable interactable))
             {
-                if (Target == interactable)
-                    return;
-                Target = interactable; //sendo outro objeto, ele se torna o novo alvo
-                Target.ShowOutline();
-            }
+                if (Target != interactable)
+                {
+                    Target?.HideOutline();
 
-            else
-            { // caso o raycast acerte algo que não seja interagivel, ele desativa  o ultimo objeto
-                Target?.HideOutline();
-                Target = null;
-            }
+                    Target = interactable;
+                    Target.ShowOutline();
+                }
 
-          
-        }
-        else
-        { //caso o player não esteja encostando em nada, ele desativa do ultimo objeto
-            Target?.HideOutline();
-            Target = null;
+                if (Input.GetButtonDown("Interact"))
+                {
+                    Target.Interact();
+                }
+
+                return;
+            }
         }
 
+        Target?.HideOutline();
+        Target = null;
     }
 }

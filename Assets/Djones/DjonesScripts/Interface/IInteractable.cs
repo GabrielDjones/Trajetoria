@@ -2,6 +2,7 @@ using UnityEngine;
 
 public interface Iinteractable
 {
-    public void ShowOutline();
-    public void HideOutline();
+    void Interact();
+    void ShowOutline();
+    void HideOutline();
 }

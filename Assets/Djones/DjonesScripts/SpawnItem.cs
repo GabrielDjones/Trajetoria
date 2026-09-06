@@ -1,7 +1,8 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
-public class SpawnItem : MonoBehaviour
+public class SpawnItem : MonoBehaviour, Iinteractable
 {
     [SerializeField] private GameObject objectToSpawn;
     [SerializeField] private GameObject parentObject;
@@ -11,12 +12,15 @@ public class SpawnItem : MonoBehaviour
     [SerializeField] private int spawnIndex = 3;
     private int _actualIndex;
 
+    private Outline _Outline;
     private void Start()
     {
+        _Outline = GetComponentInChildren<Outline>();
+        _Outline.enabled = false;
         _actualIndex = spawnIndex;
         _indexText.text = $"{_actualIndex}/{spawnIndex}";
     }
-    public void Spawn()
+    private void Spawn()
     {
         print("spawned");
         if (objectToSpawn == null)
@@ -33,5 +37,31 @@ public class SpawnItem : MonoBehaviour
             parentObject.transform
         );
       
+    }
+
+    public void ShowOutline()
+    {
+        if (_Outline != null)
+        {
+            _Outline.enabled = true;
+        }
+    }
+
+    public void HideOutline()
+    {
+        if (_Outline != null)
+        {
+            _Outline.enabled = false;
+        }
+    }
+
+    public void Interact()
+    {
+        Spawn();
+    }
+
+    public void StopInteract()
+    {
+        throw new System.NotImplementedException();
     }
 }
