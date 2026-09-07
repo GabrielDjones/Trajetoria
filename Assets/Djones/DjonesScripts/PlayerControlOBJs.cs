@@ -11,14 +11,8 @@ public class PlayerControlOBJs : MonoBehaviour
 
     [Header("Hold")]
     [SerializeField] private float holdDistance = 2f;
-    [SerializeField] private float moveForce = 25f;
-    [SerializeField] private float maxVelocity = 15f;
-
-    [Header("Rotation")]
-    [SerializeField] private float rotationForce = 12f;
-
-    [Header("Offsets")]
     [SerializeField] private Vector3 holdOffset = new Vector3(-0.45f, -0.2f, 2f);
+    [SerializeField] private Vector3 holdRotation = Vector3.zero;
 
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
@@ -26,35 +20,26 @@ public class PlayerControlOBJs : MonoBehaviour
     [SerializeField] private AudioClip dropSound;
 
     [HideInInspector] public Rigidbody heldObject;
+
     private Camera cam;
     private Transform holdPoint;
-
-    private Vector3 targetRotation;
 
     private void Awake()
     {
         cam = GetComponentInChildren<Camera>();
 
+        // Cria o ponto onde o objeto ficará preso
         holdPoint = new GameObject("Hold Point").transform;
         holdPoint.SetParent(transform);
 
         holdPoint.localPosition = holdOffset;
+        holdPoint.localRotation = Quaternion.Euler(holdRotation);
     }
 
     private void Update()
     {
         HandleInput();
         HandleScroll();
-        ObjectSway();
-    }
-
-    private void FixedUpdate()
-    {
-        if (heldObject == null)
-            return;
-
-        MoveObject();
-        RotateObject();
     }
 
     private void HandleInput()
@@ -62,6 +47,7 @@ public class PlayerControlOBJs : MonoBehaviour
         if (Input.GetMouseButtonDown(1))
         {
             print("apertou o botão");
+
             if (heldObject == null)
             {
                 TryPickup();
@@ -71,23 +57,25 @@ public class PlayerControlOBJs : MonoBehaviour
                 Drop();
             }
         }
-
-        if (heldObject != null && Input.GetKey(KeyCode.R))
-        {
-            float mouseX = Input.GetAxis("Mouse X");
-            float mouseY = Input.GetAxis("Mouse Y");
-
-            targetRotation += new Vector3(mouseY, -mouseX, 0f) * rotationForce;
-        }
     }
 
     private void TryPickup()
     {
-        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        Ray ray = cam.ViewportPointToRay(
+            new Vector3(0.5f, 0.5f, 0f)
+        );
 
-        if (!Physics.Raycast(ray, out RaycastHit hit, pickupDistance, pickupLayer))
+        if (!Physics.Raycast(
+            ray,
+            out RaycastHit hit,
+            pickupDistance,
+            pickupLayer))
+        {
             return;
+        }
+
         print("raycast");
+
         Rigidbody rb = hit.collider.attachedRigidbody;
 
         if (rb == null)
@@ -95,16 +83,21 @@ public class PlayerControlOBJs : MonoBehaviour
 
         heldObject = rb;
 
+        // Crosshair
         if (crosshairAnimation != null)
             crosshairAnimation.HoldingItem();
 
+        // Desativa física
+        heldObject.isKinematic = true;
         heldObject.useGravity = false;
-        heldObject.linearDamping = 8f;
-        heldObject.angularDamping = 8f;
-        heldObject.interpolation = RigidbodyInterpolation.Interpolate;
 
-        targetRotation = heldObject.rotation.eulerAngles;
+        // Coloca o objeto na mão
+        heldObject.transform.SetParent(holdPoint);
 
+        heldObject.transform.localPosition = Vector3.zero;
+        heldObject.transform.localRotation = Quaternion.identity;
+
+        // Remove outline
         if (heldObject.TryGetComponent(out OutlineActive outline))
         {
             outline.enabled = false;
@@ -113,32 +106,24 @@ public class PlayerControlOBJs : MonoBehaviour
         PlaySound(pickupSound);
     }
 
-    private void MoveObject()
+    public void Drop()
     {
-        Vector3 direction = holdPoint.position - heldObject.position;
+        if (heldObject == null)
+            return;
 
-        heldObject.AddForce(direction * moveForce, ForceMode.Acceleration);
+        if (crosshairAnimation != null)
+            crosshairAnimation.ReleaseItem();
 
-        if (heldObject.linearVelocity.magnitude > maxVelocity)
-        {
-            heldObject.linearVelocity =
-                heldObject.linearVelocity.normalized * maxVelocity;
-        }
-    }
+        // Remove da mão
+        heldObject.transform.SetParent(null);
 
-    private void RotateObject()
-    {
-        Quaternion targetRot = Quaternion.Euler(targetRotation);
+        // Reativa física
+        heldObject.isKinematic = false;
+        heldObject.useGravity = true;
 
-        Quaternion delta = targetRot * Quaternion.Inverse(heldObject.rotation);
+        PlaySound(dropSound);
 
-        delta.ToAngleAxis(out float angle, out Vector3 axis);
-
-        if (angle > 180f)
-            angle -= 360f;
-
-        heldObject.angularVelocity =
-            axis * angle * Mathf.Deg2Rad * rotationForce;
+        heldObject = null;
     }
 
     private void HandleScroll()
@@ -153,46 +138,15 @@ public class PlayerControlOBJs : MonoBehaviour
 
         holdDistance += scroll * 2f;
 
-        holdDistance = Mathf.Clamp(holdDistance, 6f, 10f);
-
-        holdOffset.z = holdDistance;
-    }
-
-    private void ObjectSway()
-    {
-        if (heldObject == null)
-            return;
-
-        Vector3 sway = new Vector3(
-            Mathf.Sin(Time.time * 4f) * 0.03f,
-            Mathf.Cos(Time.time * 3f) * 0.02f,
-            0f
+        holdDistance = Mathf.Clamp(
+            holdDistance,
+            1f,
+            6f
         );
 
-        holdPoint.localPosition = holdOffset + sway;
-    }
+        holdOffset.z = holdDistance;
 
-    public void Drop()
-    {
-        if (heldObject == null)
-            return;
-
-        if (crosshairAnimation != null)
-            crosshairAnimation.ReleaseItem();
-
-        heldObject.interpolation = RigidbodyInterpolation.None;
-        heldObject.useGravity = true;
-        heldObject.linearDamping = 0f;
-        heldObject.angularDamping = 0.05f;
-
-        if (heldObject.TryGetComponent(out OutlineActive outline))
-        {
-            outline.enabled = false;
-        }
-
-        PlaySound(dropSound);
-
-        heldObject = null;
+        holdPoint.localPosition = holdOffset;
     }
 
     private void PlaySound(AudioClip clip)
@@ -205,6 +159,13 @@ public class PlayerControlOBJs : MonoBehaviour
 
     public void ClearHeld()
     {
+        if (heldObject != null)
+        {
+            heldObject.transform.SetParent(null);
+            heldObject.isKinematic = false;
+            heldObject.useGravity = true;
+        }
+
         heldObject = null;
 
         if (crosshairAnimation != null)

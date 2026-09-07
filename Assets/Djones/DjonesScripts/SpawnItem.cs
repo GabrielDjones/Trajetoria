@@ -39,6 +39,7 @@ public class SpawnItem : MonoBehaviour, Iinteractable
       
     }
 
+
     public void ShowOutline()
     {
         if (_Outline != null)
