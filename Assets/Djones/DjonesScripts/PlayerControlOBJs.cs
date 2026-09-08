@@ -24,11 +24,13 @@ public class PlayerControlOBJs : MonoBehaviour
     private Camera cam;
     private Transform holdPoint;
 
+    // Guarda apenas o pai original
+    private Transform originalParent;
+
     private void Awake()
     {
         cam = GetComponentInChildren<Camera>();
 
-        // Cria o ponto onde o objeto ficará preso
         holdPoint = new GameObject("Hold Point").transform;
         holdPoint.SetParent(transform);
 
@@ -46,8 +48,6 @@ public class PlayerControlOBJs : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(1))
         {
-            print("apertou o botão");
-
             if (heldObject == null)
             {
                 TryPickup();
@@ -74,8 +74,6 @@ public class PlayerControlOBJs : MonoBehaviour
             return;
         }
 
-        print("raycast");
-
         Rigidbody rb = hit.collider.attachedRigidbody;
 
         if (rb == null)
@@ -83,7 +81,9 @@ public class PlayerControlOBJs : MonoBehaviour
 
         heldObject = rb;
 
-        // Crosshair
+        // Guarda o pai original
+        originalParent = heldObject.transform.parent;
+
         if (crosshairAnimation != null)
             crosshairAnimation.HoldingItem();
 
@@ -91,8 +91,8 @@ public class PlayerControlOBJs : MonoBehaviour
         heldObject.isKinematic = true;
         heldObject.useGravity = false;
 
-        // Coloca o objeto na mão
-        heldObject.transform.SetParent(holdPoint);
+        // Coloca na mão
+        heldObject.transform.SetParent(holdPoint, false);
 
         heldObject.transform.localPosition = Vector3.zero;
         heldObject.transform.localRotation = Quaternion.identity;
@@ -114,8 +114,16 @@ public class PlayerControlOBJs : MonoBehaviour
         if (crosshairAnimation != null)
             crosshairAnimation.ReleaseItem();
 
-        // Remove da mão
-        heldObject.transform.SetParent(null);
+        // Guarda a posição atual ANTES de trocar o pai
+        Vector3 worldPosition = heldObject.transform.position;
+        Quaternion worldRotation = heldObject.transform.rotation;
+
+        // Volta para o pai original
+        heldObject.transform.SetParent(originalParent, true);
+
+        // Mantém exatamente a posição onde foi solto
+        heldObject.transform.position = worldPosition;
+        heldObject.transform.rotation = worldRotation;
 
         // Reativa física
         heldObject.isKinematic = false;
@@ -124,6 +132,7 @@ public class PlayerControlOBJs : MonoBehaviour
         PlaySound(dropSound);
 
         heldObject = null;
+        originalParent = null;
     }
 
     private void HandleScroll()
@@ -161,12 +170,23 @@ public class PlayerControlOBJs : MonoBehaviour
     {
         if (heldObject != null)
         {
-            heldObject.transform.SetParent(null);
+            // Mantém a posição atual
+            Vector3 worldPosition = heldObject.transform.position;
+            Quaternion worldRotation = heldObject.transform.rotation;
+
+            // Volta para o pai original
+            heldObject.transform.SetParent(originalParent, true);
+
+            // Mantém onde estava
+            heldObject.transform.position = worldPosition;
+            heldObject.transform.rotation = worldRotation;
+
             heldObject.isKinematic = false;
             heldObject.useGravity = true;
         }
 
         heldObject = null;
+        originalParent = null;
 
         if (crosshairAnimation != null)
             crosshairAnimation.ReleaseItem();

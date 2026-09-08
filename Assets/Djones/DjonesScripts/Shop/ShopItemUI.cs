@@ -1,20 +1,13 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-[System.Serializable]
-public class ShopItem
-{
-    public string id;
-    public string itemName;
-    public int price;
-}
-
 
 public class ShopItemUI : MonoBehaviour
 {
-    [SerializeField] private TMP_Text nameText;
-    [SerializeField] private TMP_Text priceText;
-    [SerializeField] private Image iconImage;
+    [SerializeField] private Image icon;
+    [SerializeField] private TMP_Text itemName;
+    [SerializeField] private TMP_Text description;
+    [SerializeField] private TMP_Text price;
     [SerializeField] private Button buyButton;
 
     private ShopItemData _item;
@@ -23,16 +16,17 @@ public class ShopItemUI : MonoBehaviour
     {
         _item = item;
 
-        nameText.text = item.itemName;
-        priceText.text = item.price.ToString();
-        iconImage.sprite = item.icon;
+        icon.sprite = item.icon;
+        itemName.text = item.itemName;
+        description.text = item.description;
+        price.text = item.price.ToString();
+
+        buyButton.onClick.RemoveAllListeners();
+        buyButton.onClick.AddListener(Buy);
     }
 
-    public void Buy()
+    private void Buy()
     {
-        if (_item == null)
-            return;
-
-        Debug.Log($"Comprando {_item.itemName}");
+        Debug.Log($"Comprando: {_item.itemName}");
     }
 }
