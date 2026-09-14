@@ -36719,8 +36719,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "- LEME -\nJ - SEGURAR  o leme\nH - LIGAR\n - Bot\xF5es do Mouse -\nEsquerdo
-    - SUBIR\nDireito - DESCER"
+  m_text: "- LEME -\nJ - SEGURAR  o leme\n - Bot\xF5es do Mouse -\nEsquerdo - Ligar
+    motor com alavanca\n\n-BOT\xD5ES-\nesquerda - desce\ndireito - sobe\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2032339f567bde146b32a51cb1425adf, type: 2}
   m_sharedMaterial: {fileID: 21694689038030200, guid: 2032339f567bde146b32a51cb1425adf, type: 2}
