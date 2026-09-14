@@ -24,13 +24,15 @@ public class PlayerControlOBJs : MonoBehaviour
     private Camera cam;
     private Transform holdPoint;
 
-    // Guarda apenas o pai original
+    // Dados originais do objeto
     private Transform originalParent;
+    private Vector3 originalLocalScale;
 
     private void Awake()
     {
         cam = GetComponentInChildren<Camera>();
 
+        // Cria o ponto onde o objeto ficará enquanto estiver sendo segurado
         holdPoint = new GameObject("Hold Point").transform;
         holdPoint.SetParent(transform);
 
@@ -49,13 +51,9 @@ public class PlayerControlOBJs : MonoBehaviour
         if (Input.GetMouseButtonDown(1))
         {
             if (heldObject == null)
-            {
                 TryPickup();
-            }
             else
-            {
                 Drop();
-            }
         }
     }
 
@@ -69,7 +67,8 @@ public class PlayerControlOBJs : MonoBehaviour
             ray,
             out RaycastHit hit,
             pickupDistance,
-            pickupLayer))
+            pickupLayer
+        ))
         {
             return;
         }
@@ -84,24 +83,27 @@ public class PlayerControlOBJs : MonoBehaviour
         // Guarda o pai original
         originalParent = heldObject.transform.parent;
 
+        // Guarda a escala original
+        originalLocalScale = heldObject.transform.localScale;
+
         if (crosshairAnimation != null)
             crosshairAnimation.HoldingItem();
 
-        // Desativa física
+        // Desativa a física enquanto segura
         heldObject.isKinematic = true;
         heldObject.useGravity = false;
 
-        // Coloca na mão
-        heldObject.transform.SetParent(holdPoint, false);
+        // Coloca o objeto no Hold Point
+        // true = mantém a transformação mundial durante a troca
+        heldObject.transform.SetParent(holdPoint, true);
 
+        // Posiciona o objeto na mão
         heldObject.transform.localPosition = Vector3.zero;
         heldObject.transform.localRotation = Quaternion.identity;
 
-        // Remove outline
+        // Desativa o outline
         if (heldObject.TryGetComponent(out OutlineActive outline))
-        {
             outline.enabled = false;
-        }
 
         PlaySound(pickupSound);
     }
@@ -114,18 +116,24 @@ public class PlayerControlOBJs : MonoBehaviour
         if (crosshairAnimation != null)
             crosshairAnimation.ReleaseItem();
 
-        // Guarda a posição atual ANTES de trocar o pai
+        // Guarda a posição atual onde o objeto está sendo solto
         Vector3 worldPosition = heldObject.transform.position;
+
+        // Guarda a rotação atual
         Quaternion worldRotation = heldObject.transform.rotation;
 
         // Volta para o pai original
+        // true = mantém a posição mundial
         heldObject.transform.SetParent(originalParent, true);
 
         // Mantém exatamente a posição onde foi solto
         heldObject.transform.position = worldPosition;
         heldObject.transform.rotation = worldRotation;
 
-        // Reativa física
+        // Restaura a escala original
+        heldObject.transform.localScale = originalLocalScale;
+
+        // Reativa a física
         heldObject.isKinematic = false;
         heldObject.useGravity = true;
 
@@ -170,17 +178,23 @@ public class PlayerControlOBJs : MonoBehaviour
     {
         if (heldObject != null)
         {
-            // Mantém a posição atual
+            // Guarda a posição atual
             Vector3 worldPosition = heldObject.transform.position;
+
+            // Guarda a rotação atual
             Quaternion worldRotation = heldObject.transform.rotation;
 
             // Volta para o pai original
             heldObject.transform.SetParent(originalParent, true);
 
-            // Mantém onde estava
+            // Mantém a posição atual
             heldObject.transform.position = worldPosition;
             heldObject.transform.rotation = worldRotation;
 
+            // Restaura a escala original
+            heldObject.transform.localScale = originalLocalScale;
+
+            // Reativa a física
             heldObject.isKinematic = false;
             heldObject.useGravity = true;
         }
