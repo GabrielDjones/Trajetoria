@@ -174,9 +174,6 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
     {
         _InRange = x;
 
-        // Quando o player sai do avião,
-        // apenas centralizamos o leme.
-        // NÃO desligamos o avião.
         if (!x && rudderAnimation != null)
         {
             rudderAnimation.MoveRudder(0f);

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
-public class CheckPoint : MonoBehaviour
+public class CheckPoint : MonoBehaviour, ICheckPointble
 {
     [SerializeField] private UnityEvent _nextPoint;
     [Header("Victory Point")]
@@ -15,36 +15,6 @@ public class CheckPoint : MonoBehaviour
     private AudioSource audio3D;
     [SerializeField] private float volumeSom = 0.3f;
     private bool jaIniciou;
-    private void OnTriggerEnter(Collider other)
-    {
-        if (audio3D != null)
-        {
-            audio3D.Stop();
-        }
-        Debug.Log(other.gameObject.name);
-        if (!other.gameObject.TryGetComponent(out IAirplaneble airplaneFront))
-        {
-           // print("o objeto é" other.gameObject.name);
-            return;
-        }
-           
-
-      
-        if(_nextPoint != null)
-        {
-            _nextPoint.Invoke();
-        }
-        if (somCheckpoint != null)
-        {
-             AudioManager.instance.TocarSom(somCheckpoint);
-        }
-
-        if (!_finalPoint)
-            return;
-
-
-        SceneManager.LoadScene(_winScene);
-    }
     void Start()
     {
         Debug.Log(somDirecional);
@@ -68,7 +38,7 @@ public class CheckPoint : MonoBehaviour
                 audio3D.Play();
         }
     }
-    public void AtivarCheckpoint()
+    public void ActiveCheckpoint()
     {
         ativo = true;
 
@@ -76,19 +46,40 @@ public class CheckPoint : MonoBehaviour
             audio3D.Play();
     }
     void OnEnable()
-{
-
-    if (!jaIniciou)
     {
-        jaIniciou = true;
-        return;
+
+        if (!jaIniciou)
+        {
+            jaIniciou = true;
+            return;
+        }
+
+        if (somAparecer != null)
+        {
+            // AudioManager.instance.TocarSom(somAparecer);
+        }
     }
 
-    if (somAparecer != null)
+    public void Interct()
     {
-       // AudioManager.instance.TocarSom(somAparecer);
+        if (audio3D != null)
+        {
+            audio3D.Stop();
+        }
+        if (_nextPoint != null)
+        {
+            _nextPoint.Invoke();
+        }
+        if (somCheckpoint != null)
+        {
+            AudioManager.instance.TocarSom(somCheckpoint);
+        }
+
+        if (!_finalPoint)
+            return;
+
+        SceneManager.LoadScene(_winScene);
     }
-}
 }
 
 
