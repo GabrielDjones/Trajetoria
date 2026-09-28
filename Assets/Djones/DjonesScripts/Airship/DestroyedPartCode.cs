@@ -9,10 +9,6 @@ public class DestroyedPartCode : MonoBehaviour
     {
         _airplaneBreakManager = GetComponentInParent<AirplaneBreak>();
     }
-    void Update()
-    {
-        //adicionar particulas de alguns em alguns segundos
-    }
     private void OnTriggerEnter(Collider other)
     {
         if (!other.gameObject.CompareTag(_repairKitTag))
