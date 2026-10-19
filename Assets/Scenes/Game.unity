@@ -9240,6 +9240,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1253930846}
     m_Modifications:
     - target: {fileID: 6150573687266675036, guid: 0652d5475a8b71b4fb9235ae218ecaff, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
+    - target: {fileID: 6150573687266675036, guid: 0652d5475a8b71b4fb9235ae218ecaff, type: 3}
       propertyPath: patrolPoints.Array.size
       value: 4
       objectReference: {fileID: 0}
