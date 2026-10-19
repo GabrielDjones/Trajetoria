@@ -29,12 +29,12 @@ public class GameController : MonoBehaviour
     private void Start()
     {
         if (continueButton != null)
+        {
             buttonOriginalScale = continueButton.transform.localScale;
-
-        UpdateCounter();
-
-        if (continueButton != null)
             continueButton.SetActive(false);
+        }
+   
+        UpdateCounter();     
 
         if (NextStagePanel != null)
             NextStagePanel.SetActive(false);

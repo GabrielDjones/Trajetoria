@@ -32,7 +32,6 @@ public class PlayerControlOBJs : MonoBehaviour
     {
         cam = GetComponentInChildren<Camera>();
 
-        // Cria o ponto onde o objeto ficará enquanto estiver sendo segurado
         holdPoint = new GameObject("Hold Point").transform;
         holdPoint.SetParent(transform);
 
@@ -59,10 +58,7 @@ public class PlayerControlOBJs : MonoBehaviour
 
     private void TryPickup()
     {
-        Ray ray = cam.ViewportPointToRay(
-            new Vector3(0.5f, 0.5f, 0f)
-        );
-
+        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         if (!Physics.Raycast(
             ray,
             out RaycastHit hit,

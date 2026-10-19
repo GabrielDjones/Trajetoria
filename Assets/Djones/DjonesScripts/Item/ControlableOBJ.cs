@@ -19,16 +19,14 @@ public class ControlableOBJ : MonoBehaviour, IControllable
 
     [HideInInspector] public bool IsHeld => isHeldLocal;
 
-    private float currentResistance;
+
     private Rigidbody rb;
     private Transform holdPoint;
     private bool isHeldLocal = false;
-    private bool isBroken = false;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        currentResistance = maxResistance;
     }
 
     void FixedUpdate()
@@ -54,48 +52,11 @@ public class ControlableOBJ : MonoBehaviour, IControllable
             rb.linearVelocity = newVel;
             rb.linearDamping = followDrag;
 
-            rb.angularVelocity = Vector3.Lerp(
-                rb.angularVelocity,
-                Vector3.zero,
-                Mathf.Clamp01(2f * Time.fixedDeltaTime)
-            );
+            rb.angularVelocity = Vector3.Lerp( rb.angularVelocity, Vector3.zero,  Mathf.Clamp01(2f * Time.fixedDeltaTime));
         }
     }
 
-    void OnCollisionEnter(Collision collision)
-    {
-        float impact = collision.relativeVelocity.magnitude * impactScale;
-
-        if (!canBreak) return;
-
-        if (impact >= breakThreshold)
-        {
-            currentResistance -= impact;
-
-            if (currentResistance <= 0f)
-                BreakObject();
-        }
-    }
-
-    void BreakObject()
-    {
-        if (isBroken) return;
-        isBroken = true;
-
-        if (breakParticlePrefab != null)
-        {
-            GameObject particle = Instantiate(
-                breakParticlePrefab,
-                transform.position,
-                Quaternion.identity
-            );
-
-            Destroy(particle, 1f);
-        }
-
-        Destroy(gameObject);
-    }
-
+    
     public void PickUp(Transform newHoldPoint)
     {
         holdPoint = newHoldPoint;
@@ -105,14 +66,12 @@ public class ControlableOBJ : MonoBehaviour, IControllable
         rb.useGravity = true;
         rb.isKinematic = false;
         rb.linearDamping = followDrag;
-
     }
 
     public void Drop()
     {
         isHeldLocal = false;
         holdPoint = null;
-
 
         rb.linearDamping = 0f;
     }
