@@ -16,6 +16,7 @@ public class ShopManager : MonoBehaviour, Iinteractable
     [SerializeField] private ShopItemUI itemPrefab;
     [SerializeField] private Transform content;
 
+    private bool _open;
     private void Start()
     {
         shopPanel.SetActive(false);
@@ -53,16 +54,21 @@ public class ShopManager : MonoBehaviour, Iinteractable
         _player.enabled = true;
         Time.timeScale = 1f;
         Cursor.visible = false;
+        _open = false;
     }
 
     public void Interact()
     {
+        if (_open)
+            return;
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         shopPanel.SetActive(true);
         OpenCategory(0);
         Time.timeScale = 0f;
         _player.enabled = false;
+        _open = true;
     }
 
     public void ShowOutline()
