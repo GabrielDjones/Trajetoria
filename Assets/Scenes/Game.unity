@@ -4124,7 +4124,7 @@ GameObject:
   - component: {fileID: 197933051}
   m_Layer: 0
   m_Name: 2
-  m_TagString: Untagged
+  m_TagString: Waypoint_02
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6141,6 +6141,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8998689112010709919, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1006037710}
+    - targetCorrespondingSourceObject: {fileID: 8998689112010709919, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 376385510}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a89ce572c4676bb4ebfc9b1a5eb918db, type: 3}
 --- !u!114 &292746236 stripped
@@ -8131,6 +8134,96 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4828993989590112, guid: bbad862e7e06efe4a8ad0346a53e3cde, type: 3}
   m_PrefabInstance: {fileID: 370393771}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &376385506
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 376385510}
+  - component: {fileID: 376385509}
+  - component: {fileID: 376385508}
+  - component: {fileID: 376385507}
+  m_Layer: 5
+  m_Name: Poop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &376385507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376385506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9791d39227b6abe47a31bf390bf17c17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoopScreenEffect
+  poopImage: {fileID: 376385508}
+  duration: 4
+--- !u!114 &376385508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376385506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.5176471}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: fccecdd8cb4780e49a30f5c2fd26e970, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &376385509
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376385506}
+  m_CullTransparentMesh: 1
+--- !u!224 &376385510
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376385506}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 128235687}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &381779242
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9269,11 +9362,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9083729527198096112, guid: 0652d5475a8b71b4fb9235ae218ecaff, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -16.73743
+      value: 54.7
       objectReference: {fileID: 0}
     - target: {fileID: 9083729527198096112, guid: 0652d5475a8b71b4fb9235ae218ecaff, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.00000999996
+      value: 126.1
       objectReference: {fileID: 0}
     - target: {fileID: 9083729527198096112, guid: 0652d5475a8b71b4fb9235ae218ecaff, type: 3}
       propertyPath: m_LocalPosition.z
@@ -15889,7 +15982,7 @@ GameObject:
   - component: {fileID: 751720534}
   m_Layer: 0
   m_Name: 4
-  m_TagString: Untagged
+  m_TagString: Waypoint_04
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -27754,6 +27847,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3598671074717029548, guid: a7c3b57bf3220e34eba58e2d583b7e9d, type: 3}
   m_PrefabInstance: {fileID: 149979574}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1291367125 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6150573687266675036, guid: 0652d5475a8b71b4fb9235ae218ecaff, type: 3}
+  m_PrefabInstance: {fileID: 437900287}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8ba2199e716244e68ce4776ec6868dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaekoStudio.Flock.MaekoFlock
 --- !u!1001 &1294222204
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30934,7 +31038,7 @@ GameObject:
   - component: {fileID: 1454328631}
   m_Layer: 0
   m_Name: 1
-  m_TagString: Untagged
+  m_TagString: Waypoint_01
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -38844,6 +38948,72 @@ Transform:
   - {fileID: 1093360248}
   m_Father: {fileID: 1805385743}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1811078182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1811078185}
+  - component: {fileID: 1811078184}
+  - component: {fileID: 1811078183}
+  m_Layer: 0
+  m_Name: BirdSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1811078183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811078182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4571667b5273dd546872a94b04db73d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BirdWaypointSpawner
+  flock: {fileID: 1291367125}
+  spawnOnStart: 1
+  waypointTag: BirdWaypoint
+  fallbackAnchor: {fileID: 437900288}
+--- !u!114 &1811078184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811078182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f2cd2dcd0ace49479c5f801cc331689, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BirdFlockController
+  flock: {fileID: 1291367125}
+  dirigivel: {fileID: 1492025723}
+  poopEffect: {fileID: 376385507}
+  detectDistance: 40
+  attackCooldown: 20
+--- !u!4 &1811078185
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811078182}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 65.94429, y: 0.00054, z: 209.8099}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1811833009
 GameObject:
   m_ObjectHideFlags: 0
@@ -43491,7 +43661,7 @@ GameObject:
   - component: {fileID: 2042370621}
   m_Layer: 0
   m_Name: 3
-  m_TagString: Untagged
+  m_TagString: Waypoint_03
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49512,4 +49682,5 @@ SceneRoots:
   - {fileID: 1407364425}
   - {fileID: 1046001040}
   - {fileID: 1789801278}
+  - {fileID: 1811078185}
   - {fileID: 1253930846}

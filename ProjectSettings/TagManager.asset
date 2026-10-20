@@ -13,6 +13,10 @@ TagManager:
   - predio
   - coal
   - RepairKit
+  - Waypoint_01
+  - Waypoint_02
+  - Waypoint_03
+  - Waypoint_04
   layers:
   - Default
   - TransparentFX

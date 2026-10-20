@@ -75,7 +75,7 @@ public class WalkCode : MonoBehaviour
         if (!_inPlaneRange)
             return;
 
-        if (Input.GetButtonDown("Use") && _playerCanMove)
+        if (Input.GetButtonDown("Active") && _playerCanMove)
         {
             if (_airplaneCode != null)
             {
@@ -93,7 +93,7 @@ public class WalkCode : MonoBehaviour
             return;
         }
 
-        if (Input.GetButtonDown("Use") && !_playerCanMove)
+        if (Input.GetButtonDown("Active") && !_playerCanMove)
         {
             if (_airplaneCode != null)
             {
