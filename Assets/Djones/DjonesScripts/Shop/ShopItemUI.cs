@@ -1,32 +1,73 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class ShopItemUI : MonoBehaviour
 {
-    [SerializeField] private Image icon;
-    [SerializeField] private TMP_Text itemName;
-    [SerializeField] private TMP_Text description;
-    [SerializeField] private TMP_Text price;
+    [Header("UI")]
+    [SerializeField] private TMP_Text nameText;
+    [SerializeField] private TMP_Text priceText;
+    [SerializeField] private Image iconImage;
     [SerializeField] private Button buyButton;
 
-    private ShopItemData _item;
+    [Header("Visual")]
+    [SerializeField] private GameObject unavailableOverlay;
 
-    public void Setup(ShopItemData item)
+    private ShopItemData item;
+    private ShopCategory category;
+    private ShopManager shopManager;
+
+    public void Setup(
+        ShopItemData itemData,
+        ShopCategory itemCategory,
+        ShopManager manager
+    )
     {
-        _item = item;
+        item = itemData;
+        category = itemCategory;
+        shopManager = manager;
 
-        icon.sprite = item.icon;
-        itemName.text = item.itemName;
-        description.text = item.description;
-        price.text = item.price.ToString();
+        nameText.text = item.itemName;
+        priceText.text = item.price.ToString();
+        iconImage.sprite = item.icon;
 
         buyButton.onClick.RemoveAllListeners();
         buyButton.onClick.AddListener(Buy);
+
+        RefreshAvailability();
     }
 
     private void Buy()
     {
-        Debug.Log($"Comprando: {_item.itemName}");
+        if (!CanBuy())
+            return;
+
+        shopManager.BuyItem(item, category);
+
+        RefreshAvailability();
+    }
+
+    public void RefreshAvailability()
+    {
+        bool canBuy = CanBuy();
+
+        buyButton.interactable = canBuy;
+
+        if (unavailableOverlay != null)
+            unavailableOverlay.SetActive(!canBuy);
+    }
+
+    private bool CanBuy()
+    {
+        if (category.purchaseMode == CategoryPurchaseMode.Exclusive)
+        {
+            if (category.purchasedItem != null &&
+                category.purchasedItem != item)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

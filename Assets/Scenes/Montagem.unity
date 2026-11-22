@@ -7036,12 +7036,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
   _player: {fileID: 2026413022}
-  shopPanel: {fileID: 61723105}
   categories:
   - {fileID: 11400000, guid: c22e9d002f67cd64e9d2441ebc871573, type: 2}
   - {fileID: 11400000, guid: 8e1acb7e8ec738940a24453db00bc8d9, type: 2}
   itemPrefab: {fileID: 5828011901818568287, guid: cef57bd36684aea4c9665ee97ec31f2b, type: 3}
   content: {fileID: 47103737}
+  shopPanel: {fileID: 61723105}
 --- !u!114 &2146744096
 MonoBehaviour:
   m_ObjectHideFlags: 0

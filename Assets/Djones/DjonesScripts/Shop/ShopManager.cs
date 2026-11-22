@@ -1,27 +1,32 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using System.Collections.Generic;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class ShopManager : MonoBehaviour, Iinteractable
 {
-    private Outline _outline;
-    [SerializeField] private WalkCode _player;
 
-    [Header("Shop")]
-    [SerializeField] private GameObject shopPanel;
+    [SerializeField] private WalkCode _player;
 
     [Header("Categories")]
     [SerializeField] private ShopCategory[] categories;
 
-    [Header("Items")]
+    [Header("Shop UI")]
     [SerializeField] private ShopItemUI itemPrefab;
     [SerializeField] private Transform content;
+    [SerializeField] private GameObject shopPanel;
 
+    private Outline _outline;
     private bool _open;
+    private readonly List<ShopItemUI> spawnedItems =
+        new List<ShopItemUI>();
+
     private void Start()
     {
         shopPanel.SetActive(false);
         _outline = GetComponentInChildren<Outline>();
         _outline.enabled = false;
+        if (categories.Length > 0)
+            OpenCategory(0);
     }
 
     public void OpenCategory(int index)
@@ -36,7 +41,29 @@ public class ShopManager : MonoBehaviour, Iinteractable
         foreach (ShopItemData item in category.items)
         {
             ShopItemUI itemUI = Instantiate(itemPrefab, content);
-            itemUI.Setup(item);
+            itemUI.Setup(item, category, this);
+            spawnedItems.Add(itemUI);
+        }
+    }
+
+    public void BuyItem(ShopItemData item, ShopCategory category)
+    {
+        if (category.purchaseMode == CategoryPurchaseMode.Exclusive)
+        {
+            category.purchasedItem = item;
+        }
+
+        Debug.Log("Item comprado: " + item.itemName);
+
+        RefreshItems();
+    }
+
+    private void RefreshItems()
+    {
+        foreach (ShopItemUI item in spawnedItems)
+        {
+            if (item != null)
+                item.RefreshAvailability();
         }
     }
 
@@ -46,6 +73,8 @@ public class ShopManager : MonoBehaviour, Iinteractable
         {
             Destroy(child.gameObject);
         }
+
+        spawnedItems.Clear();
     }
 
     public void CloseShop()
@@ -57,18 +86,22 @@ public class ShopManager : MonoBehaviour, Iinteractable
         _open = false;
     }
 
+    public void OpenShop()
+    {
+        shopPanel.SetActive(true);
+    }
+
     public void Interact()
     {
         if (_open)
             return;
-
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        shopPanel.SetActive(true);
         OpenCategory(0);
         Time.timeScale = 0f;
         _player.enabled = false;
         _open = true;
+        shopPanel.SetActive(true);
     }
 
     public void ShowOutline()
@@ -78,6 +111,7 @@ public class ShopManager : MonoBehaviour, Iinteractable
             _outline.enabled = true;
         }
     }
+
     public void HideOutline()
     {
         if (_outline != null)

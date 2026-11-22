@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopCategory
   categoryName: Pecas
   icon: {fileID: 0}
+  purchaseMode: 1
   items:
   - {fileID: 11400000, guid: 5f936f3950cbdfc4281749332c6a4c06, type: 2}
   - {fileID: 11400000, guid: 14d7e53dace31cc4cad1e82669c538f3, type: 2}
   - {fileID: 11400000, guid: 14d7e53dace31cc4cad1e82669c538f3, type: 2}
+  purchasedItem: {fileID: 0}
