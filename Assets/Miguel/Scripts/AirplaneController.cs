@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -8,11 +9,13 @@ public enum PressionedButton
     down,
 }
 
-
 public class AirplaneController : MonoBehaviour, IAirplaneble
 {
+    [Header("Inventory")]
+    [SerializeField] private PlayerInventory inventory;
+
     [Header("Movement")]
-    [SerializeField] public float velocidade = 8f;
+    [SerializeField] private float velocidade = 8f;
     [SerializeField] private float rotacao = 40f;
     [SerializeField] private float _upVelocity = 0.1f;
 
@@ -37,23 +40,23 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
     private float timerVirar;
     private OutlineActive _outlineRudder;
 
-    // Motor ligado/desligado
     private bool _active;
-
     private PressionedButton _buttons;
+
     [HideInInspector]
     public bool _InRange;
-
 
     private void Update()
     {
         HandleEngine();
+
         if (!_active)
             return;
 
         HandleVerticalMovement();
         HandleHorizontalMovement();
     }
+
     public void ActiveAirplane()
     {
         if (!_active)
@@ -70,20 +73,26 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
             PlaySound(engineAlreadyOnSound);
         }
     }
+
     private void HandleEngine()
     {
-        if (!_InRange)
+        if (!_InRange || rudderAnimation == null)
             return;
 
-        _outlineRudder = rudderAnimation.gameObject.GetComponent<OutlineActive>();
+        _outlineRudder = rudderAnimation.gameObject
+            .GetComponent<OutlineActive>();
+
         if (_outlineRudder != null)
-        {
             _outlineRudder.enabled = false;
-        }
     }
 
     private void HandleVerticalMovement()
     {
+        if (inventory == null)
+            return;
+
+        float altitudeSpeed = inventory.Stats.altitudeSpeed;
+
         switch (_buttons)
         {
             case PressionedButton.none:
@@ -93,33 +102,35 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
                 if (transform.position.y < 200f)
                 {
                     transform.Translate(
-                        Vector3.up *
-                        _upVelocity *
-                        Time.deltaTime,
+                        Vector3.up * altitudeSpeed * Time.deltaTime,
                         Space.World
                     );
                 }
-            break;
+                break;
 
             case PressionedButton.down:
-
                 if (transform.position.y > 7f)
                 {
                     transform.Translate(
-                        Vector3.down *
-                        _upVelocity *
-                        Time.deltaTime,
+                        Vector3.down * altitudeSpeed * Time.deltaTime,
                         Space.World
                     );
                 }
-            break;
+                break;
         }
     }
 
     private void HandleHorizontalMovement()
     {
+        if (inventory == null)
+            return;
+
+        float enginePower = inventory.Stats.enginePower;
+        float controlPower = inventory.Stats.controlPower;
+
+        // Movimento para frente controlado pelo motor
         transform.Translate(
-            Vector3.forward * velocidade * Time.deltaTime,
+            Vector3.forward * enginePower * Time.deltaTime,
             Space.Self
         );
 
@@ -142,11 +153,9 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
             timerVirar = tempoEntreSomVirar;
         }
 
+        // Rotação controlada pelo leme
         transform.Rotate(
-            Vector3.up *
-            horizontal *
-            rotacao *
-            Time.deltaTime
+            Vector3.up * horizontal * controlPower * Time.deltaTime
         );
     }
 
@@ -160,7 +169,7 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
         if (!_active)
             return;
 
-        if (_buttons ==  PressionedButton.up)
+        if (_buttons == PressionedButton.up)
         {
             PlaySound(moveUpSound);
         }
@@ -190,5 +199,4 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
             AudioManager.instance.TocarSom(clip);
         }
     }
-
 }

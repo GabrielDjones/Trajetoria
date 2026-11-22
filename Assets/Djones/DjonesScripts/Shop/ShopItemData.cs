@@ -1,22 +1,29 @@
 using UnityEngine;
 
-[CreateAssetMenu(
-    fileName = "ShopItem",
-    menuName = "Shop/Item"
-)]
+public enum UpgradeType
+{
+    None,
+    Engine,
+    Rudder,
+    Boiler,
+    AltitudeControl
+}
+
+[CreateAssetMenu(fileName = "ShopItem", menuName = "Shop/Item")]
 public class ShopItemData : ScriptableObject
 {
-    [Header("Info")]
+    [Header("Item")]
     public string id;
     public string itemName;
+    public int price;
     public Sprite icon;
 
     [TextArea]
     public string description;
 
-    [Header("Price")]
-    public int price;
+    [Header("Upgrade")]
+    public UpgradeType upgradeType;
 
-    [Header("Object")]
-    public GameObject prefab;
+    [Header("Stats")]
+    public float statValue;
 }
