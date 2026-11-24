@@ -34,7 +34,7 @@ public class GasManager : MonoBehaviour
         _currentFire = _maxFireAmount;
 
         _controller = FindAnyObjectByType<AirplaneController>();
-        _initialVelocity = _controller.velocidade;
+        //_initialVelocity = _controller.velocidade;
 
         if (WarmingPanel != null)
             WarmingPanel.gameObject.SetActive(false);
@@ -63,15 +63,15 @@ public class GasManager : MonoBehaviour
 
         if (_currentFire < 10)
         {
-            _controller.velocidade = _initialVelocity / 4;
+          //  _controller.velocidade = _initialVelocity / 4;
         }
         else if (_currentFire < 40)
         {
-            _controller.velocidade = _initialVelocity / 2;
+           // _controller.velocidade = _initialVelocity / 2;
         }
         else
         {
-            _controller.velocidade = _initialVelocity;
+            //_controller.velocidade = _initialVelocity;
         }
 
         if (WarmingPanel != null)
