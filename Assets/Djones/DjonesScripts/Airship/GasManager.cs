@@ -1,11 +1,17 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
+public enum GasAmount 
+{
+    full,
+    low,
+    zero
+}
 public class GasManager : MonoBehaviour
 {
     [SerializeField] private Image WarmingPanel;
 
-    private float _initialVelocity;
     [SerializeField] private Slider _slider;
     private float _currentFire;
     [SerializeField] private float _maxFireAmount = 75f;
@@ -28,13 +34,11 @@ public class GasManager : MonoBehaviour
 
     private float warningTimer;
     private bool wasLowFire;
-
     private void Awake()
     {
         _currentFire = _maxFireAmount;
 
-        _controller = FindAnyObjectByType<AirplaneController>();
-        //_initialVelocity = _controller.velocidade;
+        _controller = GetComponentInParent<AirplaneController>();
 
         if (WarmingPanel != null)
             WarmingPanel.gameObject.SetActive(false);
@@ -61,17 +65,23 @@ public class GasManager : MonoBehaviour
         HandleFireSound();
         HandleWarningSound();
 
+        FireAmountVerifier();
+    }
+
+    private void FireAmountVerifier()
+    {
+
         if (_currentFire < 10)
         {
-          //  _controller.velocidade = _initialVelocity / 4;
+            _controller.VelocityManager(GasAmount.zero);
         }
         else if (_currentFire < 40)
         {
-           // _controller.velocidade = _initialVelocity / 2;
+            _controller.VelocityManager(GasAmount.low);
         }
         else
         {
-            //_controller.velocidade = _initialVelocity;
+            _controller.VelocityManager(GasAmount.full);
         }
 
         if (WarmingPanel != null)

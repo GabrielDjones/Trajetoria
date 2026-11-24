@@ -14,11 +14,6 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
     [Header("Inventory")]
     [SerializeField] private PlayerInventory inventory;
 
-    [Header("Movement")]
-    [SerializeField] private float velocidade = 8f;
-    [SerializeField] private float rotacao = 40f;
-    [SerializeField] private float _upVelocity = 0.1f;
-
     [Header("Events")]
     [SerializeField] private UnityEvent _turnOnAirPlane;
 
@@ -40,11 +35,17 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
     private float timerVirar;
     private OutlineActive _outlineRudder;
 
+    private float enginePower;
+
     private bool _active;
     private PressionedButton _buttons;
-
     [HideInInspector]
     public bool _InRange;
+
+    private void Start()
+    {
+        enginePower = inventory.Stats.enginePower;
+    }
 
     private void Update()
     {
@@ -125,10 +126,8 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
         if (inventory == null)
             return;
 
-        float enginePower = inventory.Stats.enginePower;
         float controlPower = inventory.Stats.controlPower;
 
-        // Movimento para frente controlado pelo motor
         transform.Translate(
             Vector3.forward * enginePower * Time.deltaTime,
             Space.Self
@@ -186,6 +185,23 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
         if (!x && rudderAnimation != null)
         {
             rudderAnimation.MoveRudder(0f);
+        }
+    }
+    public void VelocityManager(GasAmount amount)
+    {
+        switch (amount)
+        {
+            case GasAmount.full:
+                enginePower = inventory.Stats.enginePower;
+                break;
+
+            case GasAmount.low:
+                enginePower = inventory.Stats.enginePower / 2;
+                break;
+
+            case GasAmount.zero:
+                enginePower = inventory.Stats.enginePower / 4;
+                break;
         }
     }
 
