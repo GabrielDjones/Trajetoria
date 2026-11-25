@@ -11,9 +11,6 @@ public enum PressionedButton
 
 public class AirplaneController : MonoBehaviour, IAirplaneble
 {
-    [Header("Inventory")]
-    [SerializeField] private PlayerInventory inventory;
-
     [Header("Events")]
     [SerializeField] private UnityEvent _turnOnAirPlane;
 
@@ -44,7 +41,7 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
 
     private void Start()
     {
-        enginePower = inventory.Stats.enginePower;
+        enginePower = PlayerInventory.Instance.Stats.enginePower;
     }
 
     private void Update()
@@ -89,10 +86,7 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
 
     private void HandleVerticalMovement()
     {
-        if (inventory == null)
-            return;
-
-        float altitudeSpeed = inventory.Stats.altitudeSpeed;
+        float altitudeSpeed = PlayerInventory.Instance.Stats.altitudeSpeed;
 
         switch (_buttons)
         {
@@ -123,10 +117,7 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
 
     private void HandleHorizontalMovement()
     {
-        if (inventory == null)
-            return;
-
-        float controlPower = inventory.Stats.controlPower;
+        float controlPower = PlayerInventory.Instance.Stats.controlPower;
 
         transform.Translate(
             Vector3.forward * enginePower * Time.deltaTime,
@@ -192,15 +183,15 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
         switch (amount)
         {
             case GasAmount.full:
-                enginePower = inventory.Stats.enginePower;
+                enginePower = PlayerInventory.Instance.Stats.enginePower;
                 break;
 
             case GasAmount.low:
-                enginePower = inventory.Stats.enginePower / 2;
+                enginePower = PlayerInventory.Instance.Stats.enginePower / 2;
                 break;
 
             case GasAmount.zero:
-                enginePower = inventory.Stats.enginePower / 4;
+                enginePower = PlayerInventory.Instance.Stats.enginePower / 4;
                 break;
         }
     }

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public class PlayerInventory : MonoBehaviour
 {
+    public static PlayerInventory Instance;
+
     [Header("Money")]
     [SerializeField] private int startingMoney = 1000;
     [SerializeField] private int currentMoney;
@@ -32,6 +34,15 @@ public class PlayerInventory : MonoBehaviour
             fuelCapacity = defaultStats.fuelCapacity,
             altitudeSpeed = defaultStats.altitudeSpeed
         };
+        if (Instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
     }
 
     public bool CanPurchase(ShopItemData item, ShopCategory category)

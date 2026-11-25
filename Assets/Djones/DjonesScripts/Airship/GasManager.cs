@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,7 +15,7 @@ public class GasManager : MonoBehaviour
     private float _currentFire;
     [SerializeField] private float _maxFireAmount = 75f;
 
-    [SerializeField] private float _coalGain = 35;
+    [SerializeField] private float _coalGain;
     private string _coalTag = "coal";
     private AirplaneController _controller;
     private bool _enabled = false;
@@ -36,6 +35,8 @@ public class GasManager : MonoBehaviour
     private bool wasLowFire;
     private void Awake()
     {
+        _maxFireAmount = PlayerInventory.Instance.Stats.fuelCapacity;
+        _coalGain = _maxFireAmount / 2;
         _currentFire = _maxFireAmount;
 
         _controller = GetComponentInParent<AirplaneController>();
