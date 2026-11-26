@@ -25,6 +25,7 @@ public class GameController : MonoBehaviour
 
     private int currentParts = 0;
     private Vector3 buttonOriginalScale;
+    private bool isLoading = false;
 
     private void Start()
     {
@@ -33,8 +34,8 @@ public class GameController : MonoBehaviour
             buttonOriginalScale = continueButton.transform.localScale;
             continueButton.SetActive(false);
         }
-   
-        UpdateCounter();     
+
+        UpdateCounter();
 
         if (NextStagePanel != null)
             NextStagePanel.SetActive(false);
@@ -70,10 +71,10 @@ public class GameController : MonoBehaviour
             {
                 Vector2 originalPosition = panelRect.anchoredPosition;
 
+                panelRect.DOKill();
+
                 panelRect.anchoredPosition =
                     originalPosition + new Vector2(0, -500);
-
-                panelRect.DOKill();
 
                 panelRect
                     .DOAnchorPos(originalPosition, 0.6f)
@@ -105,8 +106,43 @@ public class GameController : MonoBehaviour
 
     public void ContinueGame()
     {
+        if (isLoading)
+            return;
+
+        if (string.IsNullOrWhiteSpace(gameScene) ||
+            !Application.CanStreamedLevelBeLoaded(gameScene))
+        {
+            Debug.LogError("Cena não encontrada: " + gameScene);
+            return;
+        }
+
+        isLoading = true;
+
+        if (continueButton != null)
+        {
+            continueButton.transform.DOKill();
+            continueButton.SetActive(false);
+        }
+
         PlaySound(buttonSound);
-        SceneManager.LoadScene(gameScene);
+
+        StartCoroutine(LoadNextScene());
+    }
+
+    private IEnumerator LoadNextScene()
+    {
+        yield return new WaitForSecondsRealtime(0.2f);
+
+        Time.timeScale = 1f;
+
+        Debug.Log("Carregando cena: " + gameScene);
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync(gameScene);
+
+        while (!operation.isDone)
+        {
+            yield return null;
+        }
     }
 
     private void PlaySound(AudioClip clip)
@@ -127,4 +163,12 @@ public class GameController : MonoBehaviour
         Debug.Log("CONTADOR ATUALIZADO: " + counterText.text);
     }
 
+    private void OnDestroy()
+    {
+        if (continueButton != null)
+            continueButton.transform.DOKill();
+
+        if (NextStagePanel != null)
+            NextStagePanel.transform.DOKill();
+    }
 }
