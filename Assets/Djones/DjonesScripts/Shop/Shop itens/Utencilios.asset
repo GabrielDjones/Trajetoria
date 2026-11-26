@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63a17696caef5e6439d2888f0d2e47f6, type: 3}
   m_Name: Utencilios
   m_EditorClassIdentifier: Assembly-CSharp::ShopCategory
-  categoryName: Utecilios
+  categoryName: Itens
   icon: {fileID: 21300000, guid: f004d321f2825c44d929e3d0f5844b8c, type: 3}
+  purchaseMode: 0
   items:
   - {fileID: 11400000, guid: 14d7e53dace31cc4cad1e82669c538f3, type: 2}
   - {fileID: 11400000, guid: 5f936f3950cbdfc4281749332c6a4c06, type: 2}
+  purchasedItem: {fileID: 0}
