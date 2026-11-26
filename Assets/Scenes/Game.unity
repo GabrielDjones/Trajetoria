@@ -13800,6 +13800,58 @@ Transform:
   - {fileID: 1986848547}
   m_Father: {fileID: 364248697}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &632461927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 632461929}
+  - component: {fileID: 632461928}
+  m_Layer: 0
+  m_Name: PlayerInventory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &632461928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632461927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89d7bdc2cf2bb44ea2b1ac567a3b235, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  startingMoney: 1000
+  currentMoney: 0
+  purchasedItems: []
+  defaultStats:
+    enginePower: -20
+    controlPower: 10
+    fuelCapacity: 50
+    altitudeSpeed: 5
+--- !u!4 &632461929
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632461927}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 284.71725, y: 153.3365, z: -46.3236}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &634556046 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8fdf8ee6372027f47ad9727f006fc763, type: 3}
@@ -31471,7 +31523,6 @@ GameObject:
   - component: {fileID: 1492025724}
   - component: {fileID: 1492025728}
   - component: {fileID: 1492025729}
-  - component: {fileID: 1492025730}
   m_Layer: 0
   m_Name: Airplane
   m_TagString: Untagged
@@ -31626,7 +31677,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1492025722}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f2af1c400cbd1d0489c666061f3345f6, type: 3}
   m_Name: 
@@ -31640,26 +31691,6 @@ MonoBehaviour:
   - {fileID: 843476141}
   _smokeVolume: {fileID: 1046001038}
   _smokeVfx: {fileID: 1917627618}
---- !u!114 &1492025730
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1492025722}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d89d7bdc2cf2bb44ea2b1ac567a3b235, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
-  startingMoney: 1000
-  currentMoney: 0
-  purchasedItems: []
-  defaultStats:
-    enginePower: -20
-    controlPower: 10
-    fuelCapacity: 50
-    altitudeSpeed: 5
 --- !u!1 &1492639720
 GameObject:
   m_ObjectHideFlags: 0
@@ -49656,3 +49687,4 @@ SceneRoots:
   - {fileID: 1046001040}
   - {fileID: 1811078185}
   - {fileID: 1253930846}
+  - {fileID: 632461929}
