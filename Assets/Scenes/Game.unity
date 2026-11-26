@@ -4124,7 +4124,7 @@ GameObject:
   - component: {fileID: 197933051}
   m_Layer: 0
   m_Name: 2
-  m_TagString: Waypoint_02
+  m_TagString: BirdWaypoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15982,7 +15982,7 @@ GameObject:
   - component: {fileID: 751720534}
   m_Layer: 0
   m_Name: 4
-  m_TagString: Waypoint_04
+  m_TagString: BirdWaypoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -31038,7 +31038,7 @@ GameObject:
   - component: {fileID: 1454328631}
   m_Layer: 0
   m_Name: 1
-  m_TagString: Waypoint_01
+  m_TagString: BirdWaypoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -31471,6 +31471,7 @@ GameObject:
   - component: {fileID: 1492025724}
   - component: {fileID: 1492025728}
   - component: {fileID: 1492025729}
+  - component: {fileID: 1492025730}
   m_Layer: 0
   m_Name: Airplane
   m_TagString: Untagged
@@ -31639,6 +31640,26 @@ MonoBehaviour:
   - {fileID: 843476141}
   _smokeVolume: {fileID: 1046001038}
   _smokeVfx: {fileID: 1917627618}
+--- !u!114 &1492025730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492025722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89d7bdc2cf2bb44ea2b1ac567a3b235, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  startingMoney: 1000
+  currentMoney: 0
+  purchasedItems: []
+  defaultStats:
+    enginePower: -20
+    controlPower: 10
+    fuelCapacity: 50
+    altitudeSpeed: 5
 --- !u!1 &1492639720
 GameObject:
   m_ObjectHideFlags: 0
@@ -43613,7 +43634,7 @@ GameObject:
   - component: {fileID: 2042370621}
   m_Layer: 0
   m_Name: 3
-  m_TagString: Waypoint_03
+  m_TagString: BirdWaypoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
