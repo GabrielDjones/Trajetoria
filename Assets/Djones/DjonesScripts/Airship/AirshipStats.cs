@@ -4,7 +4,7 @@ using UnityEngine;
 public class AirshipStats
 {
     [Header("Engine")]
-    public float enginePower = 10f;
+    public float enginePower = -20f;
 
     [Header("Rudder")]
     public float controlPower = 10f;
