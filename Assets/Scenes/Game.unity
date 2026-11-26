@@ -12826,10 +12826,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
   _player: {fileID: 0}
-  shopPanel: {fileID: 0}
   categories: []
   itemPrefab: {fileID: 0}
   content: {fileID: 0}
+  shopPanel: {fileID: 0}
 --- !u!1 &579454968
 GameObject:
   m_ObjectHideFlags: 0
@@ -31542,9 +31542,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5a63b5f0ae365b4cb82dc90c01dd41c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DirigivelController
-  velocidade: -10
-  rotacao: 40
-  _upVelocity: 6
   _turnOnAirPlane:
     m_PersistentCalls:
       m_Calls:
@@ -36817,8 +36814,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "- LEME -\nJ - SEGURAR  o leme\nH - LIGAR\n - Bot\xF5es do Mouse -\nEsquerdo
-    - SUBIR\nDireito - DESCER"
+  m_text: "- LEME -\nE - SEGURAR  o leme\nAlavanca - LIGAR\n - Bot\xF5es -\nEsquerdo
+    - Descer\nDireito - Subir"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2032339f567bde146b32a51cb1425adf, type: 2}
   m_sharedMaterial: {fileID: 21694689038030200, guid: 2032339f567bde146b32a51cb1425adf, type: 2}
