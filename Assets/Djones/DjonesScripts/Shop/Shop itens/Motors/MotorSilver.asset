@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e2697a28d937cc439fb7837fae0d7dc, type: 3}
   m_Name: MotorSilver
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
-  id: 150.10
+  id: 150.12
   itemName: Silver Motor
   price: 150
   icon: {fileID: 0}
