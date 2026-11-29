@@ -1,9 +1,10 @@
+
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class ShopManager : MonoBehaviour, Iinteractable
 {
-
     [SerializeField] private WalkCode _player;
 
     [Header("Categories")]
@@ -13,48 +14,95 @@ public class ShopManager : MonoBehaviour, Iinteractable
     [SerializeField] private ShopItemUI itemPrefab;
     [SerializeField] private Transform content;
     [SerializeField] private GameObject shopPanel;
+    [SerializeField] private TMP_Text moneyText;
+
+    private PlayerInventory inventory;
 
     private Outline _outline;
     private bool _open;
+
     private readonly List<ShopItemUI> spawnedItems =
         new List<ShopItemUI>();
 
     private void Start()
     {
-        shopPanel.SetActive(false);
+        inventory = PlayerInventory.Instance;
+
+        if (shopPanel != null)
+            shopPanel.SetActive(false);
+
         _outline = GetComponentInChildren<Outline>();
-        _outline.enabled = false;
-        if (categories.Length > 0)
+
+        if (_outline != null)
+            _outline.enabled = false;
+
+        if (categories != null && categories.Length > 0)
             OpenCategory(0);
+
+        RefreshMoney();
     }
 
     public void OpenCategory(int index)
     {
-        if (index < 0 || index >= categories.Length)
+        if (categories == null ||
+            index < 0 ||
+            index >= categories.Length)
             return;
 
         ClearContent();
 
         ShopCategory category = categories[index];
 
+        if (category == null || category.items == null)
+            return;
+
         foreach (ShopItemData item in category.items)
         {
+            if (item == null)
+                continue;
+
             ShopItemUI itemUI = Instantiate(itemPrefab, content);
+
             itemUI.Setup(item, category, this);
+
             spawnedItems.Add(itemUI);
         }
+
+        RefreshItems();
+    }
+
+    public bool CanBuyItem(ShopItemData item, ShopCategory category)
+    {
+        if (inventory == null)
+            inventory = PlayerInventory.Instance;
+
+        if (inventory == null)
+            return false;
+
+        return inventory.CanPurchase(item, category);
     }
 
     public void BuyItem(ShopItemData item, ShopCategory category)
     {
-        if (category.purchaseMode == CategoryPurchaseMode.Exclusive)
+        if (inventory == null)
+            inventory = PlayerInventory.Instance;
+
+        if (inventory == null)
         {
-            category.purchasedItem = item;
+            Debug.LogError("PlayerInventory não encontrado!");
+            return;
         }
 
-        Debug.Log("Item comprado: " + item.itemName);
+        bool success = inventory.TryPurchase(item, category);
+
+        if (!success)
+        {
+            Debug.Log("Não foi possível comprar: " + item.itemName);
+            return;
+        }
 
         RefreshItems();
+        RefreshMoney();
     }
 
     private void RefreshItems()
@@ -66,57 +114,76 @@ public class ShopManager : MonoBehaviour, Iinteractable
         }
     }
 
+    private void RefreshMoney()
+    {
+        if (inventory == null)
+            inventory = PlayerInventory.Instance;
+
+        if (moneyText != null && inventory != null)
+            moneyText.text = "Dinheiro: " + inventory.Money;
+    }
+
     private void ClearContent()
     {
         foreach (Transform child in content)
-        {
             Destroy(child.gameObject);
-        }
 
         spawnedItems.Clear();
     }
 
     public void CloseShop()
     {
-        shopPanel.SetActive(false);
-        _player.enabled = true;
+        if (shopPanel != null)
+            shopPanel.SetActive(false);
+
+        if (_player != null)
+            _player.enabled = true;
+
         Time.timeScale = 1f;
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+
         _open = false;
     }
 
     public void OpenShop()
     {
-        shopPanel.SetActive(true);
+        if (shopPanel != null)
+            shopPanel.SetActive(true);
     }
 
     public void Interact()
     {
         if (_open)
             return;
+
+        inventory = PlayerInventory.Instance;
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
         OpenCategory(0);
+
         Time.timeScale = 0f;
-        _player.enabled = false;
+
+        if (_player != null)
+            _player.enabled = false;
+
         _open = true;
-        shopPanel.SetActive(true);
+
+        OpenShop();
+        RefreshMoney();
     }
 
     public void ShowOutline()
     {
         if (_outline != null)
-        {
             _outline.enabled = true;
-        }
     }
 
     public void HideOutline()
     {
         if (_outline != null)
-        {
             _outline.enabled = false;
-        }
     }
 }

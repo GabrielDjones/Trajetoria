@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -18,23 +19,12 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private AirshipStats defaultStats;
 
     public int Money => currentMoney;
-
     public AirshipStats Stats { get; private set; }
-
     public IReadOnlyList<ShopItemData> PurchasedItems => purchasedItems;
 
     private void Awake()
     {
-        currentMoney = startingMoney;
-
-        Stats = new AirshipStats
-        {
-            enginePower = defaultStats.enginePower,
-            controlPower = defaultStats.controlPower,
-            fuelCapacity = defaultStats.fuelCapacity,
-            altitudeSpeed = defaultStats.altitudeSpeed
-        };
-        if (Instance != null)
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
@@ -43,6 +33,18 @@ public class PlayerInventory : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
+        currentMoney = startingMoney;
+
+        if (defaultStats == null)
+            defaultStats = new AirshipStats();
+
+        Stats = new AirshipStats
+        {
+            enginePower = defaultStats.enginePower,
+            controlPower = defaultStats.controlPower,
+            fuelCapacity = defaultStats.fuelCapacity,
+            altitudeSpeed = defaultStats.altitudeSpeed
+        };
     }
 
     public bool CanPurchase(ShopItemData item, ShopCategory category)
@@ -50,12 +52,10 @@ public class PlayerInventory : MonoBehaviour
         if (item == null || category == null)
             return false;
 
-        if (purchasedItems.Contains(item))
-            return false;
-
         if (currentMoney < item.price)
             return false;
 
+        // Categorias exclusivas permitem somente uma compra.
         if (category.purchaseMode == CategoryPurchaseMode.Exclusive)
         {
             foreach (ShopItemData purchased in purchasedItems)
@@ -68,6 +68,7 @@ public class PlayerInventory : MonoBehaviour
             }
         }
 
+        // Categorias normais permitem compras repetidas.
         return true;
     }
 
@@ -81,10 +82,26 @@ public class PlayerInventory : MonoBehaviour
 
         ApplyUpgrade(item);
 
-        Debug.Log("Comprado: " + item.itemName);
+        Debug.Log("Item comprado: " + item.itemName);
         Debug.Log("Dinheiro restante: " + currentMoney);
 
         return true;
+    }
+
+    public int GetPurchasedAmount(ShopItemData item)
+    {
+        if (item == null)
+            return 0;
+
+        int amount = 0;
+
+        foreach (ShopItemData purchased in purchasedItems)
+        {
+            if (purchased == item)
+                amount++;
+        }
+
+        return amount;
     }
 
     private void ApplyUpgrade(ShopItemData item)

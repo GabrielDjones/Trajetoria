@@ -1,59 +1,88 @@
+
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class SpawnItem : MonoBehaviour, Iinteractable
 {
+    [Header("Shop")]
+    [SerializeField] private PlayerInventory inventory;
+    [SerializeField] private ShopItemData shopItem;
+
+    [Header("Spawn")]
     [SerializeField] private GameObject objectToSpawn;
     [SerializeField] private GameObject parentObject;
-    [SerializeField] private TMP_Text _indexText;
     [SerializeField] private Transform spawnTransform;
-    [SerializeField] private ParticleSystem _spawnParticleSystem;
-    [SerializeField] private int spawnIndex = 3;
-    private int _actualIndex;
+    [SerializeField] private ParticleSystem spawnParticleSystem;
 
-    private Outline _Outline;
+    [Header("UI")]
+    [SerializeField] private TMP_Text indexText;
+
+    private int actualIndex;
+    private int spawnIndex;
+
+    private Outline outline;
+
     private void Start()
     {
-        _Outline = GetComponentInChildren<Outline>();
-        _Outline.enabled = false;
-        _actualIndex = spawnIndex;
-        _indexText.text = $"{_actualIndex}/{spawnIndex}";
+        outline = GetComponentInChildren<Outline>();
+
+        if (outline != null)
+            outline.enabled = false;
+
+        if (inventory == null)
+            inventory = FindFirstObjectByType<PlayerInventory>();
+
+        UpdateAmount();
     }
+
+    private void UpdateAmount()
+    {
+        if (inventory == null || shopItem == null)
+        {
+            actualIndex = 0;
+        }
+        else
+        {
+            actualIndex = inventory.GetPurchasedAmount(shopItem);
+        }
+
+        spawnIndex = actualIndex;
+
+        if (indexText != null)
+            indexText.text = $"{actualIndex}/{spawnIndex}";
+    }
+
     private void Spawn()
     {
-        print("spawned");
-        if (objectToSpawn == null)
+        if (objectToSpawn == null || actualIndex <= 0)
             return;
-        if (_actualIndex == 0)
-            return;
-        _actualIndex--;
-        _indexText.text = $"{_actualIndex}/{spawnIndex}";
-        _spawnParticleSystem.Play();
+
+        actualIndex--;
+
+        if (indexText != null)
+            indexText.text = $"{actualIndex}/{spawnIndex}";
+
+        if (spawnParticleSystem != null)
+            spawnParticleSystem.Play();
+
         Instantiate(
             objectToSpawn,
             spawnTransform.position,
-            transform.rotation,
-            parentObject.transform
+            spawnTransform.rotation,
+            parentObject != null ? parentObject.transform : null
         );
-      
     }
-
 
     public void ShowOutline()
     {
-        if (_Outline != null)
-        {
-            _Outline.enabled = true;
-        }
+        if (outline != null)
+            outline.enabled = true;
     }
 
     public void HideOutline()
     {
-        if (_Outline != null)
-        {
-            _Outline.enabled = false;
-        }
+        if (outline != null)
+            outline.enabled = false;
     }
 
     public void Interact()
@@ -63,6 +92,6 @@ public class SpawnItem : MonoBehaviour, Iinteractable
 
     public void StopInteract()
     {
-        throw new System.NotImplementedException();
+
     }
 }

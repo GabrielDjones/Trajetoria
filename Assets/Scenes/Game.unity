@@ -1731,12 +1731,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca9d7cd03e54b5b4a95afc3e6d99d0cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnItem
+  inventory: {fileID: 0}
+  shopItem: {fileID: 11400000, guid: 5f936f3950cbdfc4281749332c6a4c06, type: 2}
   objectToSpawn: {fileID: 4067831248899693315, guid: 82078323ffaadb04c99dfd4ddc875382, type: 3}
   parentObject: {fileID: 1492025722}
-  _indexText: {fileID: 2123964419}
   spawnTransform: {fileID: 1438208684}
-  _spawnParticleSystem: {fileID: 1274476842}
-  spawnIndex: 3
+  spawnParticleSystem: {fileID: 0}
+  indexText: {fileID: 2123964419}
 --- !u!65 &82394937
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10754,11 +10755,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ae8c41a98152c0648a60e1053e766933, type: 3}
---- !u!198 &483642538 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 3090025274125272192, guid: ae8c41a98152c0648a60e1053e766933, type: 3}
-  m_PrefabInstance: {fileID: 483642537}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &483642539 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 844920363938709092, guid: ae8c41a98152c0648a60e1053e766933, type: 3}
@@ -27581,11 +27577,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 844920363938709092, guid: ae8c41a98152c0648a60e1053e766933, type: 3}
   m_PrefabInstance: {fileID: 7614103158124446775}
   m_PrefabAsset: {fileID: 0}
---- !u!198 &1274476842 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 3090025274125272192, guid: ae8c41a98152c0648a60e1053e766933, type: 3}
-  m_PrefabInstance: {fileID: 7614103158124446775}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1274504651
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38653,12 +38644,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca9d7cd03e54b5b4a95afc3e6d99d0cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnItem
+  inventory: {fileID: 0}
+  shopItem: {fileID: 11400000, guid: 14d7e53dace31cc4cad1e82669c538f3, type: 2}
   objectToSpawn: {fileID: 3403069914314553064, guid: 8b0645849bfcaa14080450846365f469, type: 3}
   parentObject: {fileID: 1492025722}
-  _indexText: {fileID: 2025422700}
   spawnTransform: {fileID: 1541210112}
-  _spawnParticleSystem: {fileID: 483642538}
-  spawnIndex: 3
+  spawnParticleSystem: {fileID: 0}
+  indexText: {fileID: 2025422700}
 --- !u!65 &1781535177
 BoxCollider:
   m_ObjectHideFlags: 0

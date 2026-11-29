@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public enum CategoryPurchaseMode
@@ -16,8 +17,4 @@ public class ShopCategory : ScriptableObject
     public CategoryPurchaseMode purchaseMode;
 
     public ShopItemData[] items;
-
-    // Item comprado nesta categoria exclusiva
-    [HideInInspector]
-    public ShopItemData purchasedItem;
 }

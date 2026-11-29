@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -27,47 +28,46 @@ public class ShopItemUI : MonoBehaviour
         category = itemCategory;
         shopManager = manager;
 
-        nameText.text = item.itemName;
-        priceText.text = item.price.ToString();
-        iconImage.sprite = item.icon;
+        if (nameText != null)
+            nameText.text = item.itemName;
 
-        buyButton.onClick.RemoveAllListeners();
-        buyButton.onClick.AddListener(Buy);
+        if (priceText != null)
+            priceText.text = item.price.ToString();
+
+        if (iconImage != null)
+            iconImage.sprite = item.icon;
+
+        if (buyButton != null)
+        {
+            buyButton.onClick.RemoveAllListeners();
+            buyButton.onClick.AddListener(Buy);
+        }
 
         RefreshAvailability();
     }
 
     private void Buy()
     {
-        if (!CanBuy())
+        if (shopManager == null)
+            return;
+
+        if (!shopManager.CanBuyItem(item, category))
             return;
 
         shopManager.BuyItem(item, category);
-
-        RefreshAvailability();
     }
 
     public void RefreshAvailability()
     {
-        bool canBuy = CanBuy();
+        if (shopManager == null)
+            return;
 
-        buyButton.interactable = canBuy;
+        bool canBuy = shopManager.CanBuyItem(item, category);
+
+        if (buyButton != null)
+            buyButton.interactable = canBuy;
 
         if (unavailableOverlay != null)
             unavailableOverlay.SetActive(!canBuy);
-    }
-
-    private bool CanBuy()
-    {
-        if (category.purchaseMode == CategoryPurchaseMode.Exclusive)
-        {
-            if (category.purchasedItem != null &&
-                category.purchasedItem != item)
-            {
-                return false;
-            }
-        }
-
-        return true;
     }
 }
