@@ -82,6 +82,7 @@ public class ShopManager : MonoBehaviour, Iinteractable
         _player.enabled = true;
         Time.timeScale = 1f;
         Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
         _open = false;
     }
 
