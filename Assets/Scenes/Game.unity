@@ -443,8 +443,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 25.739506, y: 21.171444, z: 6.6439347}
-  m_Center: {x: 8.467754, y: 0.3457731, z: -1.0800405}
+  m_Size: {x: 25.739506, y: 21.171452, z: 13.651062}
+  m_Center: {x: 8.467753, y: 0.34577313, z: 2.4235184}
 --- !u!4 &536210 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
@@ -12879,6 +12879,7 @@ MonoBehaviour:
   itemPrefab: {fileID: 0}
   content: {fileID: 0}
   shopPanel: {fileID: 0}
+  moneyText: {fileID: 0}
 --- !u!1 &579454968
 GameObject:
   m_ObjectHideFlags: 0

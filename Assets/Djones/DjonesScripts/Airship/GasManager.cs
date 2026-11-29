@@ -72,11 +72,11 @@ public class GasManager : MonoBehaviour
     private void FireAmountVerifier()
     {
 
-        if (_currentFire < 10)
+        if (_currentFire < _maxFireAmount / 4)
         {
             _controller.VelocityManager(GasAmount.zero);
         }
-        else if (_currentFire < 40)
+        else if (_currentFire < _maxFireAmount/2)
         {
             _controller.VelocityManager(GasAmount.low);
         }

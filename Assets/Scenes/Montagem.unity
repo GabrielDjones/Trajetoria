@@ -3817,9 +3817,9 @@ MonoBehaviour:
   currentMoney: 0
   purchasedItems: []
   defaultStats:
-    enginePower: 10
+    enginePower: -20
     controlPower: 10
-    fuelCapacity: 50
+    fuelCapacity: 60
     altitudeSpeed: 5
 --- !u!4 &1103790314
 Transform:
