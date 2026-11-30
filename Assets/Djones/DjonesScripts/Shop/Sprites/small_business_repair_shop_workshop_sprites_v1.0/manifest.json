@@ -1,0 +1,892 @@
+{
+  "pack": "Repair Shop and Workshop",
+  "collection": "Small Business",
+  "version": "1.0",
+  "asset_type": "static 2D raster props (pixel-art style)",
+  "count": 24,
+  "atlas_size": [
+    808,
+    1332
+  ],
+  "world_scale": {
+    "px_per_tile": 256,
+    "tile_diamond_px": [
+      256,
+      128
+    ],
+    "metres_per_tile": 1.5,
+    "px_per_metre_height": 100,
+    "note": "All props share this scale. It matches the 128x64 Cozy Shops Foundations tiles drawn at 2x (nearest-neighbour)."
+  },
+  "coordinate_note": "atlas_rect is [x, y, width, height] in pixels, top-left origin. pivot_pixels is local to each sprite. source_cell/source_trim refer to source/source_sheet.png before scaling (trim is local to the cell).",
+  "pivot_note": "Suggested bottom-center anchor (width/2, height-8), not a measured ground contact point; wall decor, hanging items and items placed on counters or tables need adjustment.",
+  "license": "CC0-1.0",
+  "ai_generated": true,
+  "credit": "Designed by PtDesigns, Packaged with AI tools",
+  "assets": [
+    {
+      "id": 1,
+      "name": "heavy_repair_workbench",
+      "file": "sprites/01_heavy_repair_workbench.png",
+      "width": 202,
+      "height": 174,
+      "pivot_pixels": [
+        101,
+        166
+      ],
+      "scale_factor": "3/4",
+      "real_size_m": {
+        "width": 1.6,
+        "depth": 0.75,
+        "height": 0.9
+      },
+      "source_cell": [
+        22,
+        59,
+        274,
+        274
+      ],
+      "source_trim": [
+        2,
+        2,
+        250,
+        213
+      ],
+      "sha256": "7fbec89dd463a78ca2d1553800e5d5c0c2e01b8cc522989a5183c9c5dff39242",
+      "atlas_rect": [
+        0,
+        24,
+        202,
+        174
+      ]
+    },
+    {
+      "id": 2,
+      "name": "rolling_tool_cabinet",
+      "file": "sprites/02_rolling_tool_cabinet.png",
+      "width": 148,
+      "height": 163,
+      "pivot_pixels": [
+        74,
+        155
+      ],
+      "scale_factor": "2/3",
+      "real_size_m": {
+        "width": 0.8,
+        "depth": 0.5,
+        "height": 1.0
+      },
+      "source_cell": [
+        301,
+        53,
+        503,
+        278
+      ],
+      "source_trim": [
+        2,
+        2,
+        200,
+        223
+      ],
+      "sha256": "34c6ffe14ce119a353c93890b2cf62dfabb57f08bace9328ebad0a68627faed8",
+      "atlas_rect": [
+        229,
+        29,
+        148,
+        163
+      ]
+    },
+    {
+      "id": 3,
+      "name": "stocked_wall_tool_board",
+      "file": "sprites/03_stocked_wall_tool_board.png",
+      "width": 118,
+      "height": 120,
+      "pivot_pixels": [
+        59,
+        112
+      ],
+      "scale_factor": "1/2",
+      "real_size_m": {
+        "width": 0.9,
+        "depth": 0.05,
+        "height": 0.75
+      },
+      "source_cell": [
+        549,
+        65,
+        757,
+        277
+      ],
+      "source_trim": [
+        2,
+        2,
+        206,
+        210
+      ],
+      "sha256": "ec1b1b2620497167ba575294beb1ba795e56aac9dd85a7e8382d53ddad3b2aa4",
+      "atlas_rect": [
+        446,
+        51,
+        118,
+        120
+      ]
+    },
+    {
+      "id": 4,
+      "name": "tall_parts_bin_cabinet",
+      "file": "sprites/04_tall_parts_bin_cabinet.png",
+      "width": 144,
+      "height": 222,
+      "pivot_pixels": [
+        72,
+        214
+      ],
+      "scale_factor": "3/4",
+      "real_size_m": {
+        "width": 0.9,
+        "depth": 0.45,
+        "height": 1.8
+      },
+      "source_cell": [
+        812,
+        17,
+        986,
+        295
+      ],
+      "source_trim": [
+        2,
+        2,
+        172,
+        276
+      ],
+      "sha256": "aeaf256185ef721e48349644c26e595447fc5e9632bb24ebcf3a5f1baa8241f8",
+      "atlas_rect": [
+        635,
+        0,
+        144,
+        222
+      ]
+    },
+    {
+      "id": 5,
+      "name": "tabletop_drill_press",
+      "file": "sprites/05_tabletop_drill_press.png",
+      "width": 91,
+      "height": 140,
+      "pivot_pixels": [
+        45,
+        132
+      ],
+      "scale_factor": "1/2",
+      "real_size_m": {
+        "width": 0.4,
+        "depth": 0.6,
+        "height": 0.85
+      },
+      "source_cell": [
+        50,
+        288,
+        204,
+        541
+      ],
+      "source_trim": [
+        2,
+        2,
+        152,
+        251
+      ],
+      "sha256": "bf96e099e086309a1086068fc28346d53940be3c2e48090a89ee9409276b4c64",
+      "atlas_rect": [
+        55,
+        263,
+        91,
+        140
+      ]
+    },
+    {
+      "id": 6,
+      "name": "twin_wheel_bench_grinder",
+      "file": "sprites/06_twin_wheel_bench_grinder.png",
+      "width": 87,
+      "height": 76,
+      "pivot_pixels": [
+        43,
+        68
+      ],
+      "scale_factor": "1/3",
+      "real_size_m": {
+        "width": 0.45,
+        "depth": 0.3,
+        "height": 0.35
+      },
+      "source_cell": [
+        278,
+        337,
+        496,
+        521
+      ],
+      "source_trim": [
+        2,
+        2,
+        216,
+        182
+      ],
+      "sha256": "0e4bbc68e7a37083a08d30213e47e0ce911ddb99a3df35954ed5f51657c7bb32",
+      "atlas_rect": [
+        259,
+        295,
+        87,
+        76
+      ]
+    },
+    {
+      "id": 7,
+      "name": "portable_air_compressor",
+      "file": "sprites/07_portable_air_compressor.png",
+      "width": 130,
+      "height": 122,
+      "pivot_pixels": [
+        65,
+        114
+      ],
+      "scale_factor": "1/2",
+      "real_size_m": {
+        "width": 0.7,
+        "depth": 0.35,
+        "height": 0.6
+      },
+      "source_cell": [
+        547,
+        322,
+        779,
+        539
+      ],
+      "source_trim": [
+        2,
+        2,
+        230,
+        215
+      ],
+      "sha256": "8481a719c762dc2352a316ad2375cddd8812d71c5135dbed13b5b228e62eed4d",
+      "atlas_rect": [
+        440,
+        272,
+        130,
+        122
+      ]
+    },
+    {
+      "id": 8,
+      "name": "low_mechanics_stool",
+      "file": "sprites/08_low_mechanics_stool.png",
+      "width": 97,
+      "height": 115,
+      "pivot_pixels": [
+        48,
+        107
+      ],
+      "scale_factor": "1/2",
+      "real_size_m": {
+        "width": 0.45,
+        "depth": 0.45,
+        "height": 0.5
+      },
+      "source_cell": [
+        833,
+        330,
+        1000,
+        533
+      ],
+      "source_trim": [
+        2,
+        2,
+        165,
+        201
+      ],
+      "sha256": "fe74c508bbb52b5bc424d81b02efda9ed69230f4f98619d0837c0bf3a5afa517",
+      "atlas_rect": [
+        658,
+        275,
+        97,
+        115
+      ]
+    },
+    {
+      "id": 9,
+      "name": "electronics_repair_bench",
+      "file": "sprites/09_electronics_repair_bench.png",
+      "width": 202,
+      "height": 202,
+      "pivot_pixels": [
+        101,
+        194
+      ],
+      "scale_factor": "3/4",
+      "real_size_m": {
+        "width": 1.4,
+        "depth": 0.7,
+        "height": 1.3
+      },
+      "source_cell": [
+        18,
+        557,
+        270,
+        809
+      ],
+      "source_trim": [
+        2,
+        2,
+        250,
+        250
+      ],
+      "sha256": "f34d508326f4b4831699b127ebd9064bc4db482d308f2684580e2ee574a45f30",
+      "atlas_rect": [
+        0,
+        454,
+        202,
+        202
+      ]
+    },
+    {
+      "id": 10,
+      "name": "bicycle_repair_stand",
+      "file": "sprites/10_bicycle_repair_stand.png",
+      "width": 168,
+      "height": 203,
+      "pivot_pixels": [
+        84,
+        195
+      ],
+      "scale_factor": "3/4",
+      "real_size_m": {
+        "width": 0.8,
+        "depth": 0.8,
+        "height": 1.5
+      },
+      "source_cell": [
+        299,
+        547,
+        505,
+        800
+      ],
+      "source_trim": [
+        2,
+        2,
+        204,
+        251
+      ],
+      "sha256": "00527b2c59c7525da86cbaad27e7c27b276bdb700941684d385368a376cfb592",
+      "atlas_rect": [
+        219,
+        453,
+        168,
+        203
+      ]
+    },
+    {
+      "id": 11,
+      "name": "floor_standing_parts_washer",
+      "file": "sprites/11_floor_standing_parts_washer.png",
+      "width": 121,
+      "height": 145,
+      "pivot_pixels": [
+        60,
+        137
+      ],
+      "scale_factor": "1/2",
+      "real_size_m": {
+        "width": 0.8,
+        "depth": 0.55,
+        "height": 1.0
+      },
+      "source_cell": [
+        542,
+        553,
+        757,
+        816
+      ],
+      "source_trim": [
+        2,
+        2,
+        213,
+        261
+      ],
+      "sha256": "3fe92d412f6bfbcdd42dade49d0149fa4402cfd8372b42016f701bd4c7dadd88",
+      "atlas_rect": [
+        444,
+        482,
+        121,
+        145
+      ]
+    },
+    {
+      "id": 12,
+      "name": "folding_stepladder",
+      "file": "sprites/12_folding_stepladder.png",
+      "width": 146,
+      "height": 191,
+      "pivot_pixels": [
+        73,
+        183
+      ],
+      "scale_factor": "2/3",
+      "real_size_m": {
+        "width": 0.6,
+        "depth": 0.8,
+        "height": 1.4
+      },
+      "source_cell": [
+        803,
+        553,
+        1002,
+        820
+      ],
+      "source_trim": [
+        2,
+        2,
+        197,
+        265
+      ],
+      "sha256": "85667e05afcfd7d1bcc9c0afbf2dee42dae162fd028ec7b4eb0a1da6f0915b67",
+      "atlas_rect": [
+        634,
+        459,
+        146,
+        191
+      ]
+    },
+    {
+      "id": 13,
+      "name": "bench_vise",
+      "file": "sprites/13_bench_vise.png",
+      "width": 61,
+      "height": 53,
+      "pivot_pixels": [
+        30,
+        45
+      ],
+      "scale_factor": "1/5",
+      "real_size_m": {
+        "width": 0.35,
+        "depth": 0.2,
+        "height": 0.2
+      },
+      "source_cell": [
+        24,
+        842,
+        256,
+        1035
+      ],
+      "source_trim": [
+        2,
+        2,
+        230,
+        191
+      ],
+      "sha256": "5f8da3c7cf9e4d6140cbb8eb205b9ad818c4b38e1a88ddab469681de805c855e",
+      "atlas_rect": [
+        70,
+        750,
+        61,
+        53
+      ]
+    },
+    {
+      "id": 14,
+      "name": "cordless_drill_battery_set",
+      "file": "sprites/14_cordless_drill_battery_set.png",
+      "width": 61,
+      "height": 56,
+      "pivot_pixels": [
+        30,
+        48
+      ],
+      "scale_factor": "1/5",
+      "real_size_m": {
+        "width": 0.3,
+        "depth": 0.18,
+        "height": 0.28
+      },
+      "source_cell": [
+        281,
+        829,
+        510,
+        1035
+      ],
+      "source_trim": [
+        2,
+        2,
+        227,
+        204
+      ],
+      "sha256": "bf75aaba5f24e1c64024b1ef830cdb6a6966fb751f1d631136d70cb21ecbc90c",
+      "atlas_rect": [
+        272,
+        749,
+        61,
+        56
+      ]
+    },
+    {
+      "id": 15,
+      "name": "socket_ratchet_case",
+      "file": "sprites/15_socket_ratchet_case.png",
+      "width": 61,
+      "height": 63,
+      "pivot_pixels": [
+        30,
+        55
+      ],
+      "scale_factor": "1/5",
+      "real_size_m": {
+        "width": 0.4,
+        "depth": 0.28,
+        "height": 0.1
+      },
+      "source_cell": [
+        527,
+        815,
+        759,
+        1056
+      ],
+      "source_trim": [
+        2,
+        2,
+        230,
+        239
+      ],
+      "sha256": "143648e14d547cd34845a7ccec90c10ecf31957aa49d5fa4a1316668dd8a0c34",
+      "atlas_rect": [
+        474,
+        745,
+        61,
+        63
+      ]
+    },
+    {
+      "id": 16,
+      "name": "multimeter_probe_set",
+      "file": "sprites/16_multimeter_probe_set.png",
+      "width": 49,
+      "height": 49,
+      "pivot_pixels": [
+        24,
+        41
+      ],
+      "scale_factor": "1/6",
+      "real_size_m": {
+        "width": 0.2,
+        "depth": 0.12,
+        "height": 0.22
+      },
+      "source_cell": [
+        806,
+        846,
+        1008,
+        1053
+      ],
+      "source_trim": [
+        2,
+        2,
+        200,
+        205
+      ],
+      "sha256": "4ec518f2630d2ea539c1e0a366d830c0da80bb5be8bee762402d4a8ad1a3694a",
+      "atlas_rect": [
+        682,
+        752,
+        49,
+        49
+      ]
+    },
+    {
+      "id": 17,
+      "name": "soldering_station",
+      "file": "sprites/17_soldering_station.png",
+      "width": 72,
+      "height": 62,
+      "pivot_pixels": [
+        36,
+        54
+      ],
+      "scale_factor": "1/4",
+      "real_size_m": {
+        "width": 0.32,
+        "depth": 0.25,
+        "height": 0.22
+      },
+      "source_cell": [
+        23,
+        1071,
+        254,
+        1260
+      ],
+      "source_trim": [
+        2,
+        2,
+        229,
+        187
+      ],
+      "sha256": "9dae9ec258679088df87e0e1100d0ca20d43fd1145ecfc576644b2cb86dd76a0",
+      "atlas_rect": [
+        65,
+        968,
+        72,
+        62
+      ]
+    },
+    {
+      "id": 18,
+      "name": "bench_power_supply",
+      "file": "sprites/18_bench_power_supply.png",
+      "width": 63,
+      "height": 61,
+      "pivot_pixels": [
+        31,
+        53
+      ],
+      "scale_factor": "1/4",
+      "real_size_m": {
+        "width": 0.25,
+        "depth": 0.3,
+        "height": 0.18
+      },
+      "source_cell": [
+        294,
+        1076,
+        488,
+        1262
+      ],
+      "source_trim": [
+        2,
+        2,
+        192,
+        184
+      ],
+      "sha256": "12e6851598bd76a13abf4c79bb68db908cf491fb29d8d5924bc86278a48efea3",
+      "atlas_rect": [
+        271,
+        968,
+        63,
+        61
+      ]
+    },
+    {
+      "id": 19,
+      "name": "small_parts_sorting_tray",
+      "file": "sprites/19_small_parts_sorting_tray.png",
+      "width": 63,
+      "height": 48,
+      "pivot_pixels": [
+        31,
+        40
+      ],
+      "scale_factor": "1/5",
+      "real_size_m": {
+        "width": 0.35,
+        "depth": 0.25,
+        "height": 0.08
+      },
+      "source_cell": [
+        523,
+        1098,
+        764,
+        1263
+      ],
+      "source_trim": [
+        2,
+        2,
+        239,
+        163
+      ],
+      "sha256": "ed056c2d17d8f2ef99f775ffa379c13240b098ba3ab7dee05f4b9befd2d2d0ae",
+      "atlas_rect": [
+        473,
+        975,
+        63,
+        48
+      ]
+    },
+    {
+      "id": 20,
+      "name": "portable_cable_reel",
+      "file": "sprites/20_portable_cable_reel.png",
+      "width": 77,
+      "height": 86,
+      "pivot_pixels": [
+        38,
+        78
+      ],
+      "scale_factor": "1/3",
+      "real_size_m": {
+        "width": 0.35,
+        "depth": 0.25,
+        "height": 0.4
+      },
+      "source_cell": [
+        807,
+        1064,
+        994,
+        1278
+      ],
+      "source_trim": [
+        2,
+        2,
+        185,
+        212
+      ],
+      "sha256": "05d7d4ecb34ea1d45dd9dec963b4284294938bc6f5b71b98a90c4a518c2527b6",
+      "atlas_rect": [
+        668,
+        956,
+        77,
+        86
+      ]
+    },
+    {
+      "id": 21,
+      "name": "axle_jack_stand_pair",
+      "file": "sprites/21_axle_jack_stand_pair.png",
+      "width": 88,
+      "height": 91,
+      "pivot_pixels": [
+        44,
+        83
+      ],
+      "scale_factor": "1/3",
+      "real_size_m": {
+        "width": 0.6,
+        "depth": 0.3,
+        "height": 0.45
+      },
+      "source_cell": [
+        26,
+        1275,
+        248,
+        1505
+      ],
+      "source_trim": [
+        2,
+        2,
+        220,
+        228
+      ],
+      "sha256": "396c591ea963297853322507ac1ab16b323c77d3921a30334fdaf33e85ee5905",
+      "atlas_rect": [
+        57,
+        1175,
+        88,
+        91
+      ]
+    },
+    {
+      "id": 22,
+      "name": "oil_drain_pan",
+      "file": "sprites/22_oil_drain_pan.png",
+      "width": 96,
+      "height": 66,
+      "pivot_pixels": [
+        48,
+        58
+      ],
+      "scale_factor": "1/3",
+      "real_size_m": {
+        "width": 0.5,
+        "depth": 0.4,
+        "height": 0.1
+      },
+      "source_cell": [
+        271,
+        1316,
+        517,
+        1470
+      ],
+      "source_trim": [
+        2,
+        2,
+        244,
+        152
+      ],
+      "sha256": "f66ae3afd696435e757a94523995b966584c8ac86972e93bae98262c948d9ff2",
+      "atlas_rect": [
+        255,
+        1188,
+        96,
+        66
+      ]
+    },
+    {
+      "id": 23,
+      "name": "work_gloves_safety_goggles",
+      "file": "sprites/23_work_gloves_safety_goggles.png",
+      "width": 62,
+      "height": 47,
+      "pivot_pixels": [
+        31,
+        39
+      ],
+      "scale_factor": "1/5",
+      "real_size_m": {
+        "width": 0.3,
+        "depth": 0.25,
+        "height": 0.1
+      },
+      "source_cell": [
+        530,
+        1316,
+        766,
+        1475
+      ],
+      "source_trim": [
+        2,
+        2,
+        234,
+        157
+      ],
+      "sha256": "ad5d05b5a49b5d3e9fa8cebc2406fe0495dbd310765ef0fd29bfc91ecfa027a5",
+      "atlas_rect": [
+        474,
+        1197,
+        62,
+        47
+      ]
+    },
+    {
+      "id": 24,
+      "name": "caged_inspection_work_light",
+      "file": "sprites/24_caged_inspection_work_light.png",
+      "width": 55,
+      "height": 70,
+      "pivot_pixels": [
+        27,
+        62
+      ],
+      "scale_factor": "1/4",
+      "real_size_m": {
+        "width": 0.2,
+        "depth": 0.2,
+        "height": 0.4
+      },
+      "source_cell": [
+        832,
+        1284,
+        992,
+        1506
+      ],
+      "source_trim": [
+        2,
+        2,
+        158,
+        220
+      ],
+      "sha256": "210cc15f1d0d112914d393057d568ce131da5b7c3d3b6a0a84398fa29e062aec",
+      "atlas_rect": [
+        679,
+        1186,
+        55,
+        70
+      ]
+    }
+  ]
+}

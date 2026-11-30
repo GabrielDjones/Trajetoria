@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   id: 100.2
   itemName: RepairKit
-  icon: {fileID: 21300000, guid: fca57dd61c151c649adcbc7ba39e71bb, type: 3}
-  description: 
   price: 60
-  prefab: {fileID: 4067831248899693315, guid: 82078323ffaadb04c99dfd4ddc875382, type: 3}
+  icon: {fileID: 21300000, guid: 4dbab1a46e5cd2046a6d13ecf4213b18, type: 3}
+  description: 
+  upgradeType: 0
+  statValue: 0

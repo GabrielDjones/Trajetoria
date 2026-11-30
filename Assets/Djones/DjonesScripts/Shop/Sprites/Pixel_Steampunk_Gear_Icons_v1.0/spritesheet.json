@@ -1,0 +1,612 @@
+{
+ "meta": {
+  "name": "Pixel Steampunk Gear Icons",
+  "tile_size": 32,
+  "columns": 10,
+  "rows": 8,
+  "image": "spritesheet.png",
+  "count": 75
+ },
+ "frames": {
+  "gear_copper": {
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 0
+  },
+  "gear_brass": {
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 1
+  },
+  "gear_iron": {
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 2
+  },
+  "gear_gold": {
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 3
+  },
+  "gear_silver": {
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 4
+  },
+  "gear_bronze": {
+   "x": 160,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 5
+  },
+  "gear_small_copper": {
+   "x": 192,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 6
+  },
+  "gear_small_brass": {
+   "x": 224,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 7
+  },
+  "gear_pair": {
+   "x": 256,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 8
+  },
+  "gear_trio": {
+   "x": 288,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 9
+  },
+  "cog_rim": {
+   "x": 0,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 10
+  },
+  "spring": {
+   "x": 32,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 11
+  },
+  "piston": {
+   "x": 64,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 12
+  },
+  "pipe_straight": {
+   "x": 96,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 13
+  },
+  "pipe_elbow": {
+   "x": 128,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 14
+  },
+  "pipe_tee": {
+   "x": 160,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 15
+  },
+  "valve": {
+   "x": 192,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 16
+  },
+  "pressure_gauge": {
+   "x": 224,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 17
+  },
+  "boiler": {
+   "x": 256,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 18
+  },
+  "chimney": {
+   "x": 288,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 19
+  },
+  "steam_cloud": {
+   "x": 0,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 20
+  },
+  "rivet_plate": {
+   "x": 32,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 21
+  },
+  "chain": {
+   "x": 64,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 22
+  },
+  "pulley": {
+   "x": 96,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 23
+  },
+  "cogwheel_crown": {
+   "x": 128,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "gears",
+   "index": 24
+  },
+  "wrench": {
+   "x": 160,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 25
+  },
+  "hammer": {
+   "x": 192,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 26
+  },
+  "screwdriver": {
+   "x": 224,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 27
+  },
+  "pliers": {
+   "x": 256,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 28
+  },
+  "spanner_double": {
+   "x": 288,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 29
+  },
+  "oil_can": {
+   "x": 0,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 30
+  },
+  "blowtorch": {
+   "x": 32,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 31
+  },
+  "welding_mask": {
+   "x": 64,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 32
+  },
+  "toolbox": {
+   "x": 96,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 33
+  },
+  "measuring_tape": {
+   "x": 128,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 34
+  },
+  "calipers": {
+   "x": 160,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 35
+  },
+  "magnifying_lens": {
+   "x": 192,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 36
+  },
+  "compass_brass": {
+   "x": 224,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 37
+  },
+  "telescope": {
+   "x": 256,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 38
+  },
+  "sextant": {
+   "x": 288,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 39
+  },
+  "hourglass_brass": {
+   "x": 0,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "tools",
+   "index": 40
+  },
+  "goggles_brass": {
+   "x": 32,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 41
+  },
+  "top_hat": {
+   "x": 64,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 42
+  },
+  "bowler_hat": {
+   "x": 96,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 43
+  },
+  "aviator_cap": {
+   "x": 128,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 44
+  },
+  "leather_gloves": {
+   "x": 160,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 45
+  },
+  "corset_vest": {
+   "x": 192,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 46
+  },
+  "boots_riveted": {
+   "x": 224,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 47
+  },
+  "pocket_watch": {
+   "x": 256,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 48
+  },
+  "monocle": {
+   "x": 288,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 49
+  },
+  "cravat": {
+   "x": 0,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 50
+  },
+  "umbrella": {
+   "x": 32,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 51
+  },
+  "mechanical_arm": {
+   "x": 64,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 52
+  },
+  "jetpack": {
+   "x": 96,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 53
+  },
+  "wings_clockwork": {
+   "x": 128,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "wear",
+   "index": 54
+  },
+  "airship": {
+   "x": 160,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 55
+  },
+  "hot_air_balloon": {
+   "x": 192,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 56
+  },
+  "locomotive": {
+   "x": 224,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 57
+  },
+  "train_wheel": {
+   "x": 256,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 58
+  },
+  "submarine": {
+   "x": 288,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 59
+  },
+  "automaton": {
+   "x": 0,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 60
+  },
+  "clockwork_key": {
+   "x": 32,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 61
+  },
+  "music_box": {
+   "x": 64,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 62
+  },
+  "telegraph": {
+   "x": 96,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 63
+  },
+  "typewriter": {
+   "x": 128,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 64
+  },
+  "phonograph": {
+   "x": 160,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 65
+  },
+  "lamp_gas": {
+   "x": 192,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 66
+  },
+  "lightning_coil": {
+   "x": 224,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 67
+  },
+  "tesla_orb": {
+   "x": 256,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 68
+  },
+  "energy_core": {
+   "x": 288,
+   "y": 192,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 69
+  },
+  "crystal_fuel": {
+   "x": 0,
+   "y": 224,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 70
+  },
+  "coal_lump": {
+   "x": 32,
+   "y": 224,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 71
+  },
+  "coal_bucket": {
+   "x": 64,
+   "y": 224,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 72
+  },
+  "blueprint": {
+   "x": 96,
+   "y": 224,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 73
+  },
+  "wooden_crate_brass": {
+   "x": 128,
+   "y": 224,
+   "w": 32,
+   "h": 32,
+   "category": "devices",
+   "index": 74
+  }
+ }
+}

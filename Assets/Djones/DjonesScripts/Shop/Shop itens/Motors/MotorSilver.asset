@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: MotorSilver
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   id: 150.12
-  itemName: Silver Motor
+  itemName: Silver engine
   price: 150
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 1986df0a9738209449501afd5555b1ae, type: 3}
   description: 
   upgradeType: 1
   statValue: -40

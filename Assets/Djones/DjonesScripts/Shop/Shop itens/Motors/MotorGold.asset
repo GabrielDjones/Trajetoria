@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: MotorGold
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   id: 150.13
-  itemName: Golden Motor
+  itemName: Golden  engine
   price: 200
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 60e822ce0418e9a41a124f9e2d5ee9d6, type: 3}
   description: 
   upgradeType: 1
   statValue: -50

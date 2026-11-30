@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 150.13
   itemName: Golden Boiler
   price: 200
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 45cc77df5f8200146aaec55f76b66b55, type: 3}
   description: 
   upgradeType: 3
   statValue: 120

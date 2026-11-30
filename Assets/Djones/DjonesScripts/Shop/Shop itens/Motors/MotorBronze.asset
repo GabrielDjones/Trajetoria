@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: MotorBronze
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   id: 150.11
-  itemName: Bronze Motor
+  itemName: Bronze engine
   price: 100
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: d911ac8058bdf354091f4f086377eed3, type: 3}
   description: 
   upgradeType: 1
   statValue: -35
