@@ -1,13 +1,14 @@
 
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class PlayerInventory : MonoBehaviour
 {
     public static PlayerInventory Instance;
 
     [Header("Money")]
-    [SerializeField] private int startingMoney = 1000;
+    [SerializeField] private int startingMoney = 850;
     [SerializeField] private int currentMoney;
 
     [Header("Inventory")]
@@ -18,6 +19,8 @@ public class PlayerInventory : MonoBehaviour
     [Header("Default Airship Stats")]
     [SerializeField] private AirshipStats defaultStats;
 
+
+    [SerializeField] private TMP_Text _moneyTxt;
     public int Money => currentMoney;
     public AirshipStats Stats { get; private set; }
     public IReadOnlyList<ShopItemData> PurchasedItems => purchasedItems;
@@ -30,6 +33,7 @@ public class PlayerInventory : MonoBehaviour
             return;
         }
 
+        _moneyTxt.text = currentMoney.ToString();
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
@@ -78,6 +82,7 @@ public class PlayerInventory : MonoBehaviour
             return false;
 
         currentMoney -= item.price;
+        _moneyTxt.text = currentMoney.ToString();
         purchasedItems.Add(item);
 
         ApplyUpgrade(item);
