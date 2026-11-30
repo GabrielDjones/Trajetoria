@@ -33,7 +33,9 @@ public class PlayerInventory : MonoBehaviour
             return;
         }
 
-        _moneyTxt.text = currentMoney.ToString();
+        if(_moneyTxt != null)
+            _moneyTxt.text = currentMoney.ToString();
+
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
@@ -82,7 +84,9 @@ public class PlayerInventory : MonoBehaviour
             return false;
 
         currentMoney -= item.price;
-        _moneyTxt.text = currentMoney.ToString();
+        if(_moneyTxt != null)
+            _moneyTxt.text = currentMoney.ToString();
+
         purchasedItems.Add(item);
 
         ApplyUpgrade(item);

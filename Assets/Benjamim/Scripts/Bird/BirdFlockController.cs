@@ -1,6 +1,4 @@
-
 using UnityEngine;
-using System.Collections;
 
 public class BirdFlockController : MonoBehaviour
 {
@@ -8,46 +6,121 @@ public class BirdFlockController : MonoBehaviour
     [SerializeField] private MaekoStudio.Flock.MaekoFlock flock;
     [SerializeField] private Transform dirigivel;
     [SerializeField] private PoopScreenEffect poopEffect;
+    [SerializeField] private Transform attackCenter;
 
-    [Header("Configuracao")]
-    [SerializeField] private float detectDistance = 40f;
-    [SerializeField] private float attackCooldown = 20f;
+    [Header("Ataque")]
+    [SerializeField] private float detectDistance = 12f;
+    [SerializeField] private float minAttackInterval = 0.5f;
+    [SerializeField] private float maxAttackInterval = 1.5f;
 
-    private float cooldownTimer;
-    private bool wasInRange;
-    private bool attacking;
+    [Header("Audio")]
+    [SerializeField] private AudioSource wingsSource;
+    [SerializeField] private AudioSource poopSource;
+    [SerializeField] private AudioClip wingsClip;
+    [SerializeField] private AudioClip poopClip;
 
-    void Update()
+    [SerializeField] private float soundDistance = 70f;
+    [SerializeField] private float maxWingsVolume = 0.7f;
+    [SerializeField] private float fadeSpeed = 2f;
+
+    private float attackTimer;
+
+    private void Start()
+    {
+        if (wingsSource != null)
+        {
+            wingsSource.clip = wingsClip;
+            wingsSource.loop = true;
+            wingsSource.volume = 0f;
+            wingsSource.playOnAwake = false;
+        }
+    }
+
+    private void Update()
     {
         if (flock == null || dirigivel == null || poopEffect == null)
             return;
 
-        cooldownTimer -= Time.deltaTime;
+        Vector3 center = attackCenter != null
+            ? attackCenter.position
+            : flock.transform.position;
 
         float distance = Vector3.Distance(
-            flock.transform.position,
+            center,
             dirigivel.position
         );
 
-        bool inRange = distance <= detectDistance;
+        UpdateWingsSound(distance);
 
-        if (inRange && !wasInRange && cooldownTimer <= 0f && !attacking)
+        if (distance > detectDistance)
         {
-            StartCoroutine(AttackSequence());
+            attackTimer = 0f;
+            return;
         }
 
-        wasInRange = inRange;
+        attackTimer -= Time.deltaTime;
+
+        if (attackTimer <= 0f)
+        {
+            Attack();
+
+            attackTimer = Random.Range(
+                minAttackInterval,
+                maxAttackInterval
+            );
+        }
     }
 
-    private IEnumerator AttackSequence()
+    private void Attack()
     {
-        attacking = true;
-        cooldownTimer = attackCooldown;
-
         poopEffect.Show();
 
-        yield return new WaitForSeconds(poopEffect.Duration);
+        if (poopSource != null && poopClip != null)
+            poopSource.PlayOneShot(poopClip);
+    }
 
-        attacking = false;
+    private void UpdateWingsSound(float distance)
+    {
+        if (wingsSource == null || wingsClip == null)
+            return;
+
+        float targetVolume = 0f;
+
+        if (distance <= soundDistance)
+        {
+            targetVolume = (1f - Mathf.Clamp01(
+                distance / soundDistance)) * maxWingsVolume;
+
+            if (!wingsSource.isPlaying)
+                wingsSource.Play();
+        }
+
+        wingsSource.volume = Mathf.MoveTowards(
+            wingsSource.volume,
+            targetVolume,
+            fadeSpeed * Time.deltaTime
+        );
+
+        if (distance > soundDistance &&
+            wingsSource.volume <= 0.001f)
+        {
+            wingsSource.Stop();
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (flock == null)
+            return;
+
+        Vector3 center = attackCenter != null
+            ? attackCenter.position
+            : flock.transform.position;
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(center, detectDistance);
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(center, soundDistance);
     }
 }
