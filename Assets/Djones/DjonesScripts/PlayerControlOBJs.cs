@@ -89,8 +89,6 @@ public class PlayerControlOBJs : MonoBehaviour
         heldObject.isKinematic = true;
         heldObject.useGravity = false;
 
-        // Coloca o objeto no Hold Point
-        // true = mantém a transformação mundial durante a troca
         heldObject.transform.SetParent(holdPoint, true);
 
         // Posiciona o objeto na mão
@@ -153,8 +151,8 @@ public class PlayerControlOBJs : MonoBehaviour
 
         holdDistance = Mathf.Clamp(
             holdDistance,
-            1f,
-            6f
+            1.25f,
+            2f
         );
 
         holdOffset.z = holdDistance;
