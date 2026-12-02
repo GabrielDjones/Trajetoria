@@ -8,7 +8,10 @@ public class Front : MonoBehaviour
     {
         if (other.gameObject.CompareTag("predio")) 
         {
-          _restartPanel.SetActive(true);
+            _restartPanel.SetActive(true);
+            Time.timeScale = 0f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
         else if(other.gameObject.TryGetComponent(out ICheckPointble _checkPoint))
         {
