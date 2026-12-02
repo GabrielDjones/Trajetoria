@@ -17,6 +17,7 @@ public class ShopItemData : ScriptableObject
     public string itemName;
     public int price;
     public Sprite icon;
+    public Color iconColor = Color.white;
 
     [TextArea]
     public string description;

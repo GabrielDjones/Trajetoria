@@ -16,6 +16,7 @@ MonoBehaviour:
   itemName: Bronze Rudder
   price: 100
   icon: {fileID: 21300000, guid: be52a0f0c816aa04198886e4b56d26c2, type: 3}
+  iconColor: {r: 0.8039216, g: 0.49803922, b: 0.19607843, a: 1}
   description: 
   upgradeType: 2
   statValue: 25

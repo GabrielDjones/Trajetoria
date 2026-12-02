@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -35,7 +34,10 @@ public class ShopItemUI : MonoBehaviour
             priceText.text = item.price.ToString();
 
         if (iconImage != null)
+        {
             iconImage.sprite = item.icon;
+            iconImage.color = item.iconColor;
+        }
 
         if (buyButton != null)
         {
