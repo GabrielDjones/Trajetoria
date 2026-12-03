@@ -50596,7 +50596,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0fab95195fd11a4d833db83feedfdb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Front
-  _restartPanel: {fileID: 0}
+  _restartPanel: {fileID: 1594369614}
 --- !u!1001 &8079805524339353848
 PrefabInstance:
   m_ObjectHideFlags: 0
