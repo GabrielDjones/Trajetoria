@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class ControlableOBJ : MonoBehaviour, IControllable
+public class ControlableOBJ : MonoBehaviour, IControllable, Iinteractable
 {
     [Header("Follow Settings")]
     public float followForce = 150f;
@@ -20,10 +20,17 @@ public class ControlableOBJ : MonoBehaviour, IControllable
     [HideInInspector] public bool IsHeld => isHeldLocal;
 
 
+    private Outline _Outline;
     private Rigidbody rb;
     private Transform holdPoint;
     private bool isHeldLocal = false;
 
+
+    private void Start()
+    {
+        _Outline = GetComponent<Outline>();
+        _Outline.enabled = false;
+    }
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -33,6 +40,7 @@ public class ControlableOBJ : MonoBehaviour, IControllable
     {
         if (isHeldLocal && holdPoint != null)
         {
+            _Outline.enabled = false;
             Vector3 toTarget = holdPoint.position - rb.position;
             float distance = toTarget.magnitude;
             Vector3 dir = distance > 0f ? toTarget / distance : Vector3.zero;
@@ -74,5 +82,30 @@ public class ControlableOBJ : MonoBehaviour, IControllable
         holdPoint = null;
 
         rb.linearDamping = 0f;
+    }
+
+    public void Interact()
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public void ShowOutline()
+    {
+        if (isHeldLocal && holdPoint != null)
+        {
+            _Outline.enabled = false;
+        }
+        else
+        {
+            _Outline.enabled = true;
+        }
+    }
+
+    public void HideOutline()
+    {
+        if (_Outline != null)
+        {
+            _Outline.enabled = false;
+        }
     }
 }
