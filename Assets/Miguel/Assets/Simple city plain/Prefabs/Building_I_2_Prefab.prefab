@@ -78,7 +78,7 @@ GameObject:
   - component: {fileID: 220514176659178820}
   m_Layer: 0
   m_Name: Building_I_2
-  m_TagString: Untagged
+  m_TagString: predio
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -38,9 +38,15 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
     private PressionedButton _buttons;
     [HideInInspector]
     public bool _InRange;
+    private Vector3 previousPosition;
+    private Quaternion previousRotation;
 
+    private Vector3 airplaneVelocity;
+    private Vector3 airplaneAngularVelocity;
     private void Start()
     {
+        previousPosition = transform.position;
+        previousRotation = transform.rotation;
         enginePower = PlayerInventory.Instance.Stats.enginePower;
     }
 
@@ -54,7 +60,33 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
         HandleVerticalMovement();
         HandleHorizontalMovement();
     }
+    private void LateUpdate()
+    {
+        float dt = Time.deltaTime;
 
+        if (dt <= 0f)
+            return;
+
+        airplaneVelocity =
+            (transform.position - previousPosition) / dt;
+
+        Quaternion deltaRotation =
+            transform.rotation * Quaternion.Inverse(previousRotation);
+
+        deltaRotation.ToAngleAxis(
+            out float angle,
+            out Vector3 axis
+        );
+
+        if (angle > 180f)
+            angle -= 360f;
+
+        airplaneAngularVelocity =
+            axis.normalized * (angle * Mathf.Deg2Rad / dt);
+
+        previousPosition = transform.position;
+        previousRotation = transform.rotation;
+    }
     public void ActiveAirplane()
     {
         if (!_active)
@@ -72,13 +104,18 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
         }
     }
 
+    public Vector3 GetPointVelocity(Vector3 worldPosition)
+    {
+        Vector3 radius = worldPosition - transform.position;
+
+        return airplaneVelocity + Vector3.Cross(airplaneAngularVelocity, radius);
+    }
     private void HandleEngine()
     {
         if (!_InRange || rudderAnimation == null)
             return;
 
-        _outlineRudder = rudderAnimation.gameObject
-            .GetComponent<OutlineActive>();
+        _outlineRudder = rudderAnimation.gameObject.GetComponent<OutlineActive>();
 
         if (_outlineRudder != null)
             _outlineRudder.enabled = false;
@@ -97,19 +134,14 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
                 if (transform.position.y < 200f)
                 {
                     transform.Translate(
-                        Vector3.up * altitudeSpeed * Time.deltaTime,
-                        Space.World
-                    );
+                        Vector3.up * altitudeSpeed * Time.deltaTime, Space.World);
                 }
                 break;
 
             case PressionedButton.down:
                 if (transform.position.y > 7f)
                 {
-                    transform.Translate(
-                        Vector3.down * altitudeSpeed * Time.deltaTime,
-                        Space.World
-                    );
+                    transform.Translate( Vector3.down * altitudeSpeed * Time.deltaTime, Space.World );
                 }
                 break;
         }

@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Rigidbody))]
 public class ControlableOBJ : MonoBehaviour, IControllable, Iinteractable
@@ -35,6 +36,8 @@ public class ControlableOBJ : MonoBehaviour, IControllable, Iinteractable
 
     private Quaternion targetRotation;
     private float currentResistance;
+    private Transform originalParent;
+    private AirplaneController airplaneCarrier;
 
     private void Awake()
     {
@@ -70,7 +73,21 @@ public class ControlableOBJ : MonoBehaviour, IControllable, Iinteractable
         }
     }
 
+    public void Drop()
+    {
+        if (!isHeldLocal)
+            return;
 
+        isHeldLocal = false;
+        isRotating = false;
+
+        holdPoint = null;
+
+        rb.linearDamping = 0f;
+
+        originalParent = null;
+        airplaneCarrier = null;
+    }
     private void FollowTarget()
     {
         if (holdPoint == null || rb == null)
@@ -96,20 +113,32 @@ public class ControlableOBJ : MonoBehaviour, IControllable, Iinteractable
 
     public void PickUp(Transform newHoldPoint)
     {
-        if (newHoldPoint == null)
-        {
-            Debug.LogError("HoldPoint não foi atribuído!");
+        if (newHoldPoint == null || isHeldLocal)
             return;
+
+        originalParent = transform.parent;
+
+        // Procura a aeronave na hierarquia
+        airplaneCarrier =
+            GetComponentInParent<AirplaneController>();
+
+        Vector3 inheritedVelocity = Vector3.zero;
+
+        if (airplaneCarrier != null)
+        {
+            inheritedVelocity = airplaneCarrier.GetPointVelocity(transform.position);
         }
 
-        if (isHeldLocal)
-            return;
+        // Separa o objeto da aeronave
+        transform.SetParent(null, true);
 
         holdPoint = newHoldPoint;
         isHeldLocal = true;
 
         rb.isKinematic = false;
         rb.useGravity = true;
+
+        rb.linearVelocity = inheritedVelocity;
 
         rb.linearDamping = followDrag;
         rb.angularDamping = 2f;
@@ -118,19 +147,7 @@ public class ControlableOBJ : MonoBehaviour, IControllable, Iinteractable
 
         HideOutline();
 
-        Debug.Log("Objeto começou a ser carregado: " + gameObject.name);
-    }
-    public void Drop()
-    {
-        if (!isHeldLocal)
-            return;
-
-        isHeldLocal = false;
-        isRotating = false;
-
-        holdPoint = null;
-
-        rb.linearDamping = 0f;
+        Debug.Log("Objeto retirado da aeronave!");
     }
 
     public void RotateObject(Vector2 mouseInput)
