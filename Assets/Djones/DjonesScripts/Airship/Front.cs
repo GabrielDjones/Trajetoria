@@ -6,6 +6,7 @@ public class Front : MonoBehaviour
     [SerializeField] private GameObject _restartPanel;
     private void OnTriggerEnter(Collider other)
     {
+        print(other.name);
         if (other.gameObject.CompareTag("predio")) 
         {
             _restartPanel.SetActive(true);
