@@ -1662,9 +1662,6 @@ PrefabInstance:
       addedObject: {fileID: 283203153}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 623cb209208472b4b8275a798f4b6c13, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 283203159}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 623cb209208472b4b8275a798f4b6c13, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 283203161}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 623cb209208472b4b8275a798f4b6c13, type: 3}
       insertIndex: -1
@@ -1937,20 +1934,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &283203159
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 283203151}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed414250726d2904aaf35442b3737b85, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IngredientOBJ
-  impactMultiplier: 1
-  maxImpact: 100
 --- !u!114 &283203160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2845,7 +2828,8 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2722064040726278579, guid: e4e995474ff832b41bb5d727e55ef64a, type: 3}
     m_RemovedGameObjects:
     - {fileID: 7762861121976527959, guid: e4e995474ff832b41bb5d727e55ef64a, type: 3}
     m_AddedGameObjects: []
@@ -3590,8 +3574,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5178,7 +5162,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
   startingMoney: 850
-  currentMoney: 0
+  currentMoney: 850
   purchasedItems: []
   defaultStats:
     enginePower: -20
@@ -7141,7 +7125,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a4fde6e0b21dc224d813ee493157874f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e5a390d359542f845bd18b3970c5eff3, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8722,7 +8706,8 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1644750488406593140, guid: 338b861b2c75a764b9030e35ca4b3826, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
