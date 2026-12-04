@@ -3238,6 +3238,19 @@ MonoBehaviour:
   movementSpeed: 0.62
   rotationAmount: 1.07
   rotationSpeed: 0.65
+--- !u!114 &556380204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 556380200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47029c03d495525408e1fedb96bf9127, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  transparency: 0.389
 --- !u!1 &595154962
 GameObject:
   m_ObjectHideFlags: 0
@@ -8711,6 +8724,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4549054066130341248, guid: 63125bc8c16b23e4abbb743a0a29bc01, type: 3}
       insertIndex: -1
       addedObject: {fileID: 556380202}
+    - targetCorrespondingSourceObject: {fileID: 4549054066130341248, guid: 63125bc8c16b23e4abbb743a0a29bc01, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 556380204}
     - targetCorrespondingSourceObject: {fileID: 5699316026108672830, guid: 63125bc8c16b23e4abbb743a0a29bc01, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1644268159}
