@@ -19,4 +19,4 @@ MonoBehaviour:
   iconColor: {r: 1, g: 0.84313726, b: 0, a: 1}
   description: 
   upgradeType: 1
-  statValue: -50
+  statValue: -30

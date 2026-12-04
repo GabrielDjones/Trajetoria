@@ -5177,8 +5177,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d89d7bdc2cf2bb44ea2b1ac567a3b235, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
-  startingMoney: 1000
-  currentMoney: 850
+  startingMoney: 850
+  currentMoney: 0
   purchasedItems: []
   defaultStats:
     enginePower: -20
