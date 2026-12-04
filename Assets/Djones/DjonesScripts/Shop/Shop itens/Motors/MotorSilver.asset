@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MotorSilver
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   id: 150.12
-  itemName: Silver engine
+  itemName: Motor de Prata
   price: 150
   icon: {fileID: 21300000, guid: 1986df0a9738209449501afd5555b1ae, type: 3}
   iconColor: {r: 0.7529412, g: 0.7529412, b: 0.7529412, a: 1}

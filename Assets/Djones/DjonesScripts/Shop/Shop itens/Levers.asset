@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63a17696caef5e6439d2888f0d2e47f6, type: 3}
   m_Name: Levers
   m_EditorClassIdentifier: Assembly-CSharp::ShopCategory
-  categoryName: Levers
+  categoryName: Alavancas
   icon: {fileID: 0}
   purchaseMode: 1
   items:
   - {fileID: 11400000, guid: 4271bbe417357dd4d92656c02f2e0468, type: 2}
   - {fileID: 11400000, guid: 8b9c964c02cbe404b9940b2254f26f2d, type: 2}
   - {fileID: 11400000, guid: b454a2e871f1f74428bbeb1e15bafa49, type: 2}
-  purchasedItem: {fileID: 0}

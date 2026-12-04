@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63a17696caef5e6439d2888f0d2e47f6, type: 3}
   m_Name: Boilers
   m_EditorClassIdentifier: Assembly-CSharp::ShopCategory
-  categoryName: Boilers
+  categoryName: Caldeiras
   icon: {fileID: 0}
   purchaseMode: 1
   items:
   - {fileID: 11400000, guid: 4e8eb59605d24584db83ddcc7e335ec5, type: 2}
   - {fileID: 11400000, guid: 6938968c9b3f0fb48ba964988f099c41, type: 2}
   - {fileID: 11400000, guid: 7fb3496a2c126bf4f8ead94ebd8f31eb, type: 2}
-  purchasedItem: {fileID: 0}
