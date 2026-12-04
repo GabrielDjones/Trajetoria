@@ -16,6 +16,13 @@ public class ShopManager : MonoBehaviour, Iinteractable
     [SerializeField] private GameObject shopPanel;
     [SerializeField] private TMP_Text moneyText;
 
+    [Header("Sounds")]
+    [SerializeField] private AudioClip openShopSound;
+    [SerializeField] private AudioClip closeShopSound;
+    [SerializeField] private AudioClip buttonSound;
+    [SerializeField] private AudioClip purchaseSound;
+    [SerializeField] private AudioClip errorSound;
+
     private PlayerInventory inventory;
 
     private Outline _outline;
@@ -37,12 +44,36 @@ public class ShopManager : MonoBehaviour, Iinteractable
             _outline.enabled = false;
 
         if (categories != null && categories.Length > 0)
-            OpenCategory(0);
+            LoadCategory(0);
 
         RefreshMoney();
     }
 
+    private void PlaySound(AudioClip clip)
+    {
+        if (clip != null && AudioManager.instance != null)
+        {
+            AudioManager.instance.TocarSom(clip);
+        }
+    }
+
+    public void PlayButtonSound()
+    {
+        PlaySound(buttonSound);
+    }
+
     public void OpenCategory(int index)
+    {
+        if (categories == null ||
+            index < 0 ||
+            index >= categories.Length)
+            return;
+
+        PlayButtonSound();
+        LoadCategory(index);
+    }
+
+    private void LoadCategory(int index)
     {
         if (categories == null ||
             index < 0 ||
@@ -89,7 +120,8 @@ public class ShopManager : MonoBehaviour, Iinteractable
 
         if (inventory == null)
         {
-            Debug.LogError("PlayerInventory não encontrado!");
+            PlaySound(errorSound);
+            Debug.LogError("PlayerInventory nÃ£o encontrado!");
             return;
         }
 
@@ -97,9 +129,12 @@ public class ShopManager : MonoBehaviour, Iinteractable
 
         if (!success)
         {
-            Debug.Log("Não foi possível comprar: " + item.itemName);
+            PlaySound(errorSound);
+            Debug.Log("NÃ£o foi possÃ­vel comprar: " + item.itemName);
             return;
         }
+
+        PlaySound(purchaseSound);
 
         RefreshItems();
         RefreshMoney();
@@ -133,6 +168,11 @@ public class ShopManager : MonoBehaviour, Iinteractable
 
     public void CloseShop()
     {
+        if (!_open)
+            return;
+
+        PlaySound(closeShopSound);
+
         if (shopPanel != null)
             shopPanel.SetActive(false);
 
@@ -150,6 +190,8 @@ public class ShopManager : MonoBehaviour, Iinteractable
     {
         if (shopPanel != null)
             shopPanel.SetActive(true);
+
+        PlaySound(openShopSound);
     }
 
     public void Interact()
@@ -162,7 +204,7 @@ public class ShopManager : MonoBehaviour, Iinteractable
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        OpenCategory(0);
+        LoadCategory(0);
 
         Time.timeScale = 0f;
 
