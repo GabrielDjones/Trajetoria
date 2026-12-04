@@ -24,12 +24,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 351143348061263065}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 2.19}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2.1899986}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5501733982917686276}
+  m_Father: {fileID: 693518383171275613}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1443794262382819081
 GameObject:
@@ -68,7 +68,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 693518383171275613}
-  - {fileID: 8103948576715246026}
   - {fileID: 4158985894721063431}
   - {fileID: 1921380834493024592}
   m_Father: {fileID: 0}
@@ -164,21 +163,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 163023c12b6a54243984927f7b4dbc52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WalkCode
-  playerCamera: {fileID: 2221307994523386125}
-  fov: 60
-  cameraCanMove: 1
-  mouseSensitivity: 2
-  maxLookAngle: 50
-  sonsPasso: []
-  tempoEntrePassos: 0.5
-  somSair: {fileID: 0}
-  somEntrarLeme: {fileID: 0}
-  crosshair: 1
-  crosshairObject: {fileID: 0}
-  crosshairImage: {fileID: 0}
-  playerCanMove: 1
-  walkSpeed: 5
-  maxVelocityChange: 10
+  _playerCamera: {fileID: 0}
+  _fov: 60
+  _cameraCanMove: 1
+  _mouseSensitivity: 2
+  _maxLookAngle: 50
+  _sonsPasso: []
+  _tempoEntrePassos: 0.5
+  _somSair: {fileID: 0}
+  _somEntrarLeme: {fileID: 0}
+  _crosshair: 1
+  _crosshairObject: {fileID: 0}
+  _crosshairImage: {fileID: 0}
+  _playerCanMove: 1
+  _walkSpeed: 5
+  _maxVelocityChange: 10
 --- !u!54 &6316334832414627926
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -218,15 +217,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 445788bb09f4c0142b655c0e69c51108, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControlOBJs
-  pickupDistance: 4
-  pickupLayer:
+  playerCamera: {fileID: 0}
+  holdPoint: {fileID: 0}
+  interactionDistance: 4
+  interactionLayers:
     serializedVersion: 2
-    m_Bits: 0
-  holdDistance: 2
-  moveForce: 25
-  maxVelocity: 15
-  rotationForce: 12
-  holdOffset: {x: -0.45, y: -0.2, z: 2}
+    m_Bits: 4294967295
+  mouseSensitivity: 1
+  rotationButton: 324
+  throwButton: 323
+  minThrowForce: 3
+  maxThrowForce: 15
+  chargeTime: 2
 --- !u!114 &261476331553954268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239,24 +241,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a3806d3248f3c5449995e9e4c4961e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuideOpener
-  _guide:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  _close:
-    m_PersistentCalls:
-      m_Calls: []
+  panelAnimation: {fileID: 0}
+  walkCode: {fileID: 0}
 --- !u!1 &3393319475282556906
 GameObject:
   m_ObjectHideFlags: 0
@@ -288,7 +274,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8103948576715246026}
   m_Father: {fileID: 5501733982917686276}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &2221307994523386125

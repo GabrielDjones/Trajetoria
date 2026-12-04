@@ -1184,6 +1184,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: 1340ba1fa579f674ab71453241682a8a, type: 3}
     - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: holdPoint
+      value: 
+      objectReference: {fileID: 1818961076}
+    - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
@@ -1212,6 +1216,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: f5c5f438581b89c4b96789e177c6254a, type: 3}
     - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: throwButton
+      value: 324
+      objectReference: {fileID: 0}
+    - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: holdDistance
       value: 3
       objectReference: {fileID: 0}
@@ -1224,8 +1232,16 @@ PrefabInstance:
       value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 2020774110}
+    - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: pickupDistance
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: rotationButton
+      value: 325
       objectReference: {fileID: 0}
     - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: crosshairAnimation
@@ -1235,9 +1251,17 @@ PrefabInstance:
       propertyPath: pickupLayer.m_Bits
       value: 64
       objectReference: {fileID: 0}
+    - target: {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: interactionLayers.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 7216277647973953257, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       propertyPath: m_RenderPostProcessing
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8103948576715246026, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.338
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 261476331553954268, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
@@ -1826,6 +1850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnginePart
   type: 0
+  installed: 0
 --- !u!114 &283203155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1839,6 +1864,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeliveryPart
   delivered: 0
+  value: 100
 --- !u!114 &283203156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1853,7 +1879,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ControlableOBJ
   followForce: 150
   followDrag: 2
+  maxFollowSpeed: 8
   weightMultiplier: 1.3
+  rotationSensitivity: 3
+  rotationSpeed: 5
   canBreak: 0
   maxResistance: 100
   breakThreshold: 15
@@ -1920,6 +1949,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed414250726d2904aaf35442b3737b85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IngredientOBJ
+  impactMultiplier: 1
+  maxImpact: 100
 --- !u!114 &283203160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2850,6 +2881,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeliveryPart
   delivered: 0
+  value: 100
 --- !u!114 &450984544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2863,6 +2895,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnginePart
   type: 2
+  installed: 0
 --- !u!114 &450984549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3406,6 +3439,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeliveryPart
   delivered: 0
+  value: 100
 --- !u!114 &616820478
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3419,6 +3453,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnginePart
   type: 3
+  installed: 0
 --- !u!64 &616820484
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5023,6 +5058,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnginePart
   type: 1
+  installed: 0
 --- !u!4 &1110380903 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5784604309510634313, guid: 338b861b2c75a764b9030e35ca4b3826, type: 3}
@@ -5041,6 +5077,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeliveryPart
   delivered: 0
+  value: 100
 --- !u!114 &1110380909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7694,6 +7731,11 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!4 &1818961076 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8103948576715246026, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+  m_PrefabInstance: {fileID: 186460205}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1880866157
 GameObject:
   m_ObjectHideFlags: 0
