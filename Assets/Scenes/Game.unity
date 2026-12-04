@@ -9236,9 +9236,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 261476331553954268, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+    - {fileID: 6340351993266495573, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1443794262382819081, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
+      insertIndex: 6
+      addedObject: {fileID: 421584346}
     - targetCorrespondingSourceObject: {fileID: 1443794262382819081, guid: 0ea15e58df56d3e40926cde0b0261272, type: 3}
       insertIndex: -1
       addedObject: {fileID: 421584342}
@@ -9277,6 +9281,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 163023c12b6a54243984927f7b4dbc52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WalkCode
+--- !u!114 &421584346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421584341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cea2a855f3de3fd4fad6fa52d25f4132, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AirplanePlayerObj
+  pickupDistance: 4
+  pickupLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  crosshairAnimation: {fileID: 0}
+  holdDistance: 2
+  holdOffset: {x: -0.45, y: -0.2, z: 5}
+  holdRotation: {x: 0, y: 0, z: 0}
+  audioSource: {fileID: 0}
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}
+  heldObject: {fileID: 0}
 --- !u!1001 &423720194
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14259,7 +14287,7 @@ MonoBehaviour:
   defaultStats:
     enginePower: -40
     controlPower: 50
-    fuelCapacity: 100000
+    fuelCapacity: 100
     altitudeSpeed: 20
   _moneyTxt: {fileID: 0}
 --- !u!4 &632461929
@@ -15747,11 +15775,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoneyManager
   money: 30
---- !u!4 &727297937 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-  m_PrefabInstance: {fileID: 1556571184}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &728743261
 GameObject:
   m_ObjectHideFlags: 0
@@ -21793,7 +21816,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 260299221139708145, guid: c9751bbe600b1844cad979610b8324c6, type: 3}
       propertyPath: _timeLeft
-      value: 180
+      value: 120
       objectReference: {fileID: 0}
     - target: {fileID: 260299221139708145, guid: c9751bbe600b1844cad979610b8324c6, type: 3}
       propertyPath: _timerTxt
@@ -22593,27 +22616,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 88.59946
+      value: 85.6
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 159.50475
+      value: 213
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.043936998
+      value: -0.04624159
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.9479621
+      value: -0.8290943
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.014599848
+      value: 0.002309698
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.31499884
+      value: 0.5571886
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -22621,7 +22644,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 36.880005
+      value: 67.924
       objectReference: {fileID: 0}
     - target: {fileID: 407420, guid: 01f1e1f1177f76d499251acb5b14b63a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -32703,7 +32726,6 @@ Transform:
   m_Children:
   - {fileID: 1864007345236940931}
   - {fileID: 421584340}
-  - {fileID: 727297937}
   - {fileID: 769186364}
   - {fileID: 1289251527}
   - {fileID: 1084862037}
@@ -32756,18 +32778,6 @@ MonoBehaviour:
   _turnOnAirPlane:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7703015584881974199}
-        m_TargetAssemblyTypeName: GasManager, Assembly-CSharp
-        m_MethodName: Active
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
       - m_Target: {fileID: 1492025729}
         m_TargetAssemblyTypeName: AirplaneBreak, Assembly-CSharp
         m_MethodName: set_enabled
@@ -32806,6 +32816,42 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7703015584881974200}
         m_TargetAssemblyTypeName: UnityEngine.BoxCollider, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 639318979}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 7703015584881974199}
+        m_TargetAssemblyTypeName: GasManager, Assembly-CSharp
+        m_MethodName: Active
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 7703015584881974199}
+        m_TargetAssemblyTypeName: GasManager, Assembly-CSharp
         m_MethodName: set_enabled
         m_Mode: 6
         m_Arguments:
@@ -34708,67 +34754,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -4216859302048453862, guid: bdd8b59fd28ade14d951aeeb4c9644d0, type: 3}
   m_PrefabInstance: {fileID: 1555142712}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1556571184
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1492025723}
-    m_Modifications:
-    - target: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.7432094
-      objectReference: {fileID: 0}
-    - target: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.0456696
-      objectReference: {fileID: 0}
-    - target: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1.0370885
-      objectReference: {fileID: 0}
-    - target: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3104326149348881857, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: m_Name
-      value: coal
-      objectReference: {fileID: 0}
-    - target: {fileID: 5988274428551988597, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-      propertyPath: followForce
-      value: 50
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8b0645849bfcaa14080450846365f469, type: 3}
 --- !u!1001 &1560959226
 PrefabInstance:
   m_ObjectHideFlags: 0

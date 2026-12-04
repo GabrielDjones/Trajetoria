@@ -1731,12 +1731,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca9d7cd03e54b5b4a95afc3e6d99d0cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnItem
+  inventory: {fileID: 0}
+  shopItem: {fileID: 0}
   objectToSpawn: {fileID: 4067831248899693315, guid: 82078323ffaadb04c99dfd4ddc875382, type: 3}
   parentObject: {fileID: 1492025722}
-  _indexText: {fileID: 2123964419}
   spawnTransform: {fileID: 1438208684}
-  _spawnParticleSystem: {fileID: 1274476842}
-  spawnIndex: 3
+  spawnParticleSystem: {fileID: 0}
+  indexText: {fileID: 0}
 --- !u!65 &82394937
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6480,6 +6481,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8b0645849bfcaa14080450846365f469, type: 3}
+--- !u!4 &306548983 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 647787422137902478, guid: 8b0645849bfcaa14080450846365f469, type: 3}
+  m_PrefabInstance: {fileID: 306548982}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &309506633
 GameObject:
   m_ObjectHideFlags: 0
@@ -10460,11 +10466,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ae8c41a98152c0648a60e1053e766933, type: 3}
---- !u!198 &483642538 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 3090025274125272192, guid: ae8c41a98152c0648a60e1053e766933, type: 3}
-  m_PrefabInstance: {fileID: 483642537}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &483642539 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 844920363938709092, guid: ae8c41a98152c0648a60e1053e766933, type: 3}
@@ -12585,10 +12586,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
   _player: {fileID: 0}
-  shopPanel: {fileID: 0}
   categories: []
   itemPrefab: {fileID: 0}
   content: {fileID: 0}
+  shopPanel: {fileID: 0}
+  moneyText: {fileID: 0}
+  openShopSound: {fileID: 0}
+  closeShopSound: {fileID: 0}
+  buttonSound: {fileID: 0}
+  purchaseSound: {fileID: 0}
+  errorSound: {fileID: 0}
 --- !u!1 &579454968
 GameObject:
   m_ObjectHideFlags: 0
@@ -25469,11 +25476,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -4216859302048453862, guid: bdd8b59fd28ade14d951aeeb4c9644d0, type: 3}
   m_PrefabInstance: {fileID: 1190201066}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1193390046 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2626146835705228370, guid: 8b0645849bfcaa14080450846365f469, type: 3}
-  m_PrefabInstance: {fileID: 306548982}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1201090200
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27053,11 +27055,6 @@ CanvasRenderer:
 --- !u!4 &1274476840 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 844920363938709092, guid: ae8c41a98152c0648a60e1053e766933, type: 3}
-  m_PrefabInstance: {fileID: 7614103158124446775}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &1274476842 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 3090025274125272192, guid: ae8c41a98152c0648a60e1053e766933, type: 3}
   m_PrefabInstance: {fileID: 7614103158124446775}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1274504651
@@ -31191,9 +31188,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5a63b5f0ae365b4cb82dc90c01dd41c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DirigivelController
-  velocidade: -10
-  rotacao: 40
-  _upVelocity: 6
   _turnOnAirPlane:
     m_PersistentCalls:
       m_Calls:
@@ -37912,9 +37906,9 @@ Transform:
   m_LocalScale: {x: 1.6741291, y: 2.6814525, z: 3.1892142}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1193390046}
   - {fileID: 1541210112}
   - {fileID: 1391589657}
+  - {fileID: 306548983}
   m_Father: {fileID: 1492025723}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1781535176
@@ -37929,12 +37923,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca9d7cd03e54b5b4a95afc3e6d99d0cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnItem
+  inventory: {fileID: 0}
+  shopItem: {fileID: 0}
   objectToSpawn: {fileID: 3403069914314553064, guid: 8b0645849bfcaa14080450846365f469, type: 3}
   parentObject: {fileID: 1492025722}
-  _indexText: {fileID: 2025422700}
   spawnTransform: {fileID: 1541210112}
-  _spawnParticleSystem: {fileID: 483642538}
-  spawnIndex: 3
+  spawnParticleSystem: {fileID: 0}
+  indexText: {fileID: 0}
 --- !u!65 &1781535177
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -46376,6 +46371,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0fab95195fd11a4d833db83feedfdb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Front
+  _restartPanel: {fileID: 0}
 --- !u!114 &3152663055328588051
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48632,6 +48628,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0fab95195fd11a4d833db83feedfdb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Front
+  _restartPanel: {fileID: 0}
 --- !u!1001 &8079805524339353848
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48779,6 +48776,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnginePart
   type: 1
+  installed: 0
 --- !u!33 &8326465819240580624
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -49073,6 +49071,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0fab95195fd11a4d833db83feedfdb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Front
+  _restartPanel: {fileID: 0}
 --- !u!136 &8884452160662367488
 CapsuleCollider:
   m_ObjectHideFlags: 0

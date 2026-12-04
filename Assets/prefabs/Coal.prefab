@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 9198055088569984790}
   - component: {fileID: 4690288787295608820}
   - component: {fileID: 854485241013777206}
-  - component: {fileID: 5988274428551988597}
   - component: {fileID: 8007685114195639699}
   - component: {fileID: 1033200822169257791}
+  - component: {fileID: -723317047863913658}
   m_Layer: 6
   m_Name: coal
   m_TagString: coal
@@ -120,29 +120,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &5988274428551988597
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3104326149348881857}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47893a44e2210854280d99e430a6d781, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ControlableOBJ
-  followForce: 150
-  followDrag: 2
-  maxFollowSpeed: 200
-  weightMultiplier: 1.3
-  rotationSensitivity: 3
-  rotationSpeed: 12
-  canBreak: 0
-  maxResistance: 100
-  breakThreshold: 10
-  breakParticlePrefab: {fileID: 0}
-  impactScale: 1
 --- !u!65 &8007685114195639699
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -182,3 +159,23 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &-723317047863913658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3104326149348881857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 554a153fdc9860a4b9cb2dc52973271f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AirplaneControlableObj
+  followForce: 150
+  followDrag: 2
+  weightMultiplier: 1.3
+  canBreak: 0
+  maxResistance: 100
+  breakThreshold: 15
+  breakParticlePrefab: {fileID: 0}
+  impactScale: 0.3

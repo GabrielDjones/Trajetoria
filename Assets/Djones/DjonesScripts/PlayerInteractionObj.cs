@@ -120,7 +120,6 @@ public class PlayerInteraction : MonoBehaviour
 
     private void HandleRotation()
     {
-        // BOTÃO DO MEIO PARA GIRAR
         if (Input.GetMouseButton(2))
         {
             Vector2 mouseInput = new Vector2(

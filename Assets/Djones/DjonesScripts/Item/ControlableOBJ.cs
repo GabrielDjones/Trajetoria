@@ -1,172 +1,189 @@
 
 using UnityEngine;
-using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Rigidbody))]
 public class ControlableOBJ : MonoBehaviour, IControllable, Iinteractable
 {
     [Header("Follow Settings")]
-    public float followForce = 150f;
-    public float followDrag = 2f;
-    public float maxFollowSpeed = 8f;
+    public float followStrength = 100f;
+    public float followDamping = 8f;
+    public float maxFollowAcceleration = 80f;
 
-    [Header("Weight Settings")]
+    [Header("Weight")]
     public float weightMultiplier = 1.3f;
 
-    [Header("Rotation Settings")]
-    public float rotationSensitivity = 3f;
-    public float rotationSpeed = 12f;
+    [Header("Throw Settings")]
+    public float minThrowForce = 3f;
+    public float maxThrowForce = 8f;
 
     [Header("Impact Settings")]
     public bool canBreak;
     public float maxResistance = 100f;
     public float breakThreshold = 15f;
     public GameObject breakParticlePrefab;
-    [SerializeField] private float impactScale = 0.3f;
+
+    [Header("Mouse Rotation")]
+    [SerializeField] private float rotationSpeed = 5f;
+
+    private bool isRotating;
+    private float mouseRotationX;
+    private float mouseRotationY;
 
     [HideInInspector]
     public bool IsHeld => isHeldLocal;
 
     private Rigidbody rb;
     private Outline outline;
+
     private Transform holdPoint;
 
     private bool isHeldLocal;
-    private bool isRotating;
+    private bool isStoredInAircraft;
 
-    private Quaternion targetRotation;
-    private float currentResistance;
-    private Transform originalParent;
     private AirplaneController airplaneCarrier;
+    private AircraftCargoZone currentZone;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        outline = GetComponent<Outline>();
 
-        currentResistance = maxResistance;
-        targetRotation = rb.rotation;
-    }
+        outline = GetComponentInChildren<Outline>(true);
 
-    private void Start()
-    {
+        airplaneCarrier =
+            GetComponentInParent<AirplaneController>();
+
+        if (airplaneCarrier != null)
+        {
+            isStoredInAircraft = true;
+
+            rb.isKinematic = true;
+            rb.useGravity = false;
+        }
+
         if (outline != null)
             outline.enabled = false;
     }
+    private void Update()
+    {
+        if (!isHeldLocal || !isRotating)
+            return;
 
+        mouseRotationX += Input.GetAxis("Mouse X") * rotationSpeed;
+        mouseRotationY -= Input.GetAxis("Mouse Y") * rotationSpeed;
+    }
     private void FixedUpdate()
     {
         if (!isHeldLocal || holdPoint == null)
             return;
 
-        FollowTarget();
-
+        FollowHoldPoint();
         if (isRotating)
         {
-            rb.MoveRotation(
-                Quaternion.Slerp(
-                    rb.rotation,
-                    targetRotation,
-                    rotationSpeed * Time.fixedDeltaTime
-                )
+            Quaternion rotation = Quaternion.Euler(
+                mouseRotationY,
+                mouseRotationX,
+                0f
             );
+
+            rb.MoveRotation(rotation);
         }
     }
 
+    private void FollowHoldPoint()
+    {
+        Vector3 difference =
+            holdPoint.position - rb.position;
+
+        Vector3 acceleration =
+            difference * (followStrength / (1f + weightMultiplier))
+            - rb.linearVelocity * followDamping;
+
+        acceleration = Vector3.ClampMagnitude(
+            acceleration,
+            maxFollowAcceleration
+        );
+
+        rb.AddForce(acceleration, ForceMode.Acceleration);
+    }
+
+    public void RotateObject(Vector2 rotation)
+    {
+        if (!isHeldLocal)
+            return;
+
+        mouseRotationX += rotation.x * rotationSpeed;
+        mouseRotationY -= rotation.y * rotationSpeed;
+    }
+    public void PickUp(Transform newHoldPoint)
+    {
+        if (newHoldPoint == null || isHeldLocal)
+            return;
+
+        Vector3 inheritedVelocity = Vector3.zero;
+
+        if (isStoredInAircraft && airplaneCarrier != null)
+        {
+            inheritedVelocity =
+                airplaneCarrier.GetPointVelocity(transform.position);
+        }
+
+        transform.SetParent(null, true);
+
+        isStoredInAircraft = false;
+        isHeldLocal = true;
+
+        holdPoint = newHoldPoint;
+
+        rb.isKinematic = false;
+        rb.useGravity = true;
+
+        rb.linearVelocity = inheritedVelocity;
+        rb.angularVelocity = Vector3.zero;
+
+        rb.collisionDetectionMode =
+            CollisionDetectionMode.ContinuousDynamic;
+
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
+
+        rb.linearDamping = 2f;
+        rb.angularDamping = 2f;
+    }
     public void Drop()
     {
         if (!isHeldLocal)
             return;
 
         isHeldLocal = false;
-        isRotating = false;
-
         holdPoint = null;
 
-        rb.linearDamping = 0f;
+        // Verifica se está dentro da área de carga.
+        AircraftCargoZone[] zones =
+            FindObjectsByType<AircraftCargoZone>(
+                FindObjectsSortMode.None
+            );
 
-        originalParent = null;
-        airplaneCarrier = null;
-    }
-    private void FollowTarget()
-    {
-        if (holdPoint == null || rb == null)
-            return;
-
-        Vector3 direction = holdPoint.position - rb.position;
-
-        float weight = Mathf.Max(0.1f, weightMultiplier);
-
-        float strength = followForce / weight;
-
-        Vector3 springForce = direction * strength;
-
-        Vector3 dampingForce = -rb.linearVelocity * followDrag;
-
-        Vector3 finalForce = springForce + dampingForce;
-
-        finalForce = Vector3.ClampMagnitude(finalForce, 1000f);
-
-        rb.AddForce(finalForce, ForceMode.Acceleration);
-    }
-
-
-    public void PickUp(Transform newHoldPoint)
-    {
-        if (newHoldPoint == null || isHeldLocal)
-            return;
-
-        originalParent = transform.parent;
-
-        // Procura a aeronave na hierarquia
-        airplaneCarrier =
-            GetComponentInParent<AirplaneController>();
-
-        Vector3 inheritedVelocity = Vector3.zero;
-
-        if (airplaneCarrier != null)
+        foreach (AircraftCargoZone zone in zones)
         {
-            inheritedVelocity = airplaneCarrier.GetPointVelocity(transform.position);
+            if (zone.TryStore(this))
+                return;
         }
 
-        // Separa o objeto da aeronave
-        transform.SetParent(null, true);
-
-        holdPoint = newHoldPoint;
-        isHeldLocal = true;
+        isStoredInAircraft = false;
 
         rb.isKinematic = false;
         rb.useGravity = true;
 
-        rb.linearVelocity = inheritedVelocity;
+        rb.linearDamping = 0f;
+        rb.angularDamping = 0.05f;
 
-        rb.linearDamping = followDrag;
-        rb.angularDamping = 2f;
-
-        targetRotation = rb.rotation;
-
-        HideOutline();
-
-        Debug.Log("Objeto retirado da aeronave!");
+        rb.WakeUp();
     }
-
-    public void RotateObject(Vector2 mouseInput)
+    public void StartRotation()
     {
         if (!isHeldLocal)
             return;
 
         isRotating = true;
-
-        float rotationX = -mouseInput.y * rotationSensitivity;
-        float rotationY = mouseInput.x * rotationSensitivity;
-
-        Quaternion deltaRotation = Quaternion.Euler(
-            rotationX,
-            rotationY,
-            0f
-        );
-
-        targetRotation = deltaRotation * targetRotation;
     }
 
     public void StopRotation()
@@ -174,66 +191,77 @@ public class ControlableOBJ : MonoBehaviour, IControllable, Iinteractable
         isRotating = false;
     }
 
-    public void Throw(Vector3 direction, float force)
+    public void StoreInsideAircraft(Transform aircraftTransform)
+    {
+        if (aircraftTransform == null)
+            return;
+
+        isHeldLocal = false;
+        isStoredInAircraft = true;
+        holdPoint = null;
+
+        rb.isKinematic = true;
+        rb.useGravity = false;
+
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
+        transform.SetParent(aircraftTransform, true);
+
+        rb.Sleep();
+
+        if (outline != null)
+            outline.enabled = false;
+    }
+
+    private void ActivatePhysics()
+    {
+        isStoredInAircraft = false;
+
+        rb.isKinematic = false;
+        rb.useGravity = true;
+
+        rb.collisionDetectionMode =
+            CollisionDetectionMode.ContinuousDynamic;
+
+        rb.interpolation =
+            RigidbodyInterpolation.Interpolate;
+
+        rb.linearDamping = 0f;
+        rb.angularDamping = 0.05f;
+    }
+
+
+
+    public void Throw(Vector3 direction, float charge)
     {
         if (!isHeldLocal)
             return;
 
         Drop();
 
-        rb.AddForce(
-            direction.normalized * force,
-            ForceMode.Impulse
-        );
-    }
-
-    public void ApplyImpact(float impact)
-    {
-        if (!canBreak || impact < breakThreshold)
-            return;
-
-        currentResistance -= impact * impactScale;
-
-        currentResistance = Mathf.Max(0f, currentResistance);
-
-        Debug.Log(
-            $"{gameObject.name} | Resistência: {currentResistance}"
-        );
-
-        if (currentResistance <= 0f)
-            BreakObject();
-    }
-
-    private void BreakObject()
-    {
-        if (breakParticlePrefab != null)
+        if (isStoredInAircraft)
         {
-            Instantiate(
-                breakParticlePrefab,
-                transform.position,
-                Quaternion.identity
-            );
+            transform.SetParent(null, true);
+            ActivatePhysics();
+            airplaneCarrier = null;
         }
 
-        Destroy(gameObject);
-    }
+        float force = Mathf.Lerp(
+            minThrowForce,
+            maxThrowForce,
+            Mathf.Clamp01(charge)
+        );
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        float impact =
-            collision.relativeVelocity.magnitude * rb.mass;
-
-        ApplyImpact(impact);
-    }
-
-    public void Interact()
-    {
-       
+        rb.AddForce(
+            direction.normalized * force,
+            ForceMode.VelocityChange
+        );
     }
 
     public void ShowOutline()
     {
-        if (outline != null && !isHeldLocal)
+        if (!isHeldLocal && outline != null)
             outline.enabled = true;
     }
 
@@ -243,9 +271,31 @@ public class ControlableOBJ : MonoBehaviour, IControllable, Iinteractable
             outline.enabled = false;
     }
 
-    private void OnDisable()
+    public void Interact()
     {
-        if (outline != null)
-            outline.enabled = false;
+        Debug.Log("Objeto interagido: " + name);
+    }
+
+
+    public void ApplyImpact(float impact)
+    {
+        if (!canBreak)
+            return;
+
+        maxResistance -= impact;
+
+        if (impact >= breakThreshold || maxResistance <= 0f)
+        {
+            if (breakParticlePrefab != null)
+            {
+                Instantiate(
+                    breakParticlePrefab,
+                    transform.position,
+                    Quaternion.identity
+                );
+            }
+
+            Destroy(gameObject);
+        }
     }
 }

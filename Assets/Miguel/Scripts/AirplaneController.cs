@@ -43,6 +43,7 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
 
     private Vector3 airplaneVelocity;
     private Vector3 airplaneAngularVelocity;
+
     private void Start()
     {
         previousPosition = transform.position;
@@ -70,13 +71,10 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
         airplaneVelocity =
             (transform.position - previousPosition) / dt;
 
-        Quaternion deltaRotation =
+        Quaternion delta =
             transform.rotation * Quaternion.Inverse(previousRotation);
 
-        deltaRotation.ToAngleAxis(
-            out float angle,
-            out Vector3 axis
-        );
+        delta.ToAngleAxis(out float angle, out Vector3 axis);
 
         if (angle > 180f)
             angle -= 360f;
@@ -86,6 +84,15 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
 
         previousPosition = transform.position;
         previousRotation = transform.rotation;
+    }
+
+    public Vector3 GetPointVelocity(Vector3 position)
+    {
+        return airplaneVelocity +
+            Vector3.Cross(
+                airplaneAngularVelocity,
+                position - transform.position
+            );
     }
     public void ActiveAirplane()
     {
@@ -104,12 +111,7 @@ public class AirplaneController : MonoBehaviour, IAirplaneble
         }
     }
 
-    public Vector3 GetPointVelocity(Vector3 worldPosition)
-    {
-        Vector3 radius = worldPosition - transform.position;
 
-        return airplaneVelocity + Vector3.Cross(airplaneAngularVelocity, radius);
-    }
     private void HandleEngine()
     {
         if (!_InRange || rudderAnimation == null)
